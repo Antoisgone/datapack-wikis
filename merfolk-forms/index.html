@@ -9,11 +9,11 @@
 <style>
 @font-face{font-family:Spirax;src:url(../fonts/title-merfolk.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:Fig;src:url(../fonts/text.woff2) format("woff2");font-weight:400 800;font-display:swap}
-:root{color-scheme:light dark;--bg:#eff5f5;--card:#fff;--ink:#14262b;--mut:#4d6267;--line:#cfdcde;--s:#a0504b;--pink:#fdb5ac;--hero:#0b3a4b;--heroi:#f1fbfb;--herom:#bfdfe2}
-@media(prefers-color-scheme:dark){:root{--bg:#10191c;--card:#182428;--ink:#e3eef0;--mut:#a0b3b8;--line:#2d3e43;--s:#fdb5ac;--hero:#0d3442}}
+:root{color-scheme:light dark;--bg:#e4f4f6;--deep:#c3e3eb;--card:#fff;--ink:#10262d;--mut:#3f555c;--line:#a9ccd5;--s:#8f423e;--pink:#fdb5ac;--hero:#0b3a4b;--high:#11536a;--bub:url(pictures/sea/bubbles-day.png);--floor:url(pictures/sea/floor.png);--sand:url(pictures/sea/sand.png);--tex:1;--heroi:#f1fbfb;--herom:#bfdfe2}
+@media(prefers-color-scheme:dark){:root{--bg:#0f2a38;--deep:#07161f;--card:#0f212b;--ink:#e3f0f3;--mut:#a7bfc7;--line:#274757;--s:#fdb5ac;--hero:#0b3446;--bub:url(pictures/sea/bubbles.png);--floor:url(pictures/sea/floor-night.png);--sand:url(pictures/sea/sand-night.png);--tex:.3}}
 *{box-sizing:border-box}
 html{scroll-padding-top:88px;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Fig,"Segoe UI",system-ui,sans-serif}
+body{margin:0;position:relative;isolation:isolate;background:linear-gradient(var(--bg),var(--deep));color:var(--ink);font:17px/1.6 Fig,"Segoe UI",system-ui,sans-serif}
 h1,h2,h3,p,ul,ol{margin:0}
 h1,h2,h3,.brand{font-family:Spirax,Georgia,serif;font-weight:400;line-height:1.1}
 h2{font-size:clamp(36px,4vw,48px);margin-bottom:18px}
@@ -38,7 +38,18 @@ code{font:.88em Consolas,"Cascadia Mono",monospace;background:var(--line);paddin
 #packs a[aria-current]::after{content:"";width:8px;height:8px;margin-left:auto;border-radius:50%;background:var(--s)}
 #packs img{width:40px;height:40px;flex:none}
 #packs .all{min-height:44px;margin-top:6px;border-top:1px solid var(--line);border-radius:0 0 8px 8px;font-size:15px;font-weight:500}
-.hero{background:var(--hero);color:var(--heroi)}
+/* under water : patches of water, beams of light, bubbles beside the text, the sea floor */
+body::before,.hero::before,.sea i,footer,footer::before{image-rendering:pixelated}
+footer *{image-rendering:auto}
+body::before{content:"";position:absolute;inset:0;z-index:-1;background:url(pictures/sea/water.png) 0 0/256px;opacity:var(--tex);pointer-events:none}
+.sea{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;display:none}
+.sea i{position:absolute;top:0;left:10px;width:104px;height:calc(100% + 640px);background:var(--bub) 0 0/104px 640px;animation:rise 70s linear infinite;opacity:.6}
+.sea i+i{left:auto;right:10px;background-position:0 300px;animation-duration:95s}
+@keyframes rise{to{transform:translateY(-640px)}}
+@media(min-width:1440px){.sea{display:block}}
+@media(prefers-reduced-motion:reduce){.sea i{animation:none}}
+.hero{position:relative;isolation:isolate;background:linear-gradient(var(--high),var(--hero));color:var(--heroi)}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:url(pictures/sea/rays.png) 0 0/100% 100%}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:48px;align-items:center;padding-top:52px;padding-bottom:56px}
 h1{font-size:clamp(50px,5.7vw,76px);color:var(--pink)}
 .hero p{margin-top:18px;font-size:19px;max-width:46ch}
@@ -75,8 +86,9 @@ html:has(#view[open]){overflow:hidden}
 #view button{min-height:46px;padding:0 20px;border:0;border-radius:10px;background:#fdb5ac;color:#3d1512;font:700 16px/1 Fig,"Segoe UI",system-ui,sans-serif;cursor:pointer}
 #view button:hover{text-decoration:underline;text-underline-offset:4px}
 #view :focus-visible{outline-color:#fff}
-footer.wrap{margin-top:76px;padding-top:26px;padding-bottom:44px}
-footer{border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
+footer{position:relative;margin-top:226px;background:var(--sand) 0 0/192px;font-size:14px;color:var(--ink)}
+footer::before{content:"";position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:184px;background:var(--floor) 50% 100%/960px 184px repeat-x;pointer-events:none}
+footer .wrap{padding-top:14px;padding-bottom:40px}
 footer p{max-width:80ch}
 @media(max-width:900px){.hero .wrap,.two{grid-template-columns:minmax(0,1fr)}.hero .wrap{gap:30px;padding-top:36px;padding-bottom:40px}.top nav{display:none}section{padding-top:52px}}
 @media(max-width:600px){.wrap{padding-left:18px;padding-right:18px}.top{padding:0 12px}.forms{grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:20px 14px}.shots{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:20px 14px}.shots a{font-size:15px}}
@@ -95,6 +107,8 @@ footer p{max-width:80ch}
 </div>
 <picture><source srcset="pictures/swim.jpg" media="(prefers-reduced-motion: reduce)"><img src="pictures/swim.gif" width="720" height="405" alt="A mermaid and a cecaelia swimming above a coral reef"></picture>
 </div></div>
+
+<div class="sea" aria-hidden="true"><i></i><i></i></div>
 
 <main class="wrap">
 
@@ -227,11 +241,11 @@ footer p{max-width:80ch}
 <div><button type="button" id="prev">Previous</button><button type="button" id="next" autofocus>Next</button><button type="button" id="shut">Close</button></div>
 </dialog>
 
-<footer class="wrap">
+<footer><div class="wrap">
 <p>3D models shown with <a href="https://github.com/Godlander/objmc">objmc</a> by Godlander (MIT licence). Title font: <a href="https://fonts.google.com/specimen/Spirax">Spirax</a> by Brenda Gallo (SIL Open Font License).</p>
 <p style="margin-top:8px">A fan-made datapack. NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</p>
 <p style="margin-top:8px"><a href="../index.html">All the datapack wikis</a></p>
-</footer>
+</div></footer>
 <script>
 // the menu of the packs opens under its button
 (function(){var m=document.getElementById('packs');
