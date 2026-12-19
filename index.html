@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Datapack Wikis</title>
-<meta name="description" content="Player wikis for the Wicked Witch, Spectral Abilities and Keyblade datapacks, for Minecraft Java.">
+<meta name="description" content="Player wikis for the Wicked Witch, Spectral Abilities, Keyblade and Merfolk Forms datapacks, for Minecraft Java.">
 <style>
 @font-face{font-family:Grenze;src:url(fonts/title.woff2) format("woff2");font-weight:600;font-display:swap}
 @font-face{font-family:Fig;src:url(fonts/text.woff2) format("woff2");font-weight:400 800;font-display:swap}
@@ -16,10 +16,11 @@ main,footer{max-width:1240px;margin:auto;padding:0 32px}
 h1,h2,p{margin:0}
 h1{font:600 clamp(46px,6vw,76px)/1 Grenze,Georgia,serif;padding-top:clamp(36px,7vh,80px)}
 h1+p{color:var(--mut);font-size:19px;margin:14px 0 36px;max-width:60ch}
-.packs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:26px}
+.packs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:26px}
 .pack{--s:#387818;--on:#fff;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;color:inherit;text-decoration:none}
 .pack.spectral{--s:#1a6b4d}
 .pack.keyblade{--s:#2b4fa8}
+.pack.merfolk{--s:#fdb5ac;--on:#3d1512}
 .pack img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
 .pack div{padding:22px 26px 26px;display:flex;flex-direction:column;align-items:flex-start;gap:10px;flex:1}
 .pack h2{font-size:27px;font-weight:750;line-height:1.2}
@@ -30,6 +31,7 @@ h1+p{color:var(--mut);font-size:19px;margin:14px 0 36px;max-width:60ch}
 .pack:hover{border-color:var(--s)}
 .pack:hover span{text-decoration:underline;text-underline-offset:4px}
 .pack:focus-visible{outline:3px solid var(--s);outline-offset:3px}
+.pack.merfolk:focus-visible{outline-color:#a95654}
 @media(prefers-color-scheme:dark){.pack{--s:#93d45f;--on:#16240b}.pack.spectral{--s:#8fecc0;--on:#0a2419}.pack.keyblade{--s:#9dbcff;--on:#131c35}}
 footer{padding-top:44px;padding-bottom:44px;font-size:14px;color:var(--mut)}
 footer p{max-width:80ch}
@@ -67,6 +69,15 @@ footer p{max-width:80ch}
 <h2><img class="ico" src="pictures/icon-keyblade.png" width="60" height="60" alt="">Keyblade</h2>
 <p>A Kingdom Hearts fan datapack. Become a keyblade wielder, with 136 keyblades, 100 spells, Drive Forms and Heartless to fight.</p>
 <span>Open the Keyblade wiki</span>
+</div>
+</a>
+
+<a class="pack merfolk" href="merfolk-forms/index.html">
+<img src="pictures/merfolk-forms.jpg" width="1280" height="720" alt="The Merfolk Forms datapack: mermaids and cecaelias in front of a gate in a coral reef">
+<div>
+<h2><img class="ico" src="pictures/icon-merfolk-forms.png" width="60" height="60" alt="">Merfolk Forms</h2>
+<p>Gain the ability to live underwater. Craft the Tide Bangle and choose between 16 mermaid tails and 8 cecaelias.</p>
+<span>Open the Merfolk Forms wiki</span>
 </div>
 </a>
 

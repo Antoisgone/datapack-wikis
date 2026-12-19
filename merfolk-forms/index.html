@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Merfolk Forms Wiki</title>
+<meta name="description" content="How to craft the Tide Bangle, become a mermaid or a cecaelia, and choose between 24 forms. A datapack for Minecraft Java 26.4.">
+<link rel="icon" href="../pictures/icon-merfolk-forms.png">
+<style>
+@font-face{font-family:Spirax;src:url(../fonts/title-merfolk.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Fig;src:url(../fonts/text.woff2) format("woff2");font-weight:400 800;font-display:swap}
+:root{color-scheme:light dark;--bg:#eff5f5;--card:#fff;--ink:#14262b;--mut:#4d6267;--line:#cfdcde;--s:#a0504b;--pink:#fdb5ac;--hero:#0b3a4b;--heroi:#f1fbfb;--herom:#bfdfe2}
+@media(prefers-color-scheme:dark){:root{--bg:#10191c;--card:#182428;--ink:#e3eef0;--mut:#a0b3b8;--line:#2d3e43;--s:#fdb5ac;--hero:#0d3442}}
+*{box-sizing:border-box}
+html{scroll-padding-top:88px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Fig,"Segoe UI",system-ui,sans-serif}
+h1,h2,h3,p,ul,ol{margin:0}
+h1,h2,h3,.brand{font-family:Spirax,Georgia,serif;font-weight:400;line-height:1.1}
+h2{font-size:clamp(36px,4vw,48px);margin-bottom:18px}
+h3{font-size:27px;margin:36px 0 14px}
+a{color:var(--s);text-underline-offset:3px;text-decoration-thickness:1px}
+img{display:block;max-width:100%;height:auto}
+code{font:.88em Consolas,"Cascadia Mono",monospace;background:var(--line);padding:2px 7px;border-radius:5px;overflow-wrap:anywhere}
+:focus-visible{outline:3px solid var(--s);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1240px;margin:auto;padding:0 32px}
+.top{position:sticky;top:0;z-index:5;height:64px;display:flex;align-items:center;gap:12px;padding:0 20px;background:var(--card);border-bottom:1px solid var(--line)}
+.brand{font-size:27px;color:var(--ink);text-decoration:none;white-space:nowrap;display:flex;align-items:center;min-height:44px}
+.top nav{display:flex;align-self:stretch;margin-left:14px}
+.top nav a{display:flex;align-items:center;padding:0 12px;color:var(--ink);text-decoration:none;font-size:15px;font-weight:550;white-space:nowrap}
+.top nav a:hover{color:var(--s);text-decoration:underline}
+.pk{display:flex;align-items:center;gap:7px;flex:none;min-height:44px;padding:0 4px;margin:0;border:0;border-radius:10px;background:none;color:var(--ink);cursor:pointer}
+.pk:hover{background:var(--bg)}
+.pk img{width:40px;height:40px;flex:none}
+.pk::after{content:"";width:7px;height:7px;margin:-4px 4px 0 0;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
+#packs{position:fixed;inset:auto;margin:0;width:270px;max-width:calc(100vw - 16px);padding:6px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);box-shadow:0 14px 40px #0007}
+#packs a{display:flex;align-items:center;gap:12px;min-height:54px;padding:6px 10px;border-radius:8px;color:var(--ink);font-size:16px;font-weight:650;line-height:1.3;text-decoration:none}
+#packs a:hover,#packs a[aria-current]{background:var(--bg)}
+#packs a[aria-current]::after{content:"";width:8px;height:8px;margin-left:auto;border-radius:50%;background:var(--s)}
+#packs img{width:40px;height:40px;flex:none}
+#packs .all{min-height:44px;margin-top:6px;border-top:1px solid var(--line);border-radius:0 0 8px 8px;font-size:15px;font-weight:500}
+.hero{background:var(--hero);color:var(--heroi)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:48px;align-items:center;padding-top:52px;padding-bottom:56px}
+h1{font-size:clamp(50px,5.7vw,76px);color:var(--pink)}
+.hero p{margin-top:18px;font-size:19px;max-width:46ch}
+.hero .need{font-size:16px;color:var(--herom)}
+.hero img{width:100%;border-radius:14px}
+section{padding-top:68px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;align-items:start}
+.two img{border-radius:14px}
+.two p,.two ul,.two ol,section>p,section>ul{max-width:66ch}
+p+p,p+ul,ul+p,ol+p{margin-top:14px}
+ul,ol{padding-left:22px}
+li+li{margin-top:8px}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;vertical-align:top;padding:12px 16px 12px 0;border-bottom:1px solid var(--line)}
+th{font-weight:700;width:38%}
+section>.forms{max-width:none}
+.forms{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:24px 18px}
+.forms li{margin:0;line-height:1.35}
+.forms b{display:block;margin-top:8px}
+.forms span{font-size:15px;color:var(--mut)}
+section>.shots{max-width:none}
+.shots{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:26px 24px}
+.shots li{margin:0}
+.shots a{display:block;color:var(--ink);font-weight:600;line-height:1.35;text-decoration:none}
+.shots img{width:100%;border-radius:12px;margin-bottom:10px}
+.shots a:hover{color:var(--s);text-decoration:underline}
+.shots small{font-size:15px;font-weight:400;color:var(--mut)}
+html:has(#view[open]){overflow:hidden}
+#view{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#04141b;color:#f1fbfb}
+#view[open]{display:grid;place-content:center;justify-items:center;gap:14px}
+#view img{width:min(94vw,calc((100vh - 150px)*16/9),1600px);aspect-ratio:16/9;border-radius:10px}
+#view p{font-size:17px;text-align:center;padding:0 16px}
+#view div{display:flex;gap:10px}
+#view button{min-height:46px;padding:0 20px;border:0;border-radius:10px;background:#fdb5ac;color:#3d1512;font:700 16px/1 Fig,"Segoe UI",system-ui,sans-serif;cursor:pointer}
+#view button:hover{text-decoration:underline;text-underline-offset:4px}
+#view :focus-visible{outline-color:#fff}
+footer.wrap{margin-top:76px;padding-top:26px;padding-bottom:44px}
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
+footer p{max-width:80ch}
+@media(max-width:900px){.hero .wrap,.two{grid-template-columns:minmax(0,1fr)}.hero .wrap{gap:30px;padding-top:36px;padding-bottom:40px}.top nav{display:none}section{padding-top:52px}}
+@media(max-width:600px){.wrap{padding-left:18px;padding-right:18px}.top{padding:0 12px}.forms{grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:20px 14px}.shots{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:20px 14px}.shots a{font-size:15px}}
+</style>
+</head>
+<body>
+<header class="top"><button type="button" class="pk" popovertarget="packs" aria-label="Merfolk Forms: change datapack wiki"><img src="../pictures/icon-merfolk-forms.png" width="40" height="40" alt=""></button><a class="brand" href="#top">Merfolk Forms Wiki</a>
+<nav aria-label="Sections"><a href="#bangle">The Tide Bangle</a><a href="#powers">Powers</a><a href="#forms">Forms</a><a href="#gallery">Gallery</a><a href="#install">Install</a><a href="#know">Good to know</a></nav></header>
+<div id="packs" popover role="group" aria-label="Datapack wikis"><a href="../wicked-witch/index.html"><img src="../pictures/icon-wicked-witch.png" width="40" height="40" alt="" loading="lazy">Wicked Witch</a><a href="../spectral-abilities/index.html"><img src="../pictures/icon-spectral-abilities.png" width="40" height="40" alt="" loading="lazy">Spectral Abilities</a><a href="../keyblade/index.html"><img src="../pictures/icon-keyblade.png" width="40" height="40" alt="" loading="lazy">Keyblade</a><a href="index.html" aria-current="page"><img src="../pictures/icon-merfolk-forms.png" width="40" height="40" alt="" loading="lazy">Merfolk Forms</a><a class="all" href="../index.html">All the datapack wikis</a></div>
+
+<div class="hero" id="top"><div class="wrap">
+<div>
+<h1>Merfolk Forms</h1>
+<p>Gain the ability to live underwater. Craft the Tide Bangle, right click, and you are a mermaid or a cecaelia, half human and half octopus.</p>
+<p class="need">Version 1.0, for Minecraft Java 26.4. No mod needed.</p>
+</div>
+<picture><source srcset="pictures/swim.jpg" media="(prefers-reduced-motion: reduce)"><img src="pictures/swim.gif" width="720" height="405" alt="A mermaid and a cecaelia swimming above a coral reef"></picture>
+</div></div>
+
+<main class="wrap">
+
+<section id="bangle">
+<h2>The Tide Bangle</h2>
+<div class="two">
+<img src="pictures/recipe.png" width="840" height="590" alt="Recipe in a crafting table. Corners: coral. Top and bottom: nautilus shell. Left and right: prismarine crystals. Middle: heart of the sea.">
+<div>
+<ul>
+<li><b>1 heart of the sea</b>, in the middle</li>
+<li><b>2 nautilus shells</b>, above and below</li>
+<li><b>2 prismarine crystals</b>, left and right</li>
+<li><b>4 living corals or coral fans</b> in the corners, of any kind and in any mix. Dead coral does not work</li>
+</ul>
+<p>The recipe appears in your recipe book as soon as you find one of these ingredients. The bangle is never used up.</p>
+</div>
+</div>
+<h3>How to use it</h3>
+<div class="two">
+<div>
+<table>
+<tr><th scope="row">Right click</th><td>Transform, or turn back</td></tr>
+<tr><th scope="row">Sneak + right click</th><td>Open the menu and choose your form</td></tr>
+</table>
+<p style="margin-top:18px">Hold the bangle in your main hand. In the menu, point at a button to see the form, then click to take it. If you are already transformed, you change at once. If not, you get it at the next right click.</p>
+</div>
+<img src="pictures/menu.jpg" width="1280" height="720" alt="The menu, Choose your form, with 24 buttons and a picture of the Sunset Tail" loading="lazy">
+</div>
+</section>
+
+<section id="powers">
+<h2>Powers</h2>
+<p>All the forms have the same powers. They last until you turn back: no time limit, no cooldown.</p>
+<table style="margin-top:14px;max-width:820px">
+<tr><th scope="row">Conduit Power</th><td>In the water you never run out of air, you see clearly and you mine faster</td></tr>
+<tr><th scope="row">Dolphin's Grace</th><td>You swim much faster</td></tr>
+<tr><th scope="row">Protection</th><td>The same as a full diamond armor, and it never breaks</td></tr>
+</table>
+</section>
+
+<section id="forms">
+<h2>The 24 forms</h2>
+<p>Your head keeps your own skin. On land a tail is coiled under you, in the water it stretches and beats as you swim. The arms of a cecaelia swim too.</p>
+<h3>16 mermaid tails</h3>
+<ul class="forms">
+<li><img src="pictures/forms/lagoon-tail.png" width="256" height="256" alt="" loading="lazy"><b>Lagoon</b><span>Two round lobes</span></li>
+<li><img src="pictures/forms/coral-tail.png" width="256" height="256" alt="" loading="lazy"><b>Coral</b><span>A round fan</span></li>
+<li><img src="pictures/forms/abyss-tail.png" width="256" height="256" alt="" loading="lazy"><b>Abyss</b><span>A crescent, like a shark</span></li>
+<li><img src="pictures/forms/pearl-tail.png" width="256" height="256" alt="" loading="lazy"><b>Pearl</b><span>A long veil</span></li>
+<li><img src="pictures/forms/ember-tail.png" width="256" height="256" alt="" loading="lazy"><b>Ember</b><span>A long veil</span></li>
+<li><img src="pictures/forms/kelp-tail.png" width="256" height="256" alt="" loading="lazy"><b>Kelp</b><span>Ribbons of kelp</span></li>
+<li><img src="pictures/forms/orchid-tail.png" width="256" height="256" alt="" loading="lazy"><b>Orchid</b><span>Two round lobes</span></li>
+<li><img src="pictures/forms/sunset-tail.png" width="256" height="256" alt="" loading="lazy"><b>Sunset</b><span>A long fork</span></li>
+<li><img src="pictures/forms/frost-tail.png" width="256" height="256" alt="" loading="lazy"><b>Frost</b><span>Spines and a web</span></li>
+<li><img src="pictures/forms/orca-tail.png" width="256" height="256" alt="" loading="lazy"><b>Orca</b><span>A crescent, like a shark</span></li>
+<li><img src="pictures/forms/koi-tail.png" width="256" height="256" alt="" loading="lazy"><b>Koi</b><span>A round fan</span></li>
+<li><img src="pictures/forms/lionfish-tail.png" width="256" height="256" alt="" loading="lazy"><b>Lionfish</b><span>Spines and a web</span></li>
+<li><img src="pictures/forms/clownfish-tail.png" width="256" height="256" alt="" loading="lazy"><b>Clownfish</b><span>A round fan</span></li>
+<li><img src="pictures/forms/reef-shark-tail.png" width="256" height="256" alt="" loading="lazy"><b>Reef Shark</b><span>A crescent, like a shark</span></li>
+<li><img src="pictures/forms/goldfish-tail.png" width="256" height="256" alt="" loading="lazy"><b>Goldfish</b><span>A long veil</span></li>
+<li><img src="pictures/forms/jade-tail.png" width="256" height="256" alt="" loading="lazy"><b>Jade</b><span>Two round lobes</span></li>
+</ul>
+<h3>8 cecaelias</h3>
+<ul class="forms">
+<li><img src="pictures/forms/ink-cecaelia.png" width="256" height="256" alt="" loading="lazy"><b>Ink</b><span>Eight mottled arms</span></li>
+<li><img src="pictures/forms/blue-ring-cecaelia.png" width="256" height="256" alt="" loading="lazy"><b>Blue-ring</b><span>Eight arms, blue rings that glow</span></li>
+<li><img src="pictures/forms/crimson-cecaelia.png" width="256" height="256" alt="" loading="lazy"><b>Crimson</b><span>Eight mottled arms</span></li>
+<li><img src="pictures/forms/ghost-cecaelia.png" width="256" height="256" alt="" loading="lazy"><b>Ghost</b><span>Eight smooth arms</span></li>
+<li><img src="pictures/forms/deepsea-cecaelia.png" width="256" height="256" alt="" loading="lazy"><b>Deepsea</b><span>Eight dark arms, lights of the deep</span></li>
+<li><img src="pictures/forms/reef-cecaelia.png" width="256" height="256" alt="" loading="lazy"><b>Reef</b><span>Eight spotted arms</span></li>
+<li><img src="pictures/forms/dumbo-cecaelia.png" width="256" height="256" alt="" loading="lazy"><b>Dumbo</b><span>Webbed arms, fins like ears</span></li>
+<li><img src="pictures/forms/mimic-cecaelia.png" width="256" height="256" alt="" loading="lazy"><b>Mimic</b><span>Eight striped arms</span></li>
+</ul>
+</section>
+
+<section id="gallery">
+<h2>Gallery</h2>
+<ul class="shots">
+<li><a href="pictures/gallery/coral-gate.jpg" data-t="At the coral gate"><img src="pictures/gallery/coral-gate-small.jpg" width="640" height="360" alt="Mermaids and cecaelias in front of a gate in a coral reef" loading="lazy">At the coral gate</a></li>
+<li><a href="pictures/gallery/swim-mermaid.gif" data-t="A mermaid swimming"><img src="pictures/gallery/swim-mermaid-small.jpg" width="640" height="360" alt="A mermaid with an orange and pink tail swimming above a coral reef" loading="lazy">A mermaid swimming <small>(animated)</small></a></li>
+<li><a href="pictures/gallery/swim-octopus.gif" data-t="A cecaelia swimming"><img src="pictures/gallery/swim-octopus-small.jpg" width="640" height="360" alt="A cecaelia with blue rings on the arms swimming above a coral reef" loading="lazy">A cecaelia swimming <small>(animated)</small></a></li>
+<li><a href="pictures/gallery/all-tails.jpg" data-t="The 16 mermaid tails"><img src="pictures/gallery/all-tails-small.jpg" width="640" height="360" alt="The 16 mermaid tails side by side, with their names" loading="lazy">The 16 mermaid tails</a></li>
+<li><a href="pictures/gallery/all-cecaelias.jpg" data-t="The 8 cecaelias"><img src="pictures/gallery/all-cecaelias-small.jpg" width="640" height="360" alt="The 8 cecaelias side by side, with their names" loading="lazy">The 8 cecaelias</a></li>
+<li><a href="pictures/gallery/the-gate.jpg" data-t="Swimming to the gate"><img src="pictures/gallery/the-gate-small.jpg" width="640" height="360" alt="Mermaids and a cecaelia swimming to a gate in a coral reef" loading="lazy">Swimming to the gate</a></li>
+<li><a href="pictures/gallery/shark-and-orca.jpg" data-t="Reef Shark and Orca"><img src="pictures/gallery/shark-and-orca-small.jpg" width="640" height="360" alt="Two mermaids, Reef Shark and Orca, swimming with dolphins and fish" loading="lazy">Reef Shark and Orca</a></li>
+<li><a href="pictures/gallery/deep-sea.jpg" data-t="In the deep sea"><img src="pictures/gallery/deep-sea-small.jpg" width="640" height="360" alt="Dark forms with glowing spots, with glow squids behind them" loading="lazy">In the deep sea</a></li>
+<li><a href="pictures/gallery/your-own-skin.jpg" data-t="The same tail on five skins"><img src="pictures/gallery/your-own-skin-small.jpg" width="640" height="360" alt="Five players with the Lagoon tail, each with their own head" loading="lazy">The same tail on five skins</a></li>
+<li><a href="pictures/gallery/on-land.jpg" data-t="On land"><img src="pictures/gallery/on-land-small.jpg" width="640" height="360" alt="Two mermaids with a coiled tail and a cecaelia on a beach at sunset" loading="lazy">On land</a></li>
+<li><a href="pictures/gallery/craft-the-bangle.jpg" data-t="Crafting the Tide Bangle"><img src="pictures/gallery/craft-the-bangle-small.jpg" width="640" height="360" alt="The recipe of the Tide Bangle in a crafting table" loading="lazy">Crafting the Tide Bangle</a></li>
+<li><a href="pictures/gallery/choose-your-form.jpg" data-t="Choosing a form"><img src="pictures/gallery/choose-your-form-small.jpg" width="640" height="360" alt="The menu, Choose your form, with its 24 buttons" loading="lazy">Choosing a form</a></li>
+</ul>
+</section>
+
+<section id="install">
+<h2>Install</h2>
+<div class="two">
+<div>
+<p>You need both files: the datapack and its resource pack.</p>
+<ol style="margin-top:14px">
+<li>Put <b>Merfolk Forms - V1.0 - MC 26.4.zip</b> in the <code>datapacks</code> folder of your world.</li>
+<li>Put <b>Merfolk Forms - V1.0 - MC 26.4 - RP.zip</b> in your <code>resourcepacks</code> folder and turn it on in Options, Resource Packs.</li>
+<li>Leave both zipped. Open the world, or type <code>/reload</code> if it is already open.</li>
+</ol>
+</div>
+<div>
+<p>Two commands, if you have cheats:</p>
+<table style="margin-top:6px">
+<tr><th scope="row">Get the bangle without crafting it</th><td><code>/function mermaidform:give</code></td></tr>
+<tr><th scope="row">Uninstall, before you remove the datapack</th><td><code>/function mermaidform:uninstall</code><br>Every player must be online: this gives their own armor back</td></tr>
+</table>
+</div>
+</div>
+</section>
+
+<section id="know">
+<h2>Good to know</h2>
+<ul>
+<li>Your own armor is put aside while you are transformed. It comes back when you turn back, and also if you die.</li>
+<li>You can't wear an elytra or another armor at the same time.</li>
+<li>On a server, each player has their own bangle and their own form. Every player needs the resource pack to see them.</li>
+<li>The forms don't show, or look broken? Check that the resource pack is on, then remove shader packs (Iris, OptiFine) and other resource packs that change the same shader.</li>
+</ul>
+</section>
+
+</main>
+
+<dialog id="view" aria-label="Picture">
+<img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" width="1600" height="900" alt="">
+<p aria-live="polite"></p>
+<div><button type="button" id="prev">Previous</button><button type="button" id="next" autofocus>Next</button><button type="button" id="shut">Close</button></div>
+</dialog>
+
+<footer class="wrap">
+<p>3D models shown with <a href="https://github.com/Godlander/objmc">objmc</a> by Godlander (MIT licence). Title font: <a href="https://fonts.google.com/specimen/Spirax">Spirax</a> by Brenda Gallo (SIL Open Font License).</p>
+<p style="margin-top:8px">A fan-made datapack. NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</p>
+<p style="margin-top:8px"><a href="../index.html">All the datapack wikis</a></p>
+</footer>
+<script>
+// the menu of the packs opens under its button
+(function(){var m=document.getElementById('packs');
+m.addEventListener('beforetoggle',function(e){if(e.newState!=='open')return;var r=document.querySelector('.pk').getBoundingClientRect();m.style.left=Math.max(8,r.left)+'px';m.style.top=r.bottom+8+'px'});
+addEventListener('scroll',function(){if(m.matches(':popover-open'))m.hidePopover()},{passive:true})})();
+// the gallery : a picture opens on the page, the arrow keys change it (without this script, the link opens the picture)
+(function(){var d=document.getElementById('view'),im=d.querySelector('img'),ca=d.querySelector('p'),all=[].slice.call(document.querySelectorAll('.shots a')),n=0,x=0;
+function show(i){n=(i+all.length)%all.length;var a=all[n],s=a.querySelector('img'),big=new Image(),me=n;im.src=s.src;im.alt=s.alt;ca.textContent=a.dataset.t+' ('+(n+1)+' of '+all.length+')';big.onload=function(){if(me===n&&d.open)im.src=big.src};big.src=a.href}
+all.forEach(function(a,i){a.addEventListener('click',function(e){if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();d.showModal();show(i)})});
+document.getElementById('prev').onclick=function(){show(n-1)};document.getElementById('next').onclick=function(){show(n+1)};document.getElementById('shut').onclick=function(){d.close()};
+d.addEventListener('click',function(e){if(e.target===d)d.close()});
+d.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')show(n-1);if(e.key==='ArrowRight')show(n+1)});
+d.addEventListener('touchstart',function(e){x=e.touches[0].clientX},{passive:true});
+d.addEventListener('touchend',function(e){var m=e.changedTouches[0].clientX-x;if(Math.abs(m)>60)show(n+(m<0?1:-1))})})();
+</script>
+</body>
+</html>
