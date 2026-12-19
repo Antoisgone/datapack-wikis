@@ -17,18 +17,20 @@ h1,h2,p{margin:0}
 h1{font:600 clamp(46px,6vw,76px)/1 Grenze,Georgia,serif;padding-top:clamp(36px,7vh,80px)}
 h1+p{color:var(--mut);font-size:19px;margin:14px 0 36px;max-width:60ch}
 .packs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:26px}
-.pack{--s:#2c6b35;--on:#fff;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;color:inherit;text-decoration:none}
-.pack.spectral{--s:#5a3fa6}
+.pack{--s:#387818;--on:#fff;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;color:inherit;text-decoration:none}
+.pack.spectral{--s:#1a6b4d}
 .pack.keyblade{--s:#2b4fa8}
 .pack img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
 .pack div{padding:22px 26px 26px;display:flex;flex-direction:column;align-items:flex-start;gap:10px;flex:1}
 .pack h2{font-size:27px;font-weight:750;line-height:1.2}
+.pack h2{display:flex;align-items:center;gap:14px}
+.pack .ico{width:60px;height:60px;aspect-ratio:1;flex:none}
 .pack p{color:var(--mut)}
 .pack span{margin-top:auto;display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:10px;background:var(--s);color:var(--on);font-weight:700}
 .pack:hover{border-color:var(--s)}
 .pack:hover span{text-decoration:underline;text-underline-offset:4px}
 .pack:focus-visible{outline:3px solid var(--s);outline-offset:3px}
-@media(prefers-color-scheme:dark){.pack{--s:#8fce8e;--on:#14211a}.pack.spectral{--s:#c3aef8;--on:#1f1440}.pack.keyblade{--s:#9dbcff;--on:#131c35}}
+@media(prefers-color-scheme:dark){.pack{--s:#93d45f;--on:#16240b}.pack.spectral{--s:#8fecc0;--on:#0a2419}.pack.keyblade{--s:#9dbcff;--on:#131c35}}
 footer{padding-top:44px;padding-bottom:44px;font-size:14px;color:var(--mut)}
 footer p{max-width:80ch}
 @media(max-width:600px){main,footer{padding-left:18px;padding-right:18px}.pack div{padding:18px 20px 22px}}
@@ -44,7 +46,7 @@ footer p{max-width:80ch}
 <a class="pack" href="wicked-witch/index.html">
 <img src="pictures/wicked-witch.jpg" width="1280" height="720" alt="The Wicked Witch datapack: the Witch's Homestead in a purple forest">
 <div>
-<h2>Wicked Witch</h2>
+<h2><img class="ico" src="pictures/icon-wicked-witch.png" width="60" height="60" alt="">Wicked Witch</h2>
 <p>Become the Wicked Witch, a coven witch or a soul witch. Learn spells, brew, fly a broom and explore the Witch Realm.</p>
 <span>Open the Wicked Witch wiki</span>
 </div>
@@ -53,7 +55,7 @@ footer p{max-width:80ch}
 <a class="pack spectral" href="spectral-abilities/index.html">
 <img src="pictures/spectral-abilities.jpg" width="1280" height="720" alt="The Spectral Abilities datapack: a crowd of ghosts under an orange moon">
 <div>
-<h2>Spectral Abilities</h2>
+<h2><img class="ico" src="pictures/icon-spectral-abilities.png" width="60" height="60" alt="">Spectral Abilities</h2>
 <p>Become a ghost. Catch 31 wild ghosts, mix them, unlock their True Forms and open the Spectral Realm.</p>
 <span>Open the Spectral Abilities wiki</span>
 </div>
@@ -62,7 +64,7 @@ footer p{max-width:80ch}
 <a class="pack keyblade" href="keyblade/index.html">
 <img src="pictures/keyblade.jpg" width="1280" height="720" alt="The Keyblade datapack: a keyblade wielder facing Heartless at sunset">
 <div>
-<h2>Keyblade</h2>
+<h2><img class="ico" src="pictures/icon-keyblade.png" width="60" height="60" alt="">Keyblade</h2>
 <p>A Kingdom Hearts fan datapack. Become a keyblade wielder, with 136 keyblades, 100 spells, Drive Forms and Heartless to fight.</p>
 <span>Open the Keyblade wiki</span>
 </div>
