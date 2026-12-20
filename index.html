@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Datapack Wikis</title>
-<meta name="description" content="Player wikis for the Wicked Witch, Spectral Abilities, Keyblade and Merfolk Forms datapacks, for Minecraft Java.">
+<meta name="description" content="Player wikis for the Wicked Witch, Spectral Abilities, Keyblade, Merfolk Forms and Satan Soul datapacks, for Minecraft Java.">
 <style>
 @font-face{font-family:Grenze;src:url(fonts/title.woff2) format("woff2");font-weight:600;font-display:swap}
 @font-face{font-family:Fig;src:url(fonts/text.woff2) format("woff2");font-weight:400 800;font-display:swap}
@@ -21,6 +21,7 @@ h1+p{color:var(--mut);font-size:19px;margin:14px 0 36px;max-width:60ch}
 .pack.spectral{--s:#1a6b4d}
 .pack.keyblade{--s:#2b4fa8}
 .pack.merfolk{--s:#fdb5ac;--on:#3d1512}
+.pack.satan{--s:#f68ca2;--on:#3a0a1c}
 .pack img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
 .pack div{padding:22px 26px 26px;display:flex;flex-direction:column;align-items:flex-start;gap:10px;flex:1}
 .pack h2{font-size:27px;font-weight:750;line-height:1.2}
@@ -32,7 +33,9 @@ h1+p{color:var(--mut);font-size:19px;margin:14px 0 36px;max-width:60ch}
 .pack:hover span{text-decoration:underline;text-underline-offset:4px}
 .pack:focus-visible{outline:3px solid var(--s);outline-offset:3px}
 .pack.merfolk:focus-visible{outline-color:#a95654}
+.pack.satan:focus-visible{outline-color:#ac2444}
 @media(prefers-color-scheme:dark){.pack{--s:#93d45f;--on:#16240b}.pack.spectral{--s:#8fecc0;--on:#0a2419}.pack.keyblade{--s:#9dbcff;--on:#131c35}}
+@media(min-width:1010px){.pack:last-child:nth-child(odd){grid-column:1/-1;flex-direction:row}.pack:last-child:nth-child(odd)>img{width:calc(50% - 13px);flex:none}.pack:last-child:nth-child(odd)>div{justify-content:center;padding:26px 40px}.pack:last-child:nth-child(odd) span{margin-top:14px}}
 footer{padding-top:44px;padding-bottom:44px;font-size:14px;color:var(--mut)}
 footer p{max-width:80ch}
 @media(max-width:600px){main,footer{padding-left:18px;padding-right:18px}.pack div{padding:18px 20px 22px}}
@@ -78,6 +81,15 @@ footer p{max-width:80ch}
 <h2><img class="ico" src="pictures/icon-merfolk-forms.png" width="60" height="60" alt="">Merfolk Forms</h2>
 <p>Gain the ability to live underwater. Craft the Tide Bangle and choose between 16 mermaid tails and 8 cecaelias.</p>
 <span>Open the Merfolk Forms wiki</span>
+</div>
+</a>
+
+<a class="pack satan" href="satan-soul/index.html">
+<img src="pictures/satan-soul.jpg" width="1280" height="720" alt="The Satan Soul datapack: five demons in front of a castle, under a red moon">
+<div>
+<h2><img class="ico" src="pictures/icon-satan-soul.png" width="60" height="60" alt="">Satan Soul</h2>
+<p>Transform into demons. Craft the Satan Soul, choose between five demons, fly and cast 25 big spells.</p>
+<span>Open the Satan Soul wiki</span>
 </div>
 </a>
 
