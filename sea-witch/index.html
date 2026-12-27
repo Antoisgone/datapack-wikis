@@ -118,7 +118,7 @@ section>.spells{max-width:none}
 </head>
 <body>
 <header class="top"><button type="button" class="pk" popovertarget="packs" aria-label="Sea Witch: change datapack wiki"><img src="../pictures/icon-sea-witch.png" width="40" height="40" alt=""></button><a class="brand" href="#top">Sea Witch Wiki</a>
-<nav aria-label="Sections"><a href="#become">Become one</a><a href="#wand">Tide Wand</a><a href="#spells">Spells</a><a href="#forms">Forms</a><a href="#hexes">Hexes</a><a href="#familiars">Familiars</a><a href="#places">Places</a><a href="#hats">Hats</a><a href="#install">Install</a></nav></header>
+<nav aria-label="Sections"><a href="#become">Become one</a><a href="#wand">Tide Wand</a><a href="#spells">Spells</a><a href="#forms">Forms</a><a href="#hexes">Hexes</a><a href="#familiars">Familiars</a><a href="#places">Places</a><a href="#hats">Hats</a><!--crafts--><a href="#all-crafts">Crafts</a><!--/crafts--><a href="#install">Install</a></nav></header>
 <div id="packs" popover role="group" aria-label="Datapack wikis"><a href="../wicked-witch/index.html"><img src="../pictures/icon-wicked-witch.png" width="40" height="40" alt="" loading="lazy">Wicked Witch</a><a href="../spectral-abilities/index.html"><img src="../pictures/icon-spectral-abilities.png" width="40" height="40" alt="" loading="lazy">Spectral Abilities</a><a href="../keyblade/index.html"><img src="../pictures/icon-keyblade.png" width="40" height="40" alt="" loading="lazy">Keyblade</a><a href="../merfolk-forms/index.html"><img src="../pictures/icon-merfolk-forms.png" width="40" height="40" alt="" loading="lazy">Merfolk Forms</a><a href="index.html" aria-current="page"><img src="../pictures/icon-sea-witch.png" width="40" height="40" alt="" loading="lazy">Sea Witch</a><a href="../fairy-forms/index.html"><img src="../pictures/icon-fairy-forms.png" width="40" height="40" alt="" loading="lazy">Fairy Forms</a><a href="../wing-ring/index.html"><img src="../pictures/icon-wing-ring.png" width="40" height="40" alt="" loading="lazy">Wing Ring</a><a href="../satan-soul/index.html"><img src="../pictures/icon-satan-soul.png" width="40" height="40" alt="" loading="lazy">Satan Soul</a><a href="../climat-tact/index.html"><img src="../pictures/icon-climat-tact.png" width="40" height="40" alt="" loading="lazy">Climat Tact</a><a class="all" href="../index.html">All the datapack wikis</a></div>
 
 <div class="hero" id="top"><div class="wrap">
@@ -361,11 +361,16 @@ section>.spells{max-width:none}
 </ul>
 </section>
 
-<section id="gallery">
+<!--crafts--><section id="all-crafts">
+<h2>All the crafts</h2>
+<p>The crafting table, the Coral Altar and the cauldrons. Click the picture to see it large.</p>
+<a class="wcr" href="pictures/all-the-crafts.png" target="_blank" rel="noopener"><img src="pictures/all-the-crafts.png" width="3200" height="1800" alt="Every craft of Sea Witch, each with its things and its result" loading="lazy"></a>
+</section>
+
+<!--/crafts--><section id="gallery">
 <h2>Gallery</h2>
 <ul class="shots">
 <li><a href="pictures/gallery/aqua-metria.jpg" data-t="Aqua Metria"><img src="pictures/aqua-metria-small.jpg" width="960" height="540" alt="A giant spiral of water" loading="lazy">Aqua Metria</a></li>
-<li><a href="pictures/gallery/all-the-crafts.jpg" data-t="All the crafts"><img src="pictures/all-the-crafts-small.jpg" width="960" height="540" alt="Every craft of Sea Witch, each with its things and its result" loading="lazy">All the crafts</a></li>
 <li><a href="pictures/gallery/every-drop.jpg" data-t="Every Drop"><img src="pictures/every-drop-small.jpg" width="960" height="540" alt="A great ball of water over the head of a sea witch" loading="lazy">Every Drop</a></li>
 <li><a href="pictures/gallery/crushing-wave.jpg" data-t="Crushing Wave"><img src="pictures/crushing-wave-small.jpg" width="960" height="540" alt="A wave as high as a house" loading="lazy">Crushing Wave</a></li>
 <li><a href="pictures/gallery/octopus-arms.jpg" data-t="Octopus Arms"><img src="pictures/octopus-arms-small.jpg" width="960" height="540" alt="Eight arms of water around a sea witch" loading="lazy">Octopus Arms</a></li>
@@ -493,5 +498,14 @@ d.addEventListener('touchend',function(e){var m=e.changedTouches[0].clientX-x;if
 <p>Leave both files zipped. <a href="#install" onclick="this.closest('[popover]').hidePopover()">How to install</a></p>
 <button type="button" class="x" popovertarget="get" popovertargetaction="hide">Close</button>
 </div>
-<!--/dl--></body>
+<!--/dl--><!--crafts-->
+<style>
+.wcr{display:block;position:relative;max-width:1200px;margin:18px 0 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#1a1328;line-height:0}
+.wcr img{display:block;width:100%;max-width:none;height:auto;margin:0;border-radius:0}
+.wcr.tall{max-height:min(860px,88vh)}
+.wcr.tall::after{content:"Open the whole picture";position:absolute;inset:auto 0 0;padding:110px 20px 24px;background:linear-gradient(#120e1c00,#120e1cf5 62%);color:#fff;font-size:18px;font-weight:700;line-height:1.3;text-align:center}
+.wcr.tall:hover::after{text-decoration:underline;text-underline-offset:4px}
+.wcr:hover,.wcr:focus-visible{outline:3px solid var(--s,var(--acc,var(--hot,var(--green))));outline-offset:2px}
+</style>
+<!--/crafts--></body>
 </html>

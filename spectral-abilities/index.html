@@ -208,7 +208,9 @@ addEventListener('scroll',function(){if(m.matches(':popover-open'))m.hidePopover
 <li>Drop the nether star on the lantern and <b>stay close</b>. If you walk away, you get the star back.</li>
 </ol>
 <p>Four ghosts come out of the candles and enter you. You now have the <b>Classic</b> form, and a small ghost follows you when your powers are off.</p>
-</section>
+<!--crafts--><h2>The craft and the ritual on one picture</h2>
+<a class="wcr" href="https://antoisgone.github.io/datapack-wikis/spectral-abilities/pictures/all-the-crafts.png" target="_blank" rel="noopener" onclick="this.href=this.firstElementChild.currentSrc||this.href"><img src="pictures/all-the-crafts.png" width="1900" height="1069" alt="Every craft of Spectral Abilities, each with its things and its result" loading="lazy" onerror="this.onerror=null;this.src='https://antoisgone.github.io/datapack-wikis/spectral-abilities/pictures/all-the-crafts.png'"></a>
+<!--/crafts--></section>
 <section data-g="powers" data-c="Start here" data-p="tentacle_slam" data-d="Turn them on, read your screen, save your energy." data-t="Use your powers">
 <ul>
 <li><b>Right click</b> the item in slot 9 to turn your powers on or off. Your armor is kept safe, and you get it back when you turn them off.</li>
@@ -860,5 +862,14 @@ route();
 <p>Leave both files zipped. <a href="#guides/before" onclick="this.closest('[popover]').hidePopover()">How to install</a></p>
 <button type="button" class="x" popovertarget="get" popovertargetaction="hide">Close</button>
 </div>
-<!--/dl--></body>
+<!--/dl--><!--crafts-->
+<style>
+.wcr{display:block;position:relative;max-width:1200px;margin:18px 0 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#1a1328;line-height:0}
+.wcr img{display:block;width:100%;max-width:none;height:auto;margin:0;border-radius:0}
+.wcr.tall{max-height:min(860px,88vh)}
+.wcr.tall::after{content:"Open the whole picture";position:absolute;inset:auto 0 0;padding:110px 20px 24px;background:linear-gradient(#120e1c00,#120e1cf5 62%);color:#fff;font-size:18px;font-weight:700;line-height:1.3;text-align:center}
+.wcr.tall:hover::after{text-decoration:underline;text-underline-offset:4px}
+.wcr:hover,.wcr:focus-visible{outline:3px solid var(--s,var(--acc,var(--hot,var(--green))));outline-offset:2px}
+</style>
+<!--/crafts--></body>
 </html>
