@@ -125,7 +125,7 @@ section>.spells{max-width:none}
 <div>
 <h1>Sea Witch</h1>
 <p>An add-on that joins Wicked Witch and Merfolk Forms. Take your Tide Bangle to a Coral Altar under the sea and become a witch of the sea, with a Tide Wand, 21 spells of water and 12 merfolk forms full of dark magic.</p>
-<p class="need">Version 1.0, for Minecraft Java 26.4. No mod needed. It needs the two other datapacks: <a style="color:inherit" href="#install">what to install</a>.</p>
+<p class="need">Version 1.0, for Minecraft Java 26.4. No mod needed. It needs the two other datapacks: <a style="color:inherit" href="#install">what to install</a>.</p><!--dl--><p class="wdlp"><button type="button" class="wdl" popovertarget="get"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M6 1h4v5h4l-6 6-6-6h4zM2 13h12v2H2z"/></svg>Download 1.0</button></p><!--/dl-->
 </div>
 <img src="pictures/hero.jpg" width="1280" height="720" alt="A sea witch with a coral wand in front of a wave as high as a house, with a jellyfish and an octopus in bubbles of water">
 </div></div>
@@ -365,6 +365,7 @@ section>.spells{max-width:none}
 <h2>Gallery</h2>
 <ul class="shots">
 <li><a href="pictures/gallery/aqua-metria.jpg" data-t="Aqua Metria"><img src="pictures/aqua-metria-small.jpg" width="960" height="540" alt="A giant spiral of water" loading="lazy">Aqua Metria</a></li>
+<li><a href="pictures/gallery/all-the-crafts.jpg" data-t="All the crafts"><img src="pictures/all-the-crafts-small.jpg" width="960" height="540" alt="Every craft of Sea Witch, each with its things and its result" loading="lazy">All the crafts</a></li>
 <li><a href="pictures/gallery/every-drop.jpg" data-t="Every Drop"><img src="pictures/every-drop-small.jpg" width="960" height="540" alt="A great ball of water over the head of a sea witch" loading="lazy">Every Drop</a></li>
 <li><a href="pictures/gallery/crushing-wave.jpg" data-t="Crushing Wave"><img src="pictures/crushing-wave-small.jpg" width="960" height="540" alt="A wave as high as a house" loading="lazy">Crushing Wave</a></li>
 <li><a href="pictures/gallery/octopus-arms.jpg" data-t="Octopus Arms"><img src="pictures/octopus-arms-small.jpg" width="960" height="540" alt="Eight arms of water around a sea witch" loading="lazy">Octopus Arms</a></li>
@@ -390,13 +391,13 @@ section>.spells{max-width:none}
 </section>
 
 <section id="install">
-<h2>Install</h2>
+<h2>Install</h2><!--dl--><p class="wdlp"><button type="button" class="wdl" popovertarget="get"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M6 1h4v5h4l-6 6-6-6h4zM2 13h12v2H2z"/></svg>Download 1.0</button></p><!--/dl-->
 <div class="two">
 <div>
 <p>Sea Witch does not work alone. You need three datapacks, each with its resource pack:</p>
 <ol style="margin-top:14px">
 <li><b><a href="../merfolk-forms/index.html#install">Merfolk Forms</a></b>, 2.0 or newer</li>
-<li><b><a href="../wicked-witch/index.html">Wicked Witch</a></b>, newer than 6.8</li>
+<li><b><a href="../wicked-witch/index.html">Wicked Witch</a></b>, 7.0 or newer</li>
 <li><b>Sea Witch</b></li>
 </ol>
 </div>
@@ -456,5 +457,41 @@ d.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')show(n-1);if(e.k
 d.addEventListener('touchstart',function(e){x=e.touches[0].clientX},{passive:true});
 d.addEventListener('touchend',function(e){var m=e.changedTouches[0].clientX-x;if(Math.abs(m)>60)show(n+(m<0?1:-1))})})();
 </script>
-</body>
+<!--dl-->
+<style>
+.wget{position:fixed;inset:0;margin:auto;width:min(440px,calc(100vw - 24px));height:fit-content;max-height:calc(100vh - 24px);overflow:auto;box-sizing:border-box;padding:26px;border:1px solid var(--wl);border-radius:14px;background:var(--wb);color:var(--wi);box-shadow:0 14px 40px #0009;text-align:left}
+.wget::backdrop{background:#000a}
+.wget :is(h2,p,b,small,a,button){all:unset}
+.wget h2{display:block;font-size:23px;line-height:1.25;font-weight:750}
+.wget p{display:block;margin-top:8px;font-size:16px;line-height:1.5;color:var(--wm)}
+.wget p a{color:var(--wi);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.wget .f{display:flex;align-items:center;gap:16px;margin-top:14px;padding:14px 16px;border-radius:10px;background:var(--s);color:var(--on);cursor:pointer}
+.wget .f svg{flex:none;width:20px;height:20px}
+.wget .f b{display:block;font-size:17px;line-height:1.3;font-weight:700}
+.wget .f small{display:block;font-size:14.5px;line-height:1.35}
+.wget .f:hover b{text-decoration:underline;text-underline-offset:3px}
+.wget .f[data-ok]::after{content:"\2713";margin-left:auto;font-size:20px;font-weight:700}
+.wget .x{display:inline-flex;align-items:center;min-height:44px;margin-top:16px;padding:0 20px;border-radius:10px;box-shadow:inset 0 0 0 1px var(--wm);color:var(--wi);font-size:16px;font-weight:650;cursor:pointer}
+.wget .x:hover{box-shadow:inset 0 0 0 2px var(--wi)}
+.wget :is(a,button):focus-visible{outline:3px solid var(--wi);outline-offset:3px}
+.wdlp{margin:20px 0 18px!important}
+.hero .wdlp{margin:22px 0 0!important}
+.wdl{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border:0;border-radius:10px;background:#ffb6ee;color:#36103a;font-family:inherit;font-size:17px;font-weight:700;line-height:1.2;cursor:pointer}
+.wdl:hover{text-decoration:underline;text-underline-offset:4px}
+.wdl:focus-visible{outline:3px solid currentColor;outline-offset:3px;outline-color:#ffb6ee}
+.wdli{gap:10px;font-family:inherit}
+.act.wdla{margin-top:12px}
+.go.wdli{border:0;font-size:inherit;line-height:inherit;vertical-align:top;cursor:pointer}
+.next .btn.wdli{display:inline-flex;align-items:center;margin-left:10px;font-size:inherit;line-height:inherit;vertical-align:bottom}
+</style>
+<div id="get" popover class="wget" role="dialog" aria-labelledby="get-t" data-v="1.0" style="--s:#ffb6ee;--on:#36103a;--wb:var(--card);--wi:var(--ink);--wm:var(--mut);--wl:var(--line)">
+<h2 id="get-t">Download Sea Witch 1.0</h2>
+<p>For Minecraft Java 26.4. You need both files.</p>
+<a class="f" href="../downloads/sea-witch/Wicked%20Witch%20Add-on%20-%20Sea%20Witch%20-%20V1.0%20-%20MC%2026.4.zip" download onclick="this.dataset.ok=1"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M6 1h4v5h4l-6 6-6-6h4zM2 13h12v2H2z"/></svg><span><b>Datapack</b><small>831 KB, for the datapacks folder of your world</small></span></a>
+<a class="f" href="../downloads/sea-witch/Wicked%20Witch%20Add-on%20-%20Sea%20Witch%20-%20V1.0%20-%20MC%2026.4%20-%20RP.zip" download onclick="this.dataset.ok=1"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M6 1h4v5h4l-6 6-6-6h4zM2 13h12v2H2z"/></svg><span><b>Resource pack</b><small>15 MB, for your resourcepacks folder</small></span></a>
+<p>It also needs <a href="../merfolk-forms/index.html">Merfolk Forms</a> and <a href="../wicked-witch/index.html">Wicked Witch</a>.</p>
+<p>Leave both files zipped. <a href="#install" onclick="this.closest('[popover]').hidePopover()">How to install</a></p>
+<button type="button" class="x" popovertarget="get" popovertargetaction="hide">Close</button>
+</div>
+<!--/dl--></body>
 </html>
