@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Climat Tact Wiki</title>
+<meta name="description" content="How to craft the five Clima-Tacts, choose their 26 weather abilities and cast them: heat, cold, thunder, clouds, rain, snow and wind. A datapack for Minecraft Java 26.4.">
+<link rel="icon" href="../pictures/icon-climat-tact.png">
+<style>
+@font-face{font-family:"Jersey 10";src:url(../fonts/title-climat-tact.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Fig;src:url(../fonts/text.woff2) format("woff2");font-weight:400 800;font-display:swap}
+:root{color-scheme:dark;--bg:#1b2542;--deep:#111a31;--card:#22304f;--ink:#eef4ff;--mut:#b9c6df;--line:#34466f;--s:#ffd23b;--sky:#3f73c8}
+*{box-sizing:border-box}
+html{scroll-padding-top:88px;-webkit-text-size-adjust:100%;background:#0f1830}
+body{margin:0;position:relative;isolation:isolate;background:linear-gradient(var(--bg),var(--deep));color:var(--ink);font:17px/1.6 Fig,"Segoe UI",system-ui,sans-serif}
+h1,h2,h3,p,ul,ol{margin:0}
+h1,h2,h3,.brand{font-family:"Jersey 10","Courier New",monospace;font-weight:400;line-height:1.05;font-variant-ligatures:none}
+h2{font-size:clamp(40px,4.4vw,52px);margin-bottom:18px;display:flex;align-items:center;gap:16px}
+h2 img{width:48px;height:48px;flex:none}
+h3{font-size:31px;margin:36px 0 14px}
+a{color:var(--s);text-underline-offset:3px;text-decoration-thickness:1px}
+img{display:block;max-width:100%;height:auto}
+code{font:.88em Consolas,"Cascadia Mono",monospace;background:var(--line);padding:2px 7px;border-radius:5px;overflow-wrap:anywhere}
+th code{white-space:nowrap}
+:focus-visible{outline:3px solid var(--s);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1240px;margin:auto;padding:0 32px}
+.top{position:sticky;top:0;z-index:5;height:64px;display:flex;align-items:center;gap:12px;padding:0 20px;background:var(--card);border-bottom:1px solid var(--line)}
+.brand{font-size:30px;color:var(--ink);text-decoration:none;white-space:nowrap;display:flex;align-items:center;min-height:44px}
+.top nav{display:flex;align-self:stretch;margin-left:14px}
+.top nav a{display:flex;align-items:center;padding:0 12px;color:var(--ink);text-decoration:none;font-size:15px;font-weight:550;white-space:nowrap}
+.top nav a:hover{color:var(--s);text-decoration:underline}
+.pk{display:flex;align-items:center;gap:7px;flex:none;min-height:44px;padding:0 4px;margin:0;border:0;border-radius:10px;background:none;color:var(--ink);cursor:pointer}
+.pk:hover{background:var(--bg)}
+.pk img{width:40px;height:40px;flex:none}
+.pk::after{content:"";width:7px;height:7px;margin:-4px 4px 0 0;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
+#packs{position:fixed;inset:auto;margin:0;width:270px;max-width:calc(100vw - 16px);padding:6px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);box-shadow:0 14px 40px #0007}
+#packs a{display:flex;align-items:center;gap:12px;min-height:54px;padding:6px 10px;border-radius:8px;color:var(--ink);font-size:16px;font-weight:650;line-height:1.3;text-decoration:none}
+#packs a:hover,#packs a[aria-current]{background:var(--bg)}
+#packs a[aria-current]::after{content:"";width:8px;height:8px;margin-left:auto;border-radius:50%;background:var(--s)}
+#packs img{width:40px;height:40px;flex:none}
+#packs .all{min-height:44px;margin-top:6px;border-top:1px solid var(--line);border-radius:0 0 8px 8px;font-size:15px;font-weight:500}
+/* the weather : a stormy sky, flat clouds that drift high in a day sky (never behind the text), a sea of clouds under it, rain beside the text */
+body::before,.hero::after,.drift i,.rain i,.bolt,.px,footer,footer::before{image-rendering:pixelated}
+footer *{image-rendering:auto}
+body::before{content:"";position:absolute;inset:0;z-index:-1;background:url(pictures/weather/sky.png) 0 0/128px;pointer-events:none}
+.rain{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;display:none}
+.rain i{position:absolute;top:-640px;left:10px;width:104px;height:calc(100% + 640px);background:url(pictures/weather/rain.png) 0 0/104px 640px;animation:fall 2.6s linear infinite;opacity:.55}
+.rain i+i{left:auto;right:10px;background-position:0 300px;animation-duration:3.1s}
+@keyframes fall{to{transform:translateY(640px)}}
+@media(min-width:1440px){.rain{display:block}}
+.hero{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(#2f62b8,#6a9be6 70%,#8db4f0)}
+.drift{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.drift i{position:absolute;left:0;top:6px;width:calc(100% + 1024px);height:128px;background:url(pictures/weather/clouds.png) 0 0/1024px 128px repeat-x;animation:drift 160s linear infinite;opacity:.95}
+@keyframes drift{to{transform:translateX(-1024px)}}
+@media(prefers-reduced-motion:reduce){.drift i,.rain i{animation:none}}
+.hero::after{content:"";position:absolute;z-index:-1;left:0;right:0;bottom:0;height:144px;background:url(pictures/weather/sea.png) 50% 100%/1280px 144px repeat-x}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:48px;align-items:start;padding-top:52px;padding-bottom:150px}
+h1{font-size:clamp(60px,7.4vw,108px);color:#fff;padding-top:12px;text-shadow:0 5px 0 #1c3a78}
+.bolt{display:inline-block;width:48px;height:72px;vertical-align:-4px;margin-left:16px;background:url(pictures/weather/bolt.png) 0 0/100%;filter:drop-shadow(0 5px 0 #1c3a78)}
+.hero p{margin-top:18px;font-size:19px;max-width:44ch;text-shadow:0 2px 0 #1c3a78}
+.hero .need{font-size:16px;color:#e4eeff}
+.hero img{width:100%;border-radius:14px;box-shadow:0 10px 30px #13285a66}
+section{padding-top:68px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;align-items:start}
+.two img{border-radius:14px;outline:1px solid var(--line);outline-offset:-1px}
+.two p,.two ul,.two ol,section>p,section>ul{max-width:66ch}
+p+p,p+ul,ul+p,ol+p,table+p{margin-top:14px}
+ul,ol{padding-left:22px}
+li+li{margin-top:8px}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;vertical-align:top;padding:12px 16px 12px 0;border-bottom:1px solid var(--line)}
+th{font-weight:700;width:38%}
+.px{image-rendering:pixelated}
+/* the forecast : the five staffs as the days of a weather forecast */
+.forecast{list-style:none;padding:0;margin-top:22px!important;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;max-width:none!important}
+.forecast li{margin:0;display:flex;flex-direction:column;align-items:center;text-align:center;padding:16px 12px 18px;border-radius:14px;background:linear-gradient(#3561ad,#22304f 62%);border:1px solid #4a64a0}
+.forecast .day{font:400 18px/1 "Jersey 10",monospace;letter-spacing:.08em;text-transform:uppercase;color:#cfe0ff}
+.forecast .sym{width:48px;height:48px;margin:10px 0 4px}
+.forecast .staff{width:80px;height:80px}
+.forecast b{display:block;margin-top:8px;font-size:17px;line-height:1.25}
+.forecast p{margin-top:6px;font-size:14.5px;line-height:1.4;color:var(--mut)}
+.forecast .n{margin-top:10px;font:400 28px/1 "Jersey 10",monospace;color:var(--s)}
+.parts{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 32px;max-width:none!important}
+.parts li{margin:0;display:flex;gap:14px;align-items:flex-start;line-height:1.4}
+.parts img{width:48px;height:48px;flex:none}
+.parts b{display:block}
+.parts span{font-size:15px;color:var(--mut)}
+article{display:grid;grid-template-columns:96px minmax(0,1fr);gap:0 26px;margin-top:34px;padding-top:34px;border-top:1px solid var(--line)}
+article>img{width:96px;height:96px;grid-row:1/4}
+article h3{margin:0 0 4px;font-size:34px}
+article>p{color:var(--mut)}
+.spells{list-style:none;padding:0;margin:22px 0 0!important;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 28px}
+.spells li{margin:0;display:flex;gap:14px;align-items:flex-start;line-height:1.4}
+.spells img{width:48px;height:48px;flex:none}
+.spells p{font-size:15px;color:var(--mut)}
+.spells b{display:block;font-size:17px;color:var(--ink)}
+.spells i{display:block;font-style:normal;font-size:13.5px;color:#93a6c9;margin-top:3px}
+section>.shots{max-width:none}
+.shots{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:26px 24px}
+.shots li{margin:0}
+.shots a{display:block;color:var(--ink);font-weight:600;line-height:1.35;text-decoration:none}
+.shots img{width:100%;border-radius:12px;margin-bottom:10px}
+.shots a:hover{color:var(--s);text-decoration:underline}
+.cards{margin-top:22px!important;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px 20px}
+.cards img{border-radius:10px;margin-bottom:6px}
+.cards a{font-size:15px}
+html:has(#view[open]){overflow:hidden}
+#view{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#0b1224;color:var(--ink)}
+#view[open]{display:grid;place-content:center;justify-items:center;gap:14px}
+#view img{width:min(94vw,calc((100vh - 150px)*16/9),1600px);aspect-ratio:16/9;border-radius:10px;object-fit:contain}
+#view p{font-size:17px;text-align:center;padding:0 16px}
+#view div{display:flex;gap:10px}
+#view button{min-height:46px;padding:0 20px;border:0;border-radius:10px;background:var(--s);color:#2a2005;font:700 16px/1 Fig,"Segoe UI",system-ui,sans-serif;cursor:pointer}
+#view button:hover{text-decoration:underline;text-underline-offset:4px}
+#view :focus-visible{outline-color:#fff}
+footer{position:relative;margin-top:200px;background:linear-gradient(#e9eff8,#c3d0e4);color:#1b2542;font-size:14px}
+footer::before{content:"";position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:144px;background:url(pictures/weather/sea.png) 50% 100%/1280px 144px repeat-x;pointer-events:none}
+footer a{color:#24448a}
+footer .wrap{padding-top:14px;padding-bottom:40px}
+footer p{max-width:80ch}
+footer p+p{margin-top:8px}
+@media(max-width:1100px){.spells{grid-template-columns:repeat(2,minmax(0,1fr))}.forecast{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:900px){.hero .wrap,.two{grid-template-columns:minmax(0,1fr)}.hero .wrap{gap:30px;padding-top:36px;padding-bottom:120px}h1{padding-top:0}.bolt{width:32px;height:48px;margin-left:10px}.top nav{display:none}section{padding-top:52px}.parts{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.wrap{padding-left:18px;padding-right:18px}.top{padding:0 12px}.forecast{grid-template-columns:repeat(2,minmax(0,1fr))}article{grid-template-columns:64px minmax(0,1fr);gap:0 16px}article>img{width:64px;height:64px;grid-row:1/3}.spells{grid-column:1/-1;grid-template-columns:minmax(0,1fr);gap:16px}.shots{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:20px 14px}.shots a{font-size:15px}h2 img{width:36px;height:36px}}
+</style>
+</head>
+<body>
+<header class="top"><button type="button" class="pk" popovertarget="packs" aria-label="Climat Tact: change datapack wiki"><img src="../pictures/icon-climat-tact.png" width="40" height="40" alt=""></button><a class="brand" href="#top">Climat Tact Wiki</a>
+<nav aria-label="Sections"><a href="#staffs">The staffs</a><a href="#craft">Crafting</a><a href="#abilities">Abilities</a><a href="#controls">Controls</a><a href="#gallery">Gallery</a><a href="#install">Install</a><a href="#know">Good to know</a></nav></header>
+<div id="packs" popover role="group" aria-label="Datapack wikis"><a href="../wicked-witch/index.html"><img src="../pictures/icon-wicked-witch.png" width="40" height="40" alt="" loading="lazy">Wicked Witch</a><a href="../spectral-abilities/index.html"><img src="../pictures/icon-spectral-abilities.png" width="40" height="40" alt="" loading="lazy">Spectral Abilities</a><a href="../keyblade/index.html"><img src="../pictures/icon-keyblade.png" width="40" height="40" alt="" loading="lazy">Keyblade</a><a href="../merfolk-forms/index.html"><img src="../pictures/icon-merfolk-forms.png" width="40" height="40" alt="" loading="lazy">Merfolk Forms</a><a href="../sea-witch/index.html"><img src="../pictures/icon-sea-witch.png" width="40" height="40" alt="" loading="lazy">Sea Witch</a><a href="../fairy-forms/index.html"><img src="../pictures/icon-fairy-forms.png" width="40" height="40" alt="" loading="lazy">Fairy Forms</a><a href="../wing-ring/index.html"><img src="../pictures/icon-wing-ring.png" width="40" height="40" alt="" loading="lazy">Wing Ring</a><a href="../satan-soul/index.html"><img src="../pictures/icon-satan-soul.png" width="40" height="40" alt="" loading="lazy">Satan Soul</a><a href="index.html" aria-current="page"><img src="../pictures/icon-climat-tact.png" width="40" height="40" alt="" loading="lazy">Climat Tact</a><a class="all" href="../index.html">All the datapack wikis</a></div>
+
+<div class="hero" id="top"><div class="drift" aria-hidden="true"><i></i></div><div class="wrap">
+<div>
+<h1>Climat Tact<span class="bolt" aria-hidden="true"></span></h1>
+<p>Command the weather. Craft the Clima-Tact, make it better four times and cast 26 abilities: heat, cold, thunder, clouds, rain, snow and wind.</p>
+<p class="need">Version 1.0, for Minecraft Java 26.4. No mod needed.</p><!--dl--><p class="wdlp"><button type="button" class="wdl" popovertarget="get"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M6 1h4v5h4l-6 6-6-6h4zM2 13h12v2H2z"/></svg>Download 1.0</button></p><!--/dl-->
+</div>
+<img src="pictures/clouds.jpg" width="1440" height="810" alt="A player with the Grow Up Clima-Tact on a white cloud, a storm cloud with yellow lightning behind, the other four staffs and four weather balls in the air">
+</div></div>
+
+<div class="rain" aria-hidden="true"><i></i><i></i></div>
+
+<main class="wrap">
+
+<section id="staffs">
+<h2><img class="px" src="pictures/weather/sym-sun.png" width="16" height="16" alt="">The five Clima-Tacts</h2>
+<p>Each staff is made from the one before at a crafting table. A better staff gets new abilities, and the abilities it already had wait less and hit harder. One staff better: half the wait. Two: 3/8 of it. Three or more: a quarter. Each step adds a quarter of the first damage: Thunder Ball waits 1.2, 0.6, 0.45, 0.3 and 0.3 seconds and does 6, 7.5, 9, 10.5 and 12 damage.</p>
+<ul class="forecast">
+<li><span class="day">Staff 1</span><img class="sym px" src="pictures/weather/sym-sun.png" width="16" height="16" alt=""><img class="staff px" src="pictures/staffs/clima-tact.png" width="16" height="16" alt=""><b>Clima-Tact</b><p>Heat, Cool and Thunder Balls, and the first tempos</p><span class="n">+7</span></li>
+<li><span class="day">Staff 2</span><img class="sym px" src="pictures/weather/sym-cloud.png" width="16" height="16" alt=""><img class="staff px" src="pictures/staffs/perfect-clima-tact.png" width="16" height="16" alt=""><b>Perfect Clima-Tact</b><p>Swing Arm, clouds, rain and the Thunder Lance</p><span class="n">+4</span></li>
+<li><span class="day">Staff 3</span><img class="sym px" src="pictures/weather/sym-snow.png" width="16" height="16" alt=""><img class="staff px" src="pictures/staffs/sorcery-clima-tact.png" width="16" height="16" alt=""><b>Sorcery Clima-Tact</b><p>Weather Eggs, the Milky Road, the Raiun Rod</p><span class="n">+9</span></li>
+<li><span class="day">Staff 4</span><img class="sym px" src="pictures/weather/sym-wind.png" width="16" height="16" alt=""><img class="staff px" src="pictures/staffs/grow-clima-tact.png" width="16" height="16" alt=""><b>Sorcery Clima-Tact: Grow Up</b><p>Tornado, Zeus Breeze and Ninpo: Raitei</p><span class="n">+3</span></li>
+<li><span class="day">Staff 5</span><img class="sym px" src="pictures/weather/sym-thunder.png" width="16" height="16" alt=""><img class="staff px" src="pictures/staffs/zeus-clima-tact.png" width="16" height="16" alt=""><b>Zeus Clima-Tact</b><p>Raitei, the Thunder Shark and the Mace</p><span class="n">+3</span></li>
+</ul>
+</section>
+
+<section id="craft">
+<h2><img class="px" src="pictures/weather/sym-heat.png" width="16" height="16" alt="">Crafting</h2>
+<p>Seven parts, made at a crafting table. Each one is a plus: two items at the top and the bottom, two on the sides, one in the middle.</p>
+<ul class="shots cards">
+<li><a href="pictures/recipes/heat-rod.png" data-t="Heat Rod"><img src="pictures/recipes/heat-rod.png" width="840" height="590" alt="Heat Rod: Iron ingots at the top and the bottom, magma blocks on the sides, a lava bucket in the middle" loading="lazy">Heat Rod</a></li>
+<li><a href="pictures/recipes/cool-rod.png" data-t="Cool Rod"><img src="pictures/recipes/cool-rod.png" width="840" height="590" alt="Cool Rod: Iron ingots at the top and the bottom, snow blocks on the sides, a water bucket in the middle" loading="lazy">Cool Rod</a></li>
+<li><a href="pictures/recipes/thunder-rod.png" data-t="Thunder Rod"><img src="pictures/recipes/thunder-rod.png" width="840" height="590" alt="Thunder Rod: Iron ingots at the top and the bottom, redstone dust on the sides, a lightning rod in the middle" loading="lazy">Thunder Rod</a></li>
+<li><a href="pictures/recipes/usopp-toolbox.png" data-t="Usopp&#x27;s Toolbox"><img src="pictures/recipes/usopp-toolbox.png" width="840" height="590" alt="Usopp&#x27;s Toolbox: Diamonds at the top and the bottom, gold ingots on the sides, a clock in the middle" loading="lazy">Usopp's Toolbox</a></li>
+<li><a href="pictures/recipes/weather-ball.png" data-t="Weather Ball"><img src="pictures/recipes/weather-ball.png" width="840" height="590" alt="Weather Ball: Phantom membranes at the top and the bottom, breeze rods on the sides, a ghast tear in the middle" loading="lazy">Weather Ball</a></li>
+<li><a href="pictures/recipes/pop-green.png" data-t="Pop Green"><img src="pictures/recipes/pop-green.png" width="840" height="590" alt="Pop Green: Bone blocks at the top and the bottom, slime balls on the sides, an emerald in the middle" loading="lazy">Pop Green</a></li>
+<li><a href="pictures/recipes/zeus.png" data-t="Zeus"><img src="pictures/recipes/zeus.png" width="840" height="590" alt="Zeus: Lightning rods at the top and the bottom, Weather Balls on the sides, a nether star in the middle" loading="lazy">Zeus</a></li>
+</ul>
+<p style="margin-top:28px">Then the staffs. The three rods make the Clima-Tact. A staff and a part together in the grid make the next staff, and it keeps its abilities.</p>
+<ul class="shots cards">
+<li><a href="pictures/recipes/clima-tact.png" data-t="Clima-Tact"><img src="pictures/recipes/clima-tact.png" width="840" height="590" alt="Clima-Tact: The Heat Rod, the Cool Rod and the Thunder Rod, one above the other" loading="lazy">Clima-Tact</a></li>
+<li><a href="pictures/recipes/perfect.png" data-t="Perfect Clima-Tact"><img src="pictures/recipes/perfect.png" width="840" height="590" alt="Perfect Clima-Tact: A Clima-Tact and Usopp&#x27;s Toolbox, anywhere in the grid" loading="lazy">Perfect Clima-Tact</a></li>
+<li><a href="pictures/recipes/sorcery.png" data-t="Sorcery Clima-Tact"><img src="pictures/recipes/sorcery.png" width="840" height="590" alt="Sorcery Clima-Tact: A Perfect Clima-Tact and a Weather Ball, anywhere in the grid" loading="lazy">Sorcery Clima-Tact</a></li>
+<li><a href="pictures/recipes/grow-up.png" data-t="Sorcery Clima-Tact: Grow Up"><img src="pictures/recipes/grow-up.png" width="840" height="590" alt="Sorcery Clima-Tact: Grow Up: A Sorcery Clima-Tact and a Pop Green, anywhere in the grid" loading="lazy">Sorcery Clima-Tact: Grow Up</a></li>
+<li><a href="pictures/recipes/zeus-tact.png" data-t="Zeus Clima-Tact"><img src="pictures/recipes/zeus-tact.png" width="840" height="590" alt="Zeus Clima-Tact: A Grow Up Clima-Tact and Zeus, anywhere in the grid" loading="lazy">Zeus Clima-Tact</a></li>
+</ul>
+</section>
+
+<section id="abilities">
+<h2><img class="px" src="pictures/weather/sym-thunder.png" width="16" height="16" alt="">The abilities</h2>
+<p>Up to 8 at a time on a staff, in the order you choose. The time is how long you wait before you can cast it again, with the first staff that has it.</p>
+<article id="clima-tact">
+<img class="px" src="pictures/staffs/clima-tact.png" width="16" height="16" alt="" loading="lazy">
+<h3>Clima-Tact</h3>
+<p>The Heat Rod, the Cool Rod and the Thunder Rod, one above the other. 7 new abilities.</p>
+<ul class="spells">
+<li><img class="px" src="pictures/abilities/heat-ball.png" width="16" height="16" alt="" loading="lazy"><p><b>Heat Ball</b>Fires a ball of hot air that bursts in flames. Wait 0.8 s.</p></li>
+<li><img class="px" src="pictures/abilities/cool-ball.png" width="16" height="16" alt="" loading="lazy"><p><b>Cool Ball</b>Fires a ball of cold air that freezes. Wait 0.8 s.</p></li>
+<li><img class="px" src="pictures/abilities/thunder-ball.png" width="16" height="16" alt="" loading="lazy"><p><b>Thunder Ball</b>Fires a ball of electricity, who it hits cannot move. Wait 1.2 s.</p></li>
+<li><img class="px" src="pictures/abilities/thunderbolt-tempo.png" width="16" height="16" alt="" loading="lazy"><p><b>Thunderbolt Tempo</b>Heat and cold make a black cloud, then the lightning falls. Wait 5 s.<i>Perfect and Sorcery: Heat and cold make a wide black cloud, lightning falls again and again</i><i>Grow Up and Zeus: A big thundercloud on the tip, you swing it down: real lightning falls on your foes for 6 seconds</i></p></li>
+<li><img class="px" src="pictures/abilities/cyclone-tempo.png" width="16" height="16" alt="" loading="lazy"><p><b>Cyclone Tempo</b>Throws your Clima-Tact, it finds the foes and comes back. Wait 2 s.</p></li>
+<li><img class="px" src="pictures/abilities/mirage-tempo.png" width="16" height="16" alt="" loading="lazy"><p><b>Mirage Tempo</b>Nobody sees you for 8 seconds. Sprint + sneak: come back. Wait 10 s.</p></li>
+<li><img class="px" src="pictures/abilities/fata-morgana.png" width="16" height="16" alt="" loading="lazy"><p><b>Fata Morgana</b>In a big cloud you vanish, doubles of you walk everywhere. Wait 12 s.</p></li>
+</ul>
+</article>
+<article id="perfect-clima-tact">
+<img class="px" src="pictures/staffs/perfect-clima-tact.png" width="16" height="16" alt="" loading="lazy">
+<h3>Perfect Clima-Tact</h3>
+<p>A Clima-Tact and Usopp's Toolbox. Its Thunderbolt Tempo is a wide black cloud. 4 new abilities.</p>
+<ul class="spells">
+<li><img class="px" src="pictures/abilities/thunder-charge.png" width="16" height="16" alt="" loading="lazy"><p><b>Thunder Charge: Swing Arm</b>Thunder balls on the tip, then one enormous swing. Wait 4 s.</p></li>
+<li><img class="px" src="pictures/abilities/cloudy-tempo.png" width="16" height="16" alt="" loading="lazy"><p><b>Cloudy Tempo</b>A wide cloud for 20 seconds, the foes under it lose you. Wait 8 s.</p></li>
+<li><img class="px" src="pictures/abilities/rain-tempo.png" width="16" height="16" alt="" loading="lazy"><p><b>Rain Tempo</b>Real rain for 10 seconds, lightning hurts wet foes half more. Wait 8 s.</p></li>
+<li><img class="px" src="pictures/abilities/thunder-lance-tempo.png" width="16" height="16" alt="" loading="lazy"><p><b>Thunder Lance Tempo</b>A cloud of electricity, its lightning runs back to your staff through everybody, as far as 40 blocks. Wait 6 s.</p></li>
+</ul>
+</article>
+<article id="sorcery-clima-tact">
+<img class="px" src="pictures/staffs/sorcery-clima-tact.png" width="16" height="16" alt="" loading="lazy">
+<h3>Sorcery Clima-Tact</h3>
+<p>A Perfect Clima-Tact and a Weather Ball. 9 new abilities.</p>
+<ul class="spells">
+<li><img class="px" src="pictures/abilities/milky-ball.png" width="16" height="16" alt="" loading="lazy"><p><b>Milky Ball</b>Fires a ball that becomes a thick cloud, foes are stuck in it. Wait 4 s.</p></li>
+<li><img class="px" src="pictures/abilities/gust-sword.png" width="16" height="16" alt="" loading="lazy"><p><b>Gust Sword</b>A bubble bursts on the tip: a blade of air throws foes away. Wait 1.5 s.</p></li>
+<li><img class="px" src="pictures/abilities/thunderbreed-tempo.png" width="16" height="16" alt="" loading="lazy"><p><b>Weather Egg: Thunderbreed Tempo</b>An egg flies where you look and hatches a huge thundercloud: lightning for 10 seconds. Wait 15 s.</p></li>
+<li><img class="px" src="pictures/abilities/milky-road.png" width="16" height="16" alt="" loading="lazy"><p><b>Milky Road</b>A road of cloud where you look, 24 blocks, for 15 seconds. Wait 4 s.</p></li>
+<li><img class="px" src="pictures/abilities/raiun-rod.png" width="16" height="16" alt="" loading="lazy"><p><b>Black Ball: Raiun Rod</b>A whip of black clouds follows your eyes. Left click: it lashes out where you look and cracks with lightning. Wait 7 s.</p></li>
+<li><img class="px" src="pictures/abilities/thunder-trap.png" width="16" height="16" alt="" loading="lazy"><p><b>Thunder Trap</b>Little thunderclouds wait over a place for 20 seconds: lightning on who walks under them. Wait 10 s.</p></li>
+<li><img class="px" src="pictures/abilities/heat-egg.png" width="16" height="16" alt="" loading="lazy"><p><b>Heat Egg</b>A hot egg on the tip for 4 seconds: your hits burn and hurt much more, snow and ice melt. Wait 8 s.</p></li>
+<li><img class="px" src="pictures/abilities/yukigumo.png" width="16" height="16" alt="" loading="lazy"><p><b>Weather Egg: Yukigumo</b>An egg hatches a huge snow cloud: snow falls, foes under it freeze, water turns to ice. Wait 15 s.</p></li>
+<li><img class="px" src="pictures/abilities/rain-egg.png" width="16" height="16" alt="" loading="lazy"><p><b>Weather Egg: Rain Tempo</b>An egg hatches a huge rain cloud: real rain for 10 seconds, the foes under it are wet. Wait 15 s.</p></li>
+</ul>
+</article>
+<article id="grow-clima-tact">
+<img class="px" src="pictures/staffs/grow-clima-tact.png" width="16" height="16" alt="" loading="lazy">
+<h3>Sorcery Clima-Tact: Grow Up</h3>
+<p>A Sorcery Clima-Tact and a Pop Green. Its Thunderbolt Tempo is real lightning for 6 seconds. 3 new abilities.</p>
+<ul class="spells">
+<li><img class="px" src="pictures/abilities/tornado-tempo.png" width="16" height="16" alt="" loading="lazy"><p><b>Tornado Tempo</b>The wind spins at the tip of the staff, then a tornado shoots where you look: it carries the foes and throws them out. Wait 6 s.</p></li>
+<li><img class="px" src="pictures/abilities/zeus-breeze-tempo.png" width="16" height="16" alt="" loading="lazy"><p><b>Zeus Breeze Tempo</b>Zeus eats Black Balls and a thunder egg, grows enormous and follows your eyes: real lightning for 12 seconds. Right click again: he comes back. Wait 30 s.</p></li>
+<li><img class="px" src="pictures/abilities/ninpo-raitei.png" width="16" height="16" alt="" loading="lazy"><p><b>Ninpo: Raitei</b>Zeus eats a Weather Egg, you swing down and he flies over your target: a huge discharge all around, then lightning for 4 seconds. Right click again: he comes back. Wait 18 s.</p></li>
+</ul>
+</article>
+<article id="zeus-clima-tact">
+<img class="px" src="pictures/staffs/zeus-clima-tact.png" width="16" height="16" alt="" loading="lazy">
+<h3>Zeus Clima-Tact</h3>
+<p>A Grow Up Clima-Tact and Zeus. It has every ability. 3 new abilities.</p>
+<ul class="spells">
+<li><img class="px" src="pictures/abilities/raitei.png" width="16" height="16" alt="" loading="lazy"><p><b>Raitei</b>Zeus gathers his thunder on the tip, then a huge blast of electricity shoots where you look: through everybody for 40 blocks, real lightning where it ends. Wait 9 s.</p></li>
+<li><img class="px" src="pictures/abilities/thunder-shark-tempo.png" width="16" height="16" alt="" loading="lazy"><p><b>Thunder Shark Tempo</b>Point down: Zeus becomes a shark of thundercloud, you swing, he flies at your target and bursts (right click again: at once). Wait 10 s.</p></li>
+<li><img class="px" src="pictures/abilities/zeus-mace.png" width="16" height="16" alt="" loading="lazy"><p><b>Mace</b>Zeus turns the staff into a spiked mace for 10 seconds, till you choose another ability or right click again: it reaches 14 blocks, its hits strike with real lightning. Wait 20 s.</p></li>
+</ul>
+</article>
+</section>
+
+<section id="controls">
+<h2><img class="px" src="pictures/weather/sym-wind.png" width="16" height="16" alt="">Controls</h2>
+<div class="two">
+<table>
+<tr><th scope="row">Right click</th><td>Use the chosen ability. The description of the staff shows your list, an arrow on the chosen one</td></tr>
+<tr><th scope="row">Sprint + right click</th><td>The next ability</td></tr>
+<tr><th scope="row">Sneak + right click</th><td>The one before</td></tr>
+<tr><th scope="row">The staff in your off hand</th><td>Your abilities are in the hotbar: pick one and right click. Sneak + right click opens the menu: choose your 8 abilities and their order, on three pages</td></tr>
+<tr><th scope="row">Right click again</th><td>Stops a Zeus ability: Zeus Breeze, Ninpo: Raitei, Thunder Shark, the Mace</td></tr>
+<tr><th scope="row">Sprint + sneak</th><td>Ends Mirage Tempo</td></tr>
+<tr><th scope="row">Left click</th><td>With the Raiun Rod out: it lashes where you look</td></tr>
+</table>
+<div>
+<p>Two settings, for each player:</p>
+<table style="margin-top:6px">
+<tr><th scope="row"><code>/trigger climat.lightning</code></th><td>The next look of your lightning: yellow (the first), natural, storm, then yellow again. Real lightning stays as it is</td></tr>
+<tr><th scope="row"><code>/trigger climat.particles</code></th><td>The clouds of your abilities are made of particles instead of models, or models again</td></tr>
+</table>
+</div>
+</div>
+</section>
+
+<section id="gallery">
+<h2><img class="px" src="pictures/weather/sym-rain.png" width="16" height="16" alt="">Gallery</h2>
+<ul class="shots">
+<li><a href="pictures/gallery/thumbnail.jpg" data-t="On the clouds"><img src="pictures/gallery/thumbnail-small.jpg" width="640" height="360" alt="A player with the Grow Up Clima-Tact on a white cloud, under a storm cloud" loading="lazy">On the clouds</a></li>
+<li><a href="pictures/gallery/zeus-breeze.jpg" data-t="Zeus Breeze"><img src="pictures/gallery/zeus-breeze-small.jpg" width="640" height="360" alt="Zeus, a huge smiling storm cloud, rains real lightning on three foes" loading="lazy">Zeus Breeze</a></li>
+<li><a href="pictures/gallery/ninpo-raitei.jpg" data-t="Ninpo: Raitei"><img src="pictures/gallery/ninpo-raitei-small.jpg" width="640" height="360" alt="Zeus over the foes after the blast, real lightning falling from him" loading="lazy">Ninpo: Raitei</a></li>
+<li><a href="pictures/gallery/thunder-shark.jpg" data-t="Thunder Shark"><img src="pictures/gallery/thunder-shark-small.jpg" width="640" height="360" alt="A dark shark of cloud with yellow lightning flies from the staff at a foe" loading="lazy">Thunder Shark</a></li>
+<li><a href="pictures/gallery/raitei.jpg" data-t="Raitei"><img src="pictures/gallery/raitei-small.jpg" width="640" height="360" alt="The yellow blast of Raitei through three foes in a line" loading="lazy">Raitei</a></li>
+<li><a href="pictures/gallery/tornado.jpg" data-t="Tornado Tempo"><img src="pictures/gallery/tornado-small.jpg" width="640" height="360" alt="A tornado lying on its side flies from the staff and carries a foe" loading="lazy">Tornado Tempo</a></li>
+<li><a href="pictures/gallery/raiun-rod.jpg" data-t="Black Ball: Raiun Rod"><img src="pictures/gallery/raiun-rod-small.jpg" width="640" height="360" alt="A whip of black clouds with sparks curls out of the staff" loading="lazy">Black Ball: Raiun Rod</a></li>
+<li><a href="pictures/gallery/thunderbreed.jpg" data-t="Weather Egg: Thunderbreed Tempo"><img src="pictures/gallery/thunderbreed-small.jpg" width="640" height="360" alt="One huge storm cloud drops lightning on three foes" loading="lazy">Weather Egg: Thunderbreed Tempo</a></li>
+<li><a href="pictures/gallery/thunder-lance.jpg" data-t="Thunder Lance Tempo"><img src="pictures/gallery/thunder-lance-small.jpg" width="640" height="360" alt="Lightning runs back from a far cloud to the staff, through the foes" loading="lazy">Thunder Lance Tempo</a></li>
+<li><a href="pictures/gallery/trap-particles.jpg" data-t="Thunder Trap, in particles"><img src="pictures/gallery/trap-particles-small.jpg" width="640" height="360" alt="Seven little dark clouds of particles, small lightning flickering under them" loading="lazy">Thunder Trap, in particles</a></li>
+<li><a href="pictures/gallery/fata-morgana.jpg" data-t="Fata Morgana"><img src="pictures/gallery/fata-morgana-small.jpg" width="640" height="360" alt="Doubles of the player walk around a big white cloud" loading="lazy">Fata Morgana</a></li>
+<li><a href="pictures/gallery/milky-road.jpg" data-t="Milky Road"><img src="pictures/gallery/milky-road-small.jpg" width="640" height="360" alt="A road of white cloud goes up into the sky" loading="lazy">Milky Road</a></li>
+<li><a href="pictures/gallery/mace.jpg" data-t="Mace"><img src="pictures/gallery/mace-small.jpg" width="640" height="360" alt="The black Mace flies to a foe 10 blocks away on a long shaft, real lightning on the hit" loading="lazy">Mace</a></li>
+<li><a href="pictures/gallery/bolts-yellow.jpg" data-t="Lightning: yellow"><img src="pictures/gallery/bolts-yellow-small.jpg" width="640" height="360" alt="Yellow lightning models falling from a black cloud" loading="lazy">Lightning: yellow</a></li>
+<li><a href="pictures/gallery/bolts-natural.jpg" data-t="Lightning: natural"><img src="pictures/gallery/bolts-natural-small.jpg" width="640" height="360" alt="Thin white lightning models falling from a black cloud" loading="lazy">Lightning: natural</a></li>
+<li><a href="pictures/gallery/bolts-storm.jpg" data-t="Lightning: storm"><img src="pictures/gallery/bolts-storm-small.jpg" width="640" height="360" alt="Violet lightning models falling from a black cloud" loading="lazy">Lightning: storm</a></li>
+</ul>
+</section>
+
+<section id="install">
+<h2><img class="px" src="pictures/weather/sym-cool.png" width="16" height="16" alt="">Install</h2><!--dl--><p class="wdlp"><button type="button" class="wdl" popovertarget="get"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M6 1h4v5h4l-6 6-6-6h4zM2 13h12v2H2z"/></svg>Download 1.0</button></p><!--/dl-->
+<div class="two">
+<div>
+<p>You need both files: the datapack and its resource pack.</p>
+<ol style="margin-top:14px">
+<li>Put <b>Climat Tact - V1.0 - MC 26.4.zip</b> in the <code>datapacks</code> folder of your world.</li>
+<li>Put <b>Climat Tact - V1.0 - MC 26.4 - RP.zip</b> in your <code>resourcepacks</code> folder and turn it on in Options, Resource Packs.</li>
+<li>Leave both zipped. Open the world, or type <code>/reload</code> if it is already open.</li>
+</ol>
+</div>
+<div>
+<p>If you have cheats:</p>
+<table style="margin-top:6px">
+<tr><th scope="row">The five staffs and the seven parts</th><td><code>/function climat:give_all</code></td></tr>
+<tr><th scope="row">One staff</th><td><code>/function climat:give/clima_tact</code><br><code>perfect</code>, <code>sorcery</code>, <code>grow_up</code> or <code>zeus</code> instead of <code>clima_tact</code></td></tr>
+</table>
+</div>
+</div>
+</section>
+
+<section id="know">
+<h2><img class="px" src="pictures/weather/sym-snow.png" width="16" height="16" alt="">Good to know</h2>
+<ul>
+<li>Real lightning falls in the big attacks: Swing Arm, Thunder Lance, and everything of the Grow Up and the Zeus staffs. It never falls under a roof.</li>
+<li>Rain Tempo and the Rain Egg make real rain. Lightning hurts wet foes half more.</li>
+<li>The Weather Eggs fly where you look and hatch in the air, into one huge cloud.</li>
+<li>The Milky Road goes up like stairs: walk up into the sky without jumping.</li>
+<li>While Zeus is out (Zeus Breeze, Ninpo: Raitei, Thunder Shark), the other Zeus abilities wait. The others work.</li>
+<li>A cloud more than 8 blocks over the ground drops real lightning: a model would not reach the ground.</li>
+<li>The Mace reaches 14 blocks, and its hits strike with real lightning.</li>
+<li>A staff from an older version is renewed when you hold it. It keeps its abilities.</li>
+</ul>
+</section>
+
+</main>
+
+<dialog id="view" aria-label="Picture">
+<img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" width="1600" height="900" alt="">
+<p aria-live="polite"></p>
+<div><button type="button" id="prev">Previous</button><button type="button" id="next" autofocus>Next</button><button type="button" id="shut">Close</button></div>
+</dialog>
+
+<footer><div class="wrap">
+<p>Inspired by Nami's Clima-Tact in <i>One Piece</i>, by Eiichiro Oda. This is a fan-made pack, not an official one.</p>
+<p>Title font: <a href="https://fonts.google.com/specimen/Jersey+10">Jersey 10</a> by Sarah Cadigan-Fried (SIL Open Font License).</p>
+<p>NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</p>
+<p><a href="../index.html">All the datapack wikis</a></p>
+</div></footer>
+<script>
+// the menu of the packs opens under its button
+(function(){var m=document.getElementById('packs');
+m.addEventListener('beforetoggle',function(e){if(e.newState!=='open')return;var r=document.querySelector('.pk').getBoundingClientRect();m.style.left=Math.max(8,r.left)+'px';m.style.top=r.bottom+8+'px'});
+addEventListener('scroll',function(){if(m.matches(':popover-open'))m.hidePopover()},{passive:true})})();
+// the gallery and the recipe cards : a picture opens on the page, the arrow keys change it, among the pictures of its own list (without this script, the link opens the picture)
+(function(){var d=document.getElementById('view'),im=d.querySelector('img'),ca=d.querySelector('p'),all=[],n=0,x=0;
+function show(i){n=(i+all.length)%all.length;var a=all[n],s=a.querySelector('img'),big=new Image(),me=n;im.src=s.src;im.alt=s.alt;ca.textContent=a.dataset.t+' ('+(n+1)+' of '+all.length+')';big.onload=function(){if(me===n&&d.open)im.src=big.src};big.src=a.href}
+[].slice.call(document.querySelectorAll('.shots a')).forEach(function(a){a.addEventListener('click',function(e){if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();all=[].slice.call(a.closest('ul').querySelectorAll('a'));d.showModal();show(all.indexOf(a))})});
+document.getElementById('prev').onclick=function(){show(n-1)};document.getElementById('next').onclick=function(){show(n+1)};document.getElementById('shut').onclick=function(){d.close()};
+d.addEventListener('click',function(e){if(e.target===d)d.close()});
+d.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')show(n-1);if(e.key==='ArrowRight')show(n+1)});
+d.addEventListener('touchstart',function(e){x=e.touches[0].clientX},{passive:true});
+d.addEventListener('touchend',function(e){var m=e.changedTouches[0].clientX-x;if(Math.abs(m)>60)show(n+(m<0?1:-1))})})();
+</script>
+<!--dl-->
+<style>
+.wget{position:fixed;inset:0;margin:auto;width:min(440px,calc(100vw - 24px));height:fit-content;max-height:calc(100vh - 24px);overflow:auto;box-sizing:border-box;padding:26px;border:1px solid var(--wl);border-radius:14px;background:var(--wb);color:var(--wi);box-shadow:0 14px 40px #0009;text-align:left}
+.wget::backdrop{background:#000a}
+.wget :is(h2,p,b,small,a,button){all:unset}
+.wget h2{display:block;font-size:23px;line-height:1.25;font-weight:750}
+.wget p{display:block;margin-top:8px;font-size:16px;line-height:1.5;color:var(--wm)}
+.wget p a{color:var(--wi);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.wget .f{display:flex;align-items:center;gap:16px;margin-top:14px;padding:14px 16px;border-radius:10px;background:var(--s);color:var(--on);cursor:pointer}
+.wget .f svg{flex:none;width:20px;height:20px}
+.wget .f b{display:block;font-size:17px;line-height:1.3;font-weight:700}
+.wget .f small{display:block;font-size:14.5px;line-height:1.35}
+.wget .f:hover b{text-decoration:underline;text-underline-offset:3px}
+.wget .f[data-ok]::after{content:"\2713";margin-left:auto;font-size:20px;font-weight:700}
+.wget .x{display:inline-flex;align-items:center;min-height:44px;margin-top:16px;padding:0 20px;border-radius:10px;box-shadow:inset 0 0 0 1px var(--wm);color:var(--wi);font-size:16px;font-weight:650;cursor:pointer}
+.wget .x:hover{box-shadow:inset 0 0 0 2px var(--wi)}
+.wget :is(a,button):focus-visible{outline:3px solid var(--wi);outline-offset:3px}
+.wdlp{margin:20px 0 18px!important}
+.hero .wdlp{margin:22px 0 0!important}
+.wdl{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border:0;border-radius:10px;background:#ffd23b;color:#2a2005;font-family:inherit;font-size:17px;font-weight:700;line-height:1.2;cursor:pointer}
+.wdl:hover{text-decoration:underline;text-underline-offset:4px}
+.wdl:focus-visible{outline:3px solid currentColor;outline-offset:3px;outline-color:#ffd23b}
+.wdli{gap:10px;font-family:inherit}
+.act.wdla{margin-top:12px}
+.go.wdli{border:0;font-size:inherit;line-height:inherit;vertical-align:top;cursor:pointer}
+.next .btn.wdli{display:inline-flex;align-items:center;margin-left:10px;font-size:inherit;line-height:inherit;vertical-align:bottom}
+</style>
+<div id="get" popover class="wget" role="dialog" aria-labelledby="get-t" data-v="1.0" style="--s:#ffd23b;--on:#2a2005;--wb:var(--card);--wi:var(--ink);--wm:var(--mut);--wl:var(--line)">
+<h2 id="get-t">Download Climat Tact 1.0</h2>
+<p>For Minecraft Java 26.4. You need both files.</p>
+<a class="f" href="../downloads/climat-tact/Climat%20Tact%20-%20V1.0%20-%20MC%2026.4.zip" download onclick="this.dataset.ok=1"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M6 1h4v5h4l-6 6-6-6h4zM2 13h12v2H2z"/></svg><span><b>Datapack</b><small>334 KB, for the datapacks folder of your world</small></span></a>
+<a class="f" href="../downloads/climat-tact/Climat%20Tact%20-%20V1.0%20-%20MC%2026.4%20-%20RP.zip" download onclick="this.dataset.ok=1"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M6 1h4v5h4l-6 6-6-6h4zM2 13h12v2H2z"/></svg><span><b>Resource pack</b><small>2.1 MB, for your resourcepacks folder</small></span></a>
+<p>Leave both files zipped. <a href="#install" onclick="this.closest('[popover]').hidePopover()">How to install</a></p>
+<button type="button" class="x" popovertarget="get" popovertargetaction="hide">Close</button>
+</div>
+<!--/dl--></body>
+</html>

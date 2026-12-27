@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Merfolk Forms Wiki</title>
-<meta name="description" content="How to craft the Tide Bangle, become a mermaid or a cecaelia, and choose between 24 forms. A datapack for Minecraft Java 26.4.">
+<meta name="description" content="How to craft the Tide Bangle, become a merfolk, choose between 139 forms and live in Merrowdeep, a world under the sea. A datapack for Minecraft Java 26.4.">
 <link rel="icon" href="../pictures/icon-merfolk-forms.png">
 <style>
 @font-face{font-family:Spirax;src:url(../fonts/title-merfolk.woff2) format("woff2");font-weight:400;font-display:swap}
@@ -91,19 +91,22 @@ footer::before{content:"";position:absolute;left:0;right:0;bottom:calc(100% - 1p
 footer .wrap{padding-top:14px;padding-bottom:40px}
 footer p{max-width:80ch}
 @media(max-width:900px){.hero .wrap,.two{grid-template-columns:minmax(0,1fr)}.hero .wrap{gap:30px;padding-top:36px;padding-bottom:40px}.top nav{display:none}section{padding-top:52px}}
+@media(max-width:1060px){.top nav{display:none}}
+.sub{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px 28px;max-width:none}
+.sub li{margin:0}
 @media(max-width:600px){.wrap{padding-left:18px;padding-right:18px}.top{padding:0 12px}.forms{grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:20px 14px}.shots{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:20px 14px}.shots a{font-size:15px}}
 </style>
 </head>
 <body>
 <header class="top"><button type="button" class="pk" popovertarget="packs" aria-label="Merfolk Forms: change datapack wiki"><img src="../pictures/icon-merfolk-forms.png" width="40" height="40" alt=""></button><a class="brand" href="#top">Merfolk Forms Wiki</a>
-<nav aria-label="Sections"><a href="#bangle">The Tide Bangle</a><a href="#powers">Powers</a><a href="#forms">Forms</a><a href="#gallery">Gallery</a><a href="#install">Install</a><a href="#know">Good to know</a></nav></header>
-<div id="packs" popover role="group" aria-label="Datapack wikis"><a href="../wicked-witch/index.html"><img src="../pictures/icon-wicked-witch.png" width="40" height="40" alt="" loading="lazy">Wicked Witch</a><a href="../spectral-abilities/index.html"><img src="../pictures/icon-spectral-abilities.png" width="40" height="40" alt="" loading="lazy">Spectral Abilities</a><a href="../keyblade/index.html"><img src="../pictures/icon-keyblade.png" width="40" height="40" alt="" loading="lazy">Keyblade</a><a href="index.html" aria-current="page"><img src="../pictures/icon-merfolk-forms.png" width="40" height="40" alt="" loading="lazy">Merfolk Forms</a><a href="../satan-soul/index.html"><img src="../pictures/icon-satan-soul.png" width="40" height="40" alt="" loading="lazy">Satan Soul</a><a class="all" href="../index.html">All the datapack wikis</a></div>
+<nav aria-label="Sections"><a href="#bangle">The Tide Bangle</a><a href="#powers">Powers</a><a href="#forms">Forms</a><a href="#trident">Trident</a><a href="#necklace">Necklace</a><a href="#merrowdeep">Merrowdeep</a><a href="#gallery">Gallery</a><a href="#install">Install</a></nav></header>
+<div id="packs" popover role="group" aria-label="Datapack wikis"><a href="../wicked-witch/index.html"><img src="../pictures/icon-wicked-witch.png" width="40" height="40" alt="" loading="lazy">Wicked Witch</a><a href="../spectral-abilities/index.html"><img src="../pictures/icon-spectral-abilities.png" width="40" height="40" alt="" loading="lazy">Spectral Abilities</a><a href="../keyblade/index.html"><img src="../pictures/icon-keyblade.png" width="40" height="40" alt="" loading="lazy">Keyblade</a><a href="index.html" aria-current="page"><img src="../pictures/icon-merfolk-forms.png" width="40" height="40" alt="" loading="lazy">Merfolk Forms</a><a href="../sea-witch/index.html"><img src="../pictures/icon-sea-witch.png" width="40" height="40" alt="" loading="lazy">Sea Witch</a><a href="../fairy-forms/index.html"><img src="../pictures/icon-fairy-forms.png" width="40" height="40" alt="" loading="lazy">Fairy Forms</a><a href="../wing-ring/index.html"><img src="../pictures/icon-wing-ring.png" width="40" height="40" alt="" loading="lazy">Wing Ring</a><a href="../satan-soul/index.html"><img src="../pictures/icon-satan-soul.png" width="40" height="40" alt="" loading="lazy">Satan Soul</a><a href="../climat-tact/index.html"><img src="../pictures/icon-climat-tact.png" width="40" height="40" alt="" loading="lazy">Climat Tact</a><a class="all" href="../index.html">All the datapack wikis</a></div>
 
 <div class="hero" id="top"><div class="wrap">
 <div>
 <h1>Merfolk Forms</h1>
-<p>Gain the ability to live underwater. Craft the Tide Bangle, right click, and you are a mermaid or a cecaelia, half human and half octopus.</p>
-<p class="need">Version 1.0, for Minecraft Java 26.4. No mod needed.</p>
+<p>Gain the ability to live underwater. Craft the Tide Bangle, right click, and you are a merfolk: a mermaid, a cecaelia, a jellyfish, a ray, a seahorse or an eel. Then swim through a Shell Gate into Merrowdeep, a whole world under the sea.</p>
+<p class="need">Version 2.0, for Minecraft Java 26.4. No mod needed.</p><!--dl--><p class="wdlp"><button type="button" class="wdl" popovertarget="get"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M6 1h4v5h4l-6 6-6-6h4zM2 13h12v2H2z"/></svg>Download 2.0</button></p><!--/dl-->
 </div>
 <picture><source srcset="pictures/swim.jpg" media="(prefers-reduced-motion: reduce)"><img src="pictures/swim.gif" width="720" height="405" alt="A mermaid and a cecaelia swimming above a coral reef"></picture>
 </div></div>
@@ -123,7 +126,7 @@ footer p{max-width:80ch}
 <li><b>2 prismarine crystals</b>, left and right</li>
 <li><b>4 living corals or coral fans</b> in the corners, of any kind and in any mix. Dead coral does not work</li>
 </ul>
-<p>The recipe appears in your recipe book as soon as you find one of these ingredients. The bangle is never used up.</p>
+<p>The recipe appears in your recipe book as soon as you find one of these ingredients. The bangle is never used up, but it must stay with you: drop it or put it in a chest and you turn back. In your off hand it still counts.</p>
 </div>
 </div>
 <h3>How to use it</h3>
@@ -132,35 +135,53 @@ footer p{max-width:80ch}
 <table>
 <tr><th scope="row">Right click</th><td>Transform, or turn back</td></tr>
 <tr><th scope="row">Sneak + right click</th><td>Open the menu and choose your form</td></tr>
+<tr><th scope="row">Sprint in the water</th><td>Swim fast</td></tr>
+<tr><th scope="row">Sneak while you swim fast</th><td>Dash</td></tr>
 </table>
-<p style="margin-top:18px">Hold the bangle in your main hand. In the menu, point at a button to see the form, then click to take it. If you are already transformed, you change at once. If not, you get it at the next right click.</p>
+<p style="margin-top:18px">Hold the bangle in your main hand. In the menu, each family has its own tab: click a tab to see its forms. Point at a picture to see the form large, with its name, then click to take it. The forms you have not found yet are dark shadows. If you are already transformed, you change at once. If not, you get it at the next right click.</p>
 </div>
-<img src="pictures/menu.jpg" width="1280" height="720" alt="The menu, Choose your form, with 24 buttons and a picture of the Sunset Tail" loading="lazy">
+<img src="pictures/menu.jpg" width="1280" height="720" alt="The menu, Your forms, with a tab for each of the six families, open on the fish tails with a frame on the Sunset Tail" loading="lazy">
 </div>
 </section>
 
 <section id="powers">
 <h2>Powers</h2>
-<p>All the forms have the same powers. They last until you turn back: no time limit, no cooldown.</p>
+<p>All the forms have the same powers. They last until you turn back, with no time limit and no icon on the screen.</p>
 <table style="margin-top:14px;max-width:820px">
-<tr><th scope="row">Conduit Power</th><td>In the water you never run out of air, you see clearly and you mine faster</td></tr>
-<tr><th scope="row">Dolphin's Grace</th><td>You swim much faster</td></tr>
+<tr><th scope="row">Conduit Power, Water Breathing</th><td>You never run out of air in the water</td></tr>
+<tr><th scope="row">Clear sight</th><td>You see under water as in the day</td></tr>
+<tr><th scope="row">Haste II</th><td>You mine fast in the water, even while you float</td></tr>
+<tr><th scope="row">Swim</th><td>24 blocks a second when you sprint, with Dolphin's Grace always on. Sneak while you swim fast: a dash, twice as fast for a moment, through a ring of bubbles</td></tr>
+<tr><th scope="row">Leap</th><td>Shoot out of the water like a dolphin. That fall does not hurt</td></tr>
+<tr><th scope="row">Sea floor</th><td>On the floor of the sea you walk, as on land. Above it you swim</td></tr>
 <tr><th scope="row">Protection</th><td>The same as a full diamond armor, and it never breaks</td></tr>
 </table>
+<h3>Out of the water</h3>
+<p>A merfolk is slow on land and has 90 seconds of breath, shown by a bar of bubbles. After 45 seconds you get dizzy, more and more often. After 90 seconds you suffocate, 1 heart every second. Water or rain gives your breath back in a few seconds, and turning back into a human stops it.</p>
 </section>
 
 <section id="forms">
-<h2>The 24 forms</h2>
-<p>Your head keeps your own skin. On land a tail is coiled under you, in the water it stretches and beats as you swim. The arms of a cecaelia swim too.</p>
-<h3>16 mermaid tails</h3>
+<h2>The 139 forms</h2>
+<p>Your head keeps your own skin. Every form glows softly in the dark. On land a tail is coiled under you, in the water it stretches and beats as you swim. The arms of a cecaelia swim too.</p>
+<h3>Find them</h3>
+<p>The first time you use the bangle, the sea gives you one form at random. You find the others as <b>Scales</b> (tails), <b>Pearls</b> (cecaelias) and <b>Charms</b> (the other families): in shipwrecks, ocean ruins, buried treasure, the suspicious sand of ocean ruins and the chests of Merrowdeep. Every elder guardian leaves one when it falls, and the Charm Keeper of a village sells the charm of its own form. Right-click it: the form is yours.</p>
+<h3>Nine colours</h3>
+<div class="two">
+<p>Every family has a form in each of nine colours: Lagoon, Coral, Pearl, Kelp, Orchid, Obsidian, Crimson, Jade and Emerald. They come first in the menu, in the same order in every family. After them, eight forms in each family are real sea animals, such as the Parrotfish, the Vampire Squid and the Sawfish.</p>
+<img src="pictures/gallery/colour-lagoon-small.jpg" width="640" height="360" alt="The Lagoon form of each family, each with its trident" loading="lazy">
+</div>
+<h3>30 mermaid tails</h3>
 <ul class="forms">
 <li><img src="pictures/forms/lagoon-tail.png" width="256" height="256" alt="" loading="lazy"><b>Lagoon</b><span>Two round lobes</span></li>
 <li><img src="pictures/forms/coral-tail.png" width="256" height="256" alt="" loading="lazy"><b>Coral</b><span>A round fan</span></li>
-<li><img src="pictures/forms/abyss-tail.png" width="256" height="256" alt="" loading="lazy"><b>Abyss</b><span>A crescent, like a shark</span></li>
 <li><img src="pictures/forms/pearl-tail.png" width="256" height="256" alt="" loading="lazy"><b>Pearl</b><span>A long veil</span></li>
-<li><img src="pictures/forms/ember-tail.png" width="256" height="256" alt="" loading="lazy"><b>Ember</b><span>A long veil</span></li>
 <li><img src="pictures/forms/kelp-tail.png" width="256" height="256" alt="" loading="lazy"><b>Kelp</b><span>Ribbons of kelp</span></li>
 <li><img src="pictures/forms/orchid-tail.png" width="256" height="256" alt="" loading="lazy"><b>Orchid</b><span>Two round lobes</span></li>
+<li><img src="pictures/forms/obsidian-tail.png" width="256" height="256" alt="" loading="lazy"><b>Obsidian</b><span>A tail of black glass</span></li>
+<li><img src="pictures/forms/ember-tail.png" width="256" height="256" alt="" loading="lazy"><b>Ember</b><span>A long veil</span></li>
+<li><img src="pictures/forms/jade-tail.png" width="256" height="256" alt="" loading="lazy"><b>Jade</b><span>Two round lobes</span></li>
+<li><img src="pictures/forms/emerald-tail.png" width="256" height="256" alt="" loading="lazy"><b>Emerald</b><span>Two long petals</span></li>
+<li><img src="pictures/forms/abyss-tail.png" width="256" height="256" alt="" loading="lazy"><b>Abyss</b><span>A crescent, like a shark</span></li>
 <li><img src="pictures/forms/sunset-tail.png" width="256" height="256" alt="" loading="lazy"><b>Sunset</b><span>A long fork</span></li>
 <li><img src="pictures/forms/frost-tail.png" width="256" height="256" alt="" loading="lazy"><b>Frost</b><span>Spines and a web</span></li>
 <li><img src="pictures/forms/orca-tail.png" width="256" height="256" alt="" loading="lazy"><b>Orca</b><span>A crescent, like a shark</span></li>
@@ -169,54 +190,353 @@ footer p{max-width:80ch}
 <li><img src="pictures/forms/clownfish-tail.png" width="256" height="256" alt="" loading="lazy"><b>Clownfish</b><span>A round fan</span></li>
 <li><img src="pictures/forms/reef-shark-tail.png" width="256" height="256" alt="" loading="lazy"><b>Reef Shark</b><span>A crescent, like a shark</span></li>
 <li><img src="pictures/forms/goldfish-tail.png" width="256" height="256" alt="" loading="lazy"><b>Goldfish</b><span>A long veil</span></li>
-<li><img src="pictures/forms/jade-tail.png" width="256" height="256" alt="" loading="lazy"><b>Jade</b><span>Two round lobes</span></li>
+<li><img src="pictures/forms/mandarin-tail.png" width="256" height="256" alt="" loading="lazy"><b>Mandarin</b><span>Orange waves, a painted fan</span></li>
+<li><img src="pictures/forms/leafy-seadragon-tail.png" width="256" height="256" alt="" loading="lazy"><b>Leafy Seadragon</b><span>Leaves that drift</span></li>
+<li><img src="pictures/forms/betta-tail.png" width="256" height="256" alt="" loading="lazy"><b>Betta</b><span>A half moon of silk</span></li>
+<li><img src="pictures/forms/angler-tail.png" width="256" height="256" alt="" loading="lazy"><b>Angler</b><span>A lure in the dark</span></li>
+<li><img src="pictures/forms/parrotfish-tail.png" width="256" height="256" alt="" loading="lazy"><b>Parrotfish</b><span>Teal scales, pink fins and a beak</span></li>
+<li><img src="pictures/forms/mahi-mahi-tail.png" width="256" height="256" alt="" loading="lazy"><b>Mahi-mahi</b><span>Green and gold, a tall blue crest</span></li>
+<li><img src="pictures/forms/moorish-idol-tail.png" width="256" height="256" alt="" loading="lazy"><b>Moorish Idol</b><span>Black, white and yellow bands</span></li>
+<li><img src="pictures/forms/pufferfish-tail.png" width="256" height="256" alt="" loading="lazy"><b>Pufferfish</b><span>Spots and spines, big round eyes</span></li>
+<li><img src="pictures/forms/neon-tetra-tail.png" width="256" height="256" alt="" loading="lazy"><b>Neon Tetra</b><span>A stripe of blue light, a red tail</span></li>
+<li><img src="pictures/forms/sailfish-tail.png" width="256" height="256" alt="" loading="lazy"><b>Sailfish</b><span>A tall spotted sail and a long bill</span></li>
+<li><img src="pictures/forms/flying-fish-tail.png" width="256" height="256" alt="" loading="lazy"><b>Flying Fish</b><span>Wide fins like wings</span></li>
+<li><img src="pictures/forms/ocean-sunfish-tail.png" width="256" height="256" alt="" loading="lazy"><b>Ocean Sunfish</b><span>Grey and round, a tall fin</span></li>
 </ul>
-<h3>8 cecaelias</h3>
+<h3>21 cecaelias</h3>
 <ul class="forms">
-<li><img src="pictures/forms/ink-cecaelia.png" width="256" height="256" alt="" loading="lazy"><b>Ink</b><span>Eight mottled arms</span></li>
-<li><img src="pictures/forms/blue-ring-cecaelia.png" width="256" height="256" alt="" loading="lazy"><b>Blue-ring</b><span>Eight arms, blue rings that glow</span></li>
-<li><img src="pictures/forms/crimson-cecaelia.png" width="256" height="256" alt="" loading="lazy"><b>Crimson</b><span>Eight mottled arms</span></li>
+<li><img src="pictures/forms/lagoon-cecaelia.png" width="256" height="256" alt="" loading="lazy"><b>Lagoon</b><span>Eight arms with pale rings</span></li>
+<li><img src="pictures/forms/dumbo-cecaelia.png" width="256" height="256" alt="" loading="lazy"><b>Dumbo</b><span>Webbed arms, fins like ears</span></li>
 <li><img src="pictures/forms/ghost-cecaelia.png" width="256" height="256" alt="" loading="lazy"><b>Ghost</b><span>Eight smooth arms</span></li>
+<li><img src="pictures/forms/kelp-cecaelia.png" width="256" height="256" alt="" loading="lazy"><b>Kelp</b><span>Eight arms like a kelp forest</span></li>
+<li><img src="pictures/forms/ink-cecaelia.png" width="256" height="256" alt="" loading="lazy"><b>Ink</b><span>Eight mottled arms</span></li>
+<li><img src="pictures/forms/obsidian-cecaelia.png" width="256" height="256" alt="" loading="lazy"><b>Obsidian</b><span>Eight arms that roll up</span></li>
+<li><img src="pictures/forms/crimson-cecaelia.png" width="256" height="256" alt="" loading="lazy"><b>Crimson</b><span>Eight mottled arms</span></li>
+<li><img src="pictures/forms/jade-cecaelia.png" width="256" height="256" alt="" loading="lazy"><b>Jade</b><span>Eight arms cut like jade</span></li>
+<li><img src="pictures/forms/emerald-cecaelia.png" width="256" height="256" alt="" loading="lazy"><b>Emerald</b><span>Eight green arms, gems on the brow</span></li>
+<li><img src="pictures/forms/blue-ring-cecaelia.png" width="256" height="256" alt="" loading="lazy"><b>Blue-ring</b><span>Eight arms, blue rings that glow</span></li>
 <li><img src="pictures/forms/deepsea-cecaelia.png" width="256" height="256" alt="" loading="lazy"><b>Deepsea</b><span>Eight dark arms, lights of the deep</span></li>
 <li><img src="pictures/forms/reef-cecaelia.png" width="256" height="256" alt="" loading="lazy"><b>Reef</b><span>Eight spotted arms</span></li>
-<li><img src="pictures/forms/dumbo-cecaelia.png" width="256" height="256" alt="" loading="lazy"><b>Dumbo</b><span>Webbed arms, fins like ears</span></li>
 <li><img src="pictures/forms/mimic-cecaelia.png" width="256" height="256" alt="" loading="lazy"><b>Mimic</b><span>Eight striped arms</span></li>
+<li><img src="pictures/forms/cuttlefish.png" width="256" height="256" alt="" loading="lazy"><b>Cuttlefish</b><span>Stripes that ripple and shimmer</span></li>
+<li><img src="pictures/forms/vampire-squid.png" width="256" height="256" alt="" loading="lazy"><b>Vampire Squid</b><span>A dark red cloak, blue lights</span></li>
+<li><img src="pictures/forms/sparkling-squid.png" width="256" height="256" alt="" loading="lazy"><b>Sparkling Squid</b><span>A thousand small lights</span></li>
+<li><img src="pictures/forms/blanket-octopus.png" width="256" height="256" alt="" loading="lazy"><b>Blanket Octopus</b><span>A long cape, blue to magenta</span></li>
+<li><img src="pictures/forms/giant-octopus.png" width="256" height="256" alt="" loading="lazy"><b>Giant Octopus</b><span>Rust red, covered in warts</span></li>
+<li><img src="pictures/forms/nautilus.png" width="256" height="256" alt="" loading="lazy"><b>Nautilus</b><span>A coiled shell with tiger stripes</span></li>
+<li><img src="pictures/forms/bigfin-squid.png" width="256" height="256" alt="" loading="lazy"><b>Bigfin Squid</b><span>Long thin arms, small red specks</span></li>
+<li><img src="pictures/forms/humboldt-squid.png" width="256" height="256" alt="" loading="lazy"><b>Humboldt Squid</b><span>Deep red, white flashes</span></li>
+</ul>
+<h3>22 jellyfish</h3>
+<ul class="forms">
+<li><img src="pictures/forms/lagoon-jellyfish.png" width="256" height="256" alt="" loading="lazy"><b>Lagoon Jellyfish</b><span>Ripples on a bell, beads of light</span></li>
+<li><img src="pictures/forms/coral-jellyfish.png" width="256" height="256" alt="" loading="lazy"><b>Coral Jellyfish</b><span>Coral buds and curling threads</span></li>
+<li><img src="pictures/forms/moon-jellyfish.png" width="256" height="256" alt="" loading="lazy"><b>Moon Jellyfish</b><span>Four rings in a pale bell</span></li>
+<li><img src="pictures/forms/kelp-jellyfish.png" width="256" height="256" alt="" loading="lazy"><b>Kelp Jellyfish</b><span>Fronds that wave on a tall bell</span></li>
+<li><img src="pictures/forms/mauve-stinger.png" width="256" height="256" alt="" loading="lazy"><b>Mauve Stinger</b><span>Warts that light up</span></li>
+<li><img src="pictures/forms/obsidian-jellyfish.png" width="256" height="256" alt="" loading="lazy"><b>Obsidian Jellyfish</b><span>A dark bell, threads of light</span></li>
+<li><img src="pictures/forms/lion-s-mane-jellyfish.png" width="256" height="256" alt="" loading="lazy"><b>Lion&#x27;s Mane Jellyfish</b><span>A hundred red threads</span></li>
+<li><img src="pictures/forms/jade-jellyfish.png" width="256" height="256" alt="" loading="lazy"><b>Jade Jellyfish</b><span>A bell of jade scales</span></li>
+<li><img src="pictures/forms/emerald-jellyfish.png" width="256" height="256" alt="" loading="lazy"><b>Emerald Jellyfish</b><span>A green bell set in gold</span></li>
+<li><img src="pictures/forms/blue-jellyfish.png" width="256" height="256" alt="" loading="lazy"><b>Blue Jellyfish</b><span>A bell, threads and ruffles of light</span></li>
+<li><img src="pictures/forms/compass-jellyfish.png" width="256" height="256" alt="" loading="lazy"><b>Compass Jellyfish</b><span>Brown rays on a cream bell</span></li>
+<li><img src="pictures/forms/crystal-jellyfish.png" width="256" height="256" alt="" loading="lazy"><b>Crystal Jellyfish</b><span>Clear as glass, green at the edge</span></li>
+<li><img src="pictures/forms/man-o-war.png" width="256" height="256" alt="" loading="lazy"><b>Man o&#x27; War</b><span>A glass float with a pink sail</span></li>
+<li><img src="pictures/forms/crown-jellyfish.png" width="256" height="256" alt="" loading="lazy"><b>Crown Jellyfish</b><span>An alarm of blue lights</span></li>
+<li><img src="pictures/forms/flower-hat-jellyfish.png" width="256" height="256" alt="" loading="lazy"><b>Flower Hat Jellyfish</b><span>A striped hat, bright buds all around</span></li>
+<li><img src="pictures/forms/comb-jelly.png" width="256" height="256" alt="" loading="lazy"><b>Comb Jelly</b><span>Eight rows of rainbow light</span></li>
+<li><img src="pictures/forms/box-jellyfish.png" width="256" height="256" alt="" loading="lazy"><b>Box Jellyfish</b><span>A clear box, long threads at its corners</span></li>
+<li><img src="pictures/forms/golden-jellyfish.png" width="256" height="256" alt="" loading="lazy"><b>Golden Jellyfish</b><span>A gold bell with white spots</span></li>
+<li><img src="pictures/forms/immortal-jellyfish.png" width="256" height="256" alt="" loading="lazy"><b>Immortal Jellyfish</b><span>Clear as glass, a red core</span></li>
+<li><img src="pictures/forms/upside-down-jellyfish.png" width="256" height="256" alt="" loading="lazy"><b>Upside-down Jellyfish</b><span>Olive frills, pale blue spots</span></li>
+<li><img src="pictures/forms/purple-striped-jelly.png" width="256" height="256" alt="" loading="lazy"><b>Purple-striped Jelly</b><span>Purple stripes on a pale bell</span></li>
+<li><img src="pictures/forms/blue-button.png" width="256" height="256" alt="" loading="lazy"><b>Blue Button</b><span>A gold disc, a bright blue fringe</span></li>
+</ul>
+<h3>22 rays</h3>
+<ul class="forms">
+<li><img src="pictures/forms/wave-ray.png" width="256" height="256" alt="" loading="lazy"><b>Wave Ray</b><span>Foam rolls over its wings</span></li>
+<li><img src="pictures/forms/pink-manta.png" width="256" height="256" alt="" loading="lazy"><b>Pink Manta</b><span>The only pink one in the sea</span></li>
+<li><img src="pictures/forms/pearl-ray.png" width="256" height="256" alt="" loading="lazy"><b>Pearl Ray</b><span>Wide wings sown with pearls</span></li>
+<li><img src="pictures/forms/kelp-ray.png" width="256" height="256" alt="" loading="lazy"><b>Kelp Ray</b><span>Fronds of kelp on long wings</span></li>
+<li><img src="pictures/forms/orchid-ray.png" width="256" height="256" alt="" loading="lazy"><b>Orchid Ray</b><span>A round disc with pink rings</span></li>
+<li><img src="pictures/forms/black-manta.png" width="256" height="256" alt="" loading="lazy"><b>Black Manta</b><span>Stars on a black back</span></li>
+<li><img src="pictures/forms/crimson-ray.png" width="256" height="256" alt="" loading="lazy"><b>Crimson Ray</b><span>Red wings with pale arrows</span></li>
+<li><img src="pictures/forms/jade-ray.png" width="256" height="256" alt="" loading="lazy"><b>Jade Ray</b><span>Two wings cut like jade</span></li>
+<li><img src="pictures/forms/emerald-ray.png" width="256" height="256" alt="" loading="lazy"><b>Emerald Ray</b><span>Green wings edged with gold</span></li>
+<li><img src="pictures/forms/manta-ray.png" width="256" height="256" alt="" loading="lazy"><b>Manta Ray</b><span>Wings under the sea</span></li>
+<li><img src="pictures/forms/spotted-eagle-ray.png" width="256" height="256" alt="" loading="lazy"><b>Spotted Eagle Ray</b><span>White rings and a long whip</span></li>
+<li><img src="pictures/forms/blue-spotted-ray.png" width="256" height="256" alt="" loading="lazy"><b>Blue-spotted Ray</b><span>A round disc, bright blue spots</span></li>
+<li><img src="pictures/forms/coral-ray.png" width="256" height="256" alt="" loading="lazy"><b>Coral Ray</b><span>A reef that grows on two wings</span></li>
+<li><img src="pictures/forms/golden-ray.png" width="256" height="256" alt="" loading="lazy"><b>Golden Ray</b><span>Gold wings with pale arrows</span></li>
+<li><img src="pictures/forms/stingray.png" width="256" height="256" alt="" loading="lazy"><b>Stingray</b><span>The colour of sand, a long sting</span></li>
+<li><img src="pictures/forms/electric-ray.png" width="256" height="256" alt="" loading="lazy"><b>Electric Ray</b><span>A round disc, blue eyes, sparks</span></li>
+<li><img src="pictures/forms/ocellate-river-ray.png" width="256" height="256" alt="" loading="lazy"><b>Ocellate River Ray</b><span>Orange rings on dark brown</span></li>
+<li><img src="pictures/forms/thornback-ray.png" width="256" height="256" alt="" loading="lazy"><b>Thornback Ray</b><span>Olive skin, pale spots, a thorny back</span></li>
+<li><img src="pictures/forms/sawfish.png" width="256" height="256" alt="" loading="lazy"><b>Sawfish</b><span>A long saw with teeth on both edges</span></li>
+<li><img src="pictures/forms/cownose-ray.png" width="256" height="256" alt="" loading="lazy"><b>Cownose Ray</b><span>A brown back, a head of two lobes</span></li>
+<li><img src="pictures/forms/bowmouth-guitarfish.png" width="256" height="256" alt="" loading="lazy"><b>Bowmouth Guitarfish</b><span>White spots, black bars, a thorny ridge</span></li>
+<li><img src="pictures/forms/pelagic-stingray.png" width="256" height="256" alt="" loading="lazy"><b>Pelagic Stingray</b><span>Deep violet, a long whip</span></li>
+</ul>
+<h3>22 seahorses</h3>
+<ul class="forms">
+<li><img src="pictures/forms/lagoon-seahorse.png" width="256" height="256" alt="" loading="lazy"><b>Lagoon Seahorse</b><span>Pale dots and a comb</span></li>
+<li><img src="pictures/forms/coral-seahorse.png" width="256" height="256" alt="" loading="lazy"><b>Coral Seahorse</b><span>Spots, buds and a plume</span></li>
+<li><img src="pictures/forms/pearl-seahorse.png" width="256" height="256" alt="" loading="lazy"><b>Pearl Seahorse</b><span>White rings, a pearl on its head</span></li>
+<li><img src="pictures/forms/weedy-seahorse.png" width="256" height="256" alt="" loading="lazy"><b>Weedy Seahorse</b><span>Green leaves that drift</span></li>
+<li><img src="pictures/forms/seahorse.png" width="256" height="256" alt="" loading="lazy"><b>Seahorse</b><span>A tail that holds on</span></li>
+<li><img src="pictures/forms/obsidian-seahorse.png" width="256" height="256" alt="" loading="lazy"><b>Obsidian Seahorse</b><span>Black glass, a crown of spires</span></li>
+<li><img src="pictures/forms/ruby-seahorse.png" width="256" height="256" alt="" loading="lazy"><b>Ruby Seahorse</b><span>Cut like a red stone</span></li>
+<li><img src="pictures/forms/jade-seahorse.png" width="256" height="256" alt="" loading="lazy"><b>Jade Seahorse</b><span>Green stones on every ridge</span></li>
+<li><img src="pictures/forms/emerald-seahorse.png" width="256" height="256" alt="" loading="lazy"><b>Emerald Seahorse</b><span>Gold flecks and a gold comb</span></li>
+<li><img src="pictures/forms/thorny-seahorse.png" width="256" height="256" alt="" loading="lazy"><b>Thorny Seahorse</b><span>Long thorns with dark points</span></li>
+<li><img src="pictures/forms/zebra-seahorse.png" width="256" height="256" alt="" loading="lazy"><b>Zebra Seahorse</b><span>Black and white, down to the tail</span></li>
+<li><img src="pictures/forms/pygmy-seahorse.png" width="256" height="256" alt="" loading="lazy"><b>Pygmy Seahorse</b><span>Round buds of red coral</span></li>
+<li><img src="pictures/forms/tiger-tail-seahorse.png" width="256" height="256" alt="" loading="lazy"><b>Tiger-tail Seahorse</b><span>A tail with dark bands</span></li>
+<li><img src="pictures/forms/midnight-seahorse.png" width="256" height="256" alt="" loading="lazy"><b>Midnight Seahorse</b><span>The night sky, a moon on its head</span></li>
+<li><img src="pictures/forms/big-belly-seahorse.png" width="256" height="256" alt="" loading="lazy"><b>Big-belly Seahorse</b><span>Gold, with brown blotches</span></li>
+<li><img src="pictures/forms/lined-seahorse.png" width="256" height="256" alt="" loading="lazy"><b>Lined Seahorse</b><span>Slate grey, fine white lines</span></li>
+<li><img src="pictures/forms/longsnout-seahorse.png" width="256" height="256" alt="" loading="lazy"><b>Longsnout Seahorse</b><span>Fire orange with white dots</span></li>
+<li><img src="pictures/forms/crowned-seahorse.png" width="256" height="256" alt="" loading="lazy"><b>Crowned Seahorse</b><span>Violet brown, a tall crown</span></li>
+<li><img src="pictures/forms/ornate-ghost-pipefish.png" width="256" height="256" alt="" loading="lazy"><b>Ornate Pipefish</b><span>White lace with orange, black points</span></li>
+<li><img src="pictures/forms/banded-pipefish.png" width="256" height="256" alt="" loading="lazy"><b>Banded Pipefish</b><span>Red and white rings</span></li>
+<li><img src="pictures/forms/white-s-seahorse.png" width="256" height="256" alt="" loading="lazy"><b>White&#x27;s Seahorse</b><span>Dark brown, white dots and saddles</span></li>
+<li><img src="pictures/forms/yellow-seahorse.png" width="256" height="256" alt="" loading="lazy"><b>Yellow Seahorse</b><span>Smooth gold, no thorns</span></li>
+</ul>
+<h3>22 eels</h3>
+<ul class="forms">
+<li><img src="pictures/forms/lagoon-eel.png" width="256" height="256" alt="" loading="lazy"><b>Lagoon Eel</b><span>A tall fin and flowing streams</span></li>
+<li><img src="pictures/forms/coral-eel.png" width="256" height="256" alt="" loading="lazy"><b>Coral Eel</b><span>Pale dots and a crest</span></li>
+<li><img src="pictures/forms/pearl-eel.png" width="256" height="256" alt="" loading="lazy"><b>Pearl Eel</b><span>A ribbon of white silk</span></li>
+<li><img src="pictures/forms/kelp-eel.png" width="256" height="256" alt="" loading="lazy"><b>Kelp Eel</b><span>Mottled green, a tall fin</span></li>
+<li><img src="pictures/forms/orchid-eel.png" width="256" height="256" alt="" loading="lazy"><b>Orchid Eel</b><span>Pink stars on a slim body</span></li>
+<li><img src="pictures/forms/gulper-eel.png" width="256" height="256" alt="" loading="lazy"><b>Gulper Eel</b><span>A huge mouth, a pink light at the end</span></li>
+<li><img src="pictures/forms/dragon-moray.png" width="256" height="256" alt="" loading="lazy"><b>Dragon Moray</b><span>Four horns and ringed spots</span></li>
+<li><img src="pictures/forms/green-moray.png" width="256" height="256" alt="" loading="lazy"><b>Green Moray</b><span>Emerald skin, a tall waving fin</span></li>
+<li><img src="pictures/forms/emerald-eel.png" width="256" height="256" alt="" loading="lazy"><b>Emerald Eel</b><span>Green, ringed with gold</span></li>
+<li><img src="pictures/forms/electric-eel.png" width="256" height="256" alt="" loading="lazy"><b>Electric Eel</b><span>Long, dark, and full of sparks</span></li>
+<li><img src="pictures/forms/ribbon-eel.png" width="256" height="256" alt="" loading="lazy"><b>Ribbon Eel</b><span>Blue silk that never stops flowing</span></li>
+<li><img src="pictures/forms/zebra-moray.png" width="256" height="256" alt="" loading="lazy"><b>Zebra Moray</b><span>White rings on dark brown</span></li>
+<li><img src="pictures/forms/snowflake-eel.png" width="256" height="256" alt="" loading="lazy"><b>Snowflake Eel</b><span>Black stars with yellow hearts</span></li>
+<li><img src="pictures/forms/garden-eel.png" width="256" height="256" alt="" loading="lazy"><b>Garden Eel</b><span>Orange hoops, stands like grass</span></li>
+<li><img src="pictures/forms/oarfish.png" width="256" height="256" alt="" loading="lazy"><b>Oarfish</b><span>Long and silver, a red crest</span></li>
+<li><img src="pictures/forms/wolf-eel.png" width="256" height="256" alt="" loading="lazy"><b>Wolf Eel</b><span>Grey, dark spots, a strong face</span></li>
+<li><img src="pictures/forms/glass-eel.png" width="256" height="256" alt="" loading="lazy"><b>Glass Eel</b><span>Clear as ice, a line of light</span></li>
+<li><img src="pictures/forms/fangtooth-moray.png" width="256" height="256" alt="" loading="lazy"><b>Fangtooth Moray</b><span>Yellow and brown, long fangs</span></li>
+<li><img src="pictures/forms/conger-eel.png" width="256" height="256" alt="" loading="lazy"><b>Conger Eel</b><span>Slate blue, a long dark-edged fin</span></li>
+<li><img src="pictures/forms/banded-sea-krait.png" width="256" height="256" alt="" loading="lazy"><b>Banded Sea Krait</b><span>Blue and black rings, a flat paddle tail</span></li>
+<li><img src="pictures/forms/sea-lamprey.png" width="256" height="256" alt="" loading="lazy"><b>Sea Lamprey</b><span>Mottled brown, a row of gill holes</span></li>
+<li><img src="pictures/forms/bluespotted-cornetfish.png" width="256" height="256" alt="" loading="lazy"><b>Bluespotted Cornetfish</b><span>Long and thin, with blue spots</span></li>
+</ul>
+</section>
+
+<section id="trident">
+<h2>The Sea Star</h2>
+<div class="two">
+<img src="pictures/recipe-sea-star.png" width="840" height="590" alt="Recipe in a crafting table. Middle: trident. Top and bottom of the middle column: nautilus shell. The six other places: prismarine crystals. The result is a gold starfish with a small trident mark." loading="lazy">
+<div>
+<ul>
+<li><b>1 trident</b>, in the middle</li>
+<li><b>2 nautilus shells</b>, above and below</li>
+<li><b>6 prismarine crystals</b>, left and right</li>
+</ul>
+<p>A gold starfish with a small trident mark. In merfolk form, right-click with it: you hold it up, its trident mark shines, and your trident comes when you let go, in the shape of your form. It keeps that shape when you throw it. For a human the Sea Star does nothing: the sea only answers to merfolk.</p>
+<p>At home, hang your trident on a <a href="#holders">Trident Stand, Plaque or Clam</a>.</p>
+</div>
+</div>
+<div class="two" style="margin-top:18px">
+<table>
+<tr><th scope="row">In the hand</th><td>10 damage (9 for the trident of the game)</td></tr>
+<tr><th scope="row">Thrown</th><td>14 damage (8 for the trident of the game)</td></tr>
+<tr><th scope="row">Enchantments</th><td>Sharpness V, Impaling V, Loyalty III, Channeling, Unbreaking III, Mending</td></tr>
+<tr><th scope="row">Wear</th><td>None, it never breaks</td></tr>
+<tr><th scope="row">Riptide</th><td>None</td></tr>
+<tr><th scope="row">Glow</th><td>None, it does not shine</td></tr>
+</table>
+<img src="pictures/gallery/tridents-small.jpg" width="640" height="360" alt="One form of each family, each with its own trident" loading="lazy">
+</div>
+</section>
+
+<section id="necklace">
+<h2>The Pearl Necklace</h2>
+<div class="two">
+<img src="pictures/recipe-pearl-necklace.png" width="840" height="590" alt="Recipe in a crafting table. Top corners: string. Middle row, left and right: Sea Pearl. Bottom row: three Sea Pearls. The middle of the two top rows stays empty. The result is a loop of pearls with a pink pearl." loading="lazy">
+<div>
+<ul>
+<li><b>2 strings</b>, in the top corners</li>
+<li><b>5 Sea Pearls</b>, in the other corners and along the bottom. Sea Pearls come from the seafolk of Merrowdeep; echo shards work too</li>
+</ul>
+<p>Wear it on your head and you get a tail for 25 minutes, with all the powers of a merfolk, even without a bangle: a way to bring a friend along. Each necklace gives one of three plain Sea Tails, chosen at random the first time you wear it.</p>
+</div>
+</div>
+<table style="margin-top:18px;max-width:820px">
+<tr><th scope="row">Time</th><td>Five pearls, five minutes each. They show in the action bar, beside your breath on land. In the last minute it counts the seconds</td></tr>
+<tr><th scope="row">Taken off</th><td>The tail goes, but the necklace keeps its time</td></tr>
+<tr><th scope="row">The last pearl</th><td>The necklace breaks</td></tr>
+<tr><th scope="row">With it</th><td>You can call your trident with the Sea Star and go to Merrowdeep. If the tail ends while you are there, the sea sends you back to your own world</td></tr>
+<tr><th scope="row">The Tide Bangle</th><td>It waits while you wear the necklace: take the necklace off first</td></tr>
+</table>
+</section>
+
+<section id="merrowdeep">
+<h2>Merrowdeep</h2>
+<p>A whole world under the sea, where you can live as a merfolk: only water, warm and clear like a coral reef, with villages, golden cities, palaces, seafolk to trade with and animals to raise.</p>
+<h3>The Shell Gate</h3>
+<div class="two">
+<img src="pictures/recipe-gate.png" width="840" height="590" alt="Recipe in a crafting table. Middle: ender pearl. Left and right: nautilus shell. Top and bottom rows: coral blocks." loading="lazy">
+<div>
+<ul>
+<li><b>1 ender pearl</b>, in the middle</li>
+<li><b>2 nautilus shells</b>, left and right</li>
+<li><b>6 coral blocks</b>, above and below, of any kind and in any mix</li>
+</ul>
+<p>Right-click the floor where there is room, 9 blocks wide and 9 high, and swim through: you are in Merrowdeep. If there is no room, you keep the gate. Swim through again to come back to the gate you came from. Break the pearl at its foot to take the gate back.</p>
+<p>Shell Gates also stand in the deep oceans of the normal world and in the square of every village of Merrowdeep. Somebody who comes through without gills gets a minute of breath.</p>
+</div>
+</div>
+<h3>The Merrow Conch</h3>
+<div class="two">
+<img src="pictures/recipe-merrow-conch.png" width="840" height="590" alt="Recipe in a crafting table. Middle: heart of the sea. Above, below, left and right of it: nautilus shell. Corners: prismarine crystals. The result is a pink and brown conch." loading="lazy">
+<div>
+<ul>
+<li><b>1 heart of the sea</b>, in the middle</li>
+<li><b>4 nautilus shells</b>, above, below, left and right</li>
+<li><b>4 prismarine crystals</b>, in the corners</li>
+</ul>
+<p>No gate near you? In merfolk form, hold right click to blow the Merrow Conch: the sea takes you to Merrowdeep, from anywhere in the normal world. Like the Nether, 1 block in Merrowdeep is 8 in the normal world. Blow it in Merrowdeep to come back, in the nearest water at the surface.</p>
+</div>
+</div>
+<h3>A world of water</h3>
+<p>9 biomes: Coral Reef (with the corals of the game's warm oceans), Warm Reef, Anemone Gardens, Seagrass Meadows, Kelp Forest, Pearl Dunes, Blue Hollow, Ember Vents and Drowned Mangroves. The sea is never empty: schools of fish and larger animals swim around you, by biome. A dropped item sinks slowly instead of rising to the surface.</p>
+<div class="two" style="margin-top:18px">
+<p>Under the sea floor, <b>air caves</b> about 70 blocks wide and 25 high each hold a small land biome: an oak wood, a cherry grove, a mushroom hollow, a sunflower meadow, snowy pines, a bamboo jungle, lush moss or a pale garden. A tunnel full of water leads in, and comes up in a pool.</p>
+<img src="pictures/gallery/air-cave-small.jpg" width="640" height="360" alt="An air cave with snow, pines and a wooden cabin" loading="lazy">
+</div>
+<h3>Villages and great places</h3>
+<div class="two">
+<ul>
+<li><b>Villages in four shapes</b>: classic, shell, coral and bubble towns</li>
+<li><b>Golden cities</b> around the Ring Palace: a ring of chambers round a keep, a domed ballroom, a concert hall, a banquet hall and four towers</li>
+<li><b>The Whirlpool Palace</b>, all in blue, with a twisting waterspout and curved arms</li>
+<li><b>The Great Monument</b>, a much bigger ocean monument with four elder guardians</li>
+<li>A golden palace, temples, towers, a glass house, a theatre, a library and a giant conch</li>
+<li>Between them: houses, reef houses, deep houses, giant clams (some with a pearl), ruins, look-outs and places to rest</li>
+</ul>
+<img src="pictures/gallery/golden-city-small.jpg" width="640" height="360" alt="A golden city around the Ring Palace" loading="lazy">
+</div>
+<p style="margin-top:14px">The great places are at least 640 blocks from each other. The rooms of the palaces are furnished with normal blocks: beds, chairs, tables, shelves, chests and rugs.</p>
+<h3>Grottos</h3>
+<div class="two">
+<p>A hole in the sea floor leads down to a dry home: a main room, a bedroom, a kitchen, a library and a garden. Grottos come in three sizes, large, huge and grand. Some are furnished, with real beds, a crafting table, furnaces, chests and a small field; others have the same rooms, lit and empty, for you to furnish. A good first home for somebody who is not a merfolk.</p>
+<img src="pictures/gallery/grotto-small.jpg" width="640" height="360" alt="The dry main room of a large grotto, with the pool that leads out" loading="lazy">
+</div>
+<h3>Seafolk</h3>
+<p>The villagers of Merrowdeep are merfolk. They swim around their village, and the sellers at the market stalls stay in place. They trade with <b>Sea Pearls</b> instead of emeralds: they give pearls for kelp, fish and other things of the sea.</p>
+<table style="margin-top:14px;max-width:900px">
+<tr><th scope="row">Fisher</th><td>Cooked fish, buckets of fish, nautilus shells, turtle eggs</td></tr>
+<tr><th scope="row">Grocer</th><td>Bread, cooked meat, fruit, pies, cake</td></tr>
+<tr><th scope="row">Builder</th><td>Wood, stone, sand, glass, torches, beds and other classic blocks</td></tr>
+<tr><th scope="row">Mason</th><td>Prismarine, quartz, sea lanterns, concrete, froglights, a conduit</td></tr>
+<tr><th scope="row">Smith</th><td>Tools, a trident, a turtle helmet, diamond armor</td></tr>
+<tr><th scope="row">Gardener</th><td>Coral blocks, saplings, moss, bone meal</td></tr>
+<tr><th scope="row">Herder</th><td>Wheat, carrots, leads, eggs of sea animals</td></tr>
+<tr><th scope="row">Healer</th><td>Potions, golden apples, a totem of undying</td></tr>
+<tr><th scope="row">Shell Carver</th><td>Sea furniture</td></tr>
+<tr><th scope="row">Tide Scholar</th><td>Enchanted books, bookshelves, bottles of experience</td></tr>
+<tr><th scope="row">Charm Keeper</th><td>Shell Gates, rare things, and the charm of its own form</td></tr>
+</table>
+<h3>Sea animals</h3>
+<div class="two">
+<p>Sea cows, sea pigs and sea chickens, in three looks each. Feed them kelp or seagrass and they have young ones, which grow up. Sea chickens lay eggs. They drop fish too. Villages keep some in ranches.</p>
+<img src="pictures/gallery/sea-cows-small.jpg" width="640" height="360" alt="Wild sea cows in a coral reef" loading="lazy">
+</div>
+<h3>Sea furniture</h3>
+<p>20 pieces to craft and place. Sit on the seats, beds and sofas, play the harp, and sneak + hit a piece to take it back.</p>
+<ul class="sub" style="margin-top:14px">
+<li>Clam Bed, Clam Sofa</li><li>Shell Chair, Anemone Seat</li><li>Scallop Table, Writing Desk</li><li>Shell Shelf, Shell Wardrobe (a chest too)</li><li>Pearl Vase, Fish Bowl</li><li>Coral Lamp, Jelly Lamp</li><li>Pearl Chandelier, Kelp Curtain</li><li>Starfish Rug, Coral Mirror</li><li>Coral Harp</li><li>Trident Stand, Trident Plaque, Trident Clam</li>
+</ul>
+<h3 id="holders">Trident holders</h3>
+<p>Right-click a holder with a trident to put it there, yours or the trident of the game. Right-click it again to take the trident.</p>
+<ul class="shots" style="margin-top:14px">
+<li><img src="pictures/recipe-trident-stand.png" width="840" height="590" alt="Recipe of the Trident Stand in a crafting table. Top middle: gold ingot. Middle: coral block. Bottom row: three smooth sandstone slabs." loading="lazy"><b>Trident Stand</b>: a gold ingot, any coral block and 3 smooth sandstone slabs</li>
+<li><img src="pictures/recipe-trident-plaque.png" width="840" height="590" alt="Recipe of the Trident Plaque in a crafting table. Top corners: gold nugget. Middle row: three coral blocks. Bottom middle: a coral block." loading="lazy"><b>Trident Plaque</b>, for a wall: 2 gold nuggets and 4 coral blocks, of any kind and in any mix</li>
+<li><img src="pictures/recipe-trident-clam.png" width="840" height="590" alt="Recipe of the Trident Clam in a crafting table. Middle: sea lantern. Top corners, the rest of the middle row and the bottom row: smooth quartz slabs." loading="lazy"><b>Trident Clam</b>: a sea lantern in 7 smooth quartz slabs</li>
 </ul>
 </section>
 
 <section id="gallery">
 <h2>Gallery</h2>
 <ul class="shots">
-<li><a href="pictures/gallery/coral-gate.jpg" data-t="At the coral gate"><img src="pictures/gallery/coral-gate-small.jpg" width="640" height="360" alt="Mermaids and cecaelias in front of a gate in a coral reef" loading="lazy">At the coral gate</a></li>
+<li><a href="pictures/gallery/tridents.jpg" data-t="Six forms and their tridents"><img src="pictures/gallery/tridents-small.jpg" width="640" height="360" alt="One form of each family, each with its own trident" loading="lazy">Six forms and their tridents</a></li>
+<li><a href="pictures/gallery/all-tails.jpg" data-t="The 27 mermaid tails"><img src="pictures/gallery/all-tails-small.jpg" width="640" height="360" alt="The 27 mermaid tails in three rows, with their names" loading="lazy">The 27 mermaid tails</a></li>
+<li><a href="pictures/gallery/all-cecaelias.jpg" data-t="The 18 cecaelias"><img src="pictures/gallery/all-cecaelias-small.jpg" width="640" height="360" alt="The 18 cecaelias in three rows, with their names" loading="lazy">The 18 cecaelias</a></li>
+<li><a href="pictures/gallery/all-jellyfish.jpg" data-t="The 19 jellyfish"><img src="pictures/gallery/all-jellyfish-small.jpg" width="640" height="360" alt="The 19 jellyfish in three rows, with their names" loading="lazy">The 19 jellyfish</a></li>
+<li><a href="pictures/gallery/all-rays.jpg" data-t="The 19 rays"><img src="pictures/gallery/all-rays-small.jpg" width="640" height="360" alt="The 19 rays in three rows, with their names" loading="lazy">The 19 rays</a></li>
+<li><a href="pictures/gallery/all-seahorses.jpg" data-t="The 19 seahorses"><img src="pictures/gallery/all-seahorses-small.jpg" width="640" height="360" alt="The 19 seahorses in three rows, with their names" loading="lazy">The 19 seahorses</a></li>
+<li><a href="pictures/gallery/all-eels.jpg" data-t="The 19 eels"><img src="pictures/gallery/all-eels-small.jpg" width="640" height="360" alt="The 19 eels in three rows, with their names" loading="lazy">The 19 eels</a></li>
+<li><a href="pictures/gallery/colour-lagoon.jpg" data-t="The Lagoon forms"><img src="pictures/gallery/colour-lagoon-small.jpg" width="640" height="360" alt="The Lagoon form of each family, each with its trident" loading="lazy">The Lagoon forms</a></li>
+<li><a href="pictures/gallery/colour-coral.jpg" data-t="The Coral forms"><img src="pictures/gallery/colour-coral-small.jpg" width="640" height="360" alt="The Coral form of each family, each with its trident" loading="lazy">The Coral forms</a></li>
+<li><a href="pictures/gallery/colour-pearl.jpg" data-t="The Pearl forms"><img src="pictures/gallery/colour-pearl-small.jpg" width="640" height="360" alt="The Pearl form of each family, each with its trident" loading="lazy">The Pearl forms</a></li>
+<li><a href="pictures/gallery/colour-kelp.jpg" data-t="The Kelp forms"><img src="pictures/gallery/colour-kelp-small.jpg" width="640" height="360" alt="The Kelp form of each family, each with its trident" loading="lazy">The Kelp forms</a></li>
+<li><a href="pictures/gallery/colour-orchid.jpg" data-t="The Orchid forms"><img src="pictures/gallery/colour-orchid-small.jpg" width="640" height="360" alt="The Orchid form of each family, each with its trident" loading="lazy">The Orchid forms</a></li>
+<li><a href="pictures/gallery/colour-obsidian.jpg" data-t="The Obsidian forms"><img src="pictures/gallery/colour-obsidian-small.jpg" width="640" height="360" alt="The Obsidian form of each family, each with its trident" loading="lazy">The Obsidian forms</a></li>
+<li><a href="pictures/gallery/colour-crimson.jpg" data-t="The Crimson forms"><img src="pictures/gallery/colour-crimson-small.jpg" width="640" height="360" alt="The Crimson form of each family, each with its trident" loading="lazy">The Crimson forms</a></li>
+<li><a href="pictures/gallery/colour-jade.jpg" data-t="The Jade forms"><img src="pictures/gallery/colour-jade-small.jpg" width="640" height="360" alt="The Jade form of each family, each with its trident" loading="lazy">The Jade forms</a></li>
+<li><a href="pictures/gallery/colour-emerald.jpg" data-t="The Emerald forms"><img src="pictures/gallery/colour-emerald-small.jpg" width="640" height="360" alt="The Emerald form of each family, each with its trident" loading="lazy">The Emerald forms</a></li>
+<li><a href="pictures/gallery/choose-your-form.jpg" data-t="Choosing a form"><img src="pictures/gallery/choose-your-form-small.jpg" width="640" height="360" alt="The menu, Your forms, with a tab for each family" loading="lazy">Choosing a form</a></li>
 <li><a href="pictures/gallery/swim-mermaid.gif" data-t="A mermaid swimming"><img src="pictures/gallery/swim-mermaid-small.jpg" width="640" height="360" alt="A mermaid with an orange and pink tail swimming above a coral reef" loading="lazy">A mermaid swimming <small>(animated)</small></a></li>
 <li><a href="pictures/gallery/swim-octopus.gif" data-t="A cecaelia swimming"><img src="pictures/gallery/swim-octopus-small.jpg" width="640" height="360" alt="A cecaelia with blue rings on the arms swimming above a coral reef" loading="lazy">A cecaelia swimming <small>(animated)</small></a></li>
-<li><a href="pictures/gallery/all-tails.jpg" data-t="The 16 mermaid tails"><img src="pictures/gallery/all-tails-small.jpg" width="640" height="360" alt="The 16 mermaid tails side by side, with their names" loading="lazy">The 16 mermaid tails</a></li>
-<li><a href="pictures/gallery/all-cecaelias.jpg" data-t="The 8 cecaelias"><img src="pictures/gallery/all-cecaelias-small.jpg" width="640" height="360" alt="The 8 cecaelias side by side, with their names" loading="lazy">The 8 cecaelias</a></li>
+<li><a href="pictures/gallery/golden-city.jpg" data-t="A golden city"><img src="pictures/gallery/golden-city-small.jpg" width="640" height="360" alt="A golden city around the Ring Palace, seen from above" loading="lazy">A golden city</a></li>
+<li><a href="pictures/gallery/golden-ballroom.jpg" data-t="The ballroom of the Ring Palace"><img src="pictures/gallery/golden-ballroom-small.jpg" width="640" height="360" alt="Two seafolk in the golden ballroom of the Ring Palace" loading="lazy">The ballroom of the Ring Palace</a></li>
+<li><a href="pictures/gallery/whirlpool-palace.jpg" data-t="The Whirlpool Palace"><img src="pictures/gallery/whirlpool-palace-small.jpg" width="640" height="360" alt="The blue Whirlpool Palace with its twisting waterspout" loading="lazy">The Whirlpool Palace</a></li>
+<li><a href="pictures/gallery/whirlpool-hall.jpg" data-t="A hall of the Whirlpool Palace"><img src="pictures/gallery/whirlpool-hall-small.jpg" width="640" height="360" alt="Seafolk in a blue and white hall of the Whirlpool Palace" loading="lazy">A hall of the Whirlpool Palace</a></li>
+<li><a href="pictures/gallery/shell-village.jpg" data-t="A shell village"><img src="pictures/gallery/shell-village-small.jpg" width="640" height="360" alt="A shell village with the Shell Gate in its square and a market" loading="lazy">A shell village</a></li>
+<li><a href="pictures/gallery/coral-village.jpg" data-t="A coral village"><img src="pictures/gallery/coral-village-small.jpg" width="640" height="360" alt="A coral village with houses shaped like corals around the Shell Gate" loading="lazy">A coral village</a></li>
+<li><a href="pictures/gallery/bubble-village.jpg" data-t="A bubble village"><img src="pictures/gallery/bubble-village-small.jpg" width="640" height="360" alt="Round houses of a bubble village between kelp" loading="lazy">A bubble village</a></li>
+<li><a href="pictures/gallery/giant-clam.jpg" data-t="A giant clam"><img src="pictures/gallery/giant-clam-small.jpg" width="640" height="360" alt="A giant blue clam, open, on the sea floor" loading="lazy">A giant clam</a></li>
+<li><a href="pictures/gallery/great-monument.jpg" data-t="The Great Monument"><img src="pictures/gallery/great-monument-small.jpg" width="640" height="360" alt="The Great Monument, a much bigger ocean monument" loading="lazy">The Great Monument</a></li>
+<li><a href="pictures/gallery/grotto.jpg" data-t="Inside a grotto"><img src="pictures/gallery/grotto-small.jpg" width="640" height="360" alt="The dry main room of a large grotto" loading="lazy">Inside a grotto</a></li>
+<li><a href="pictures/gallery/air-cave.jpg" data-t="An air cave"><img src="pictures/gallery/air-cave-small.jpg" width="640" height="360" alt="An air cave with snow, pines and a wooden cabin" loading="lazy">An air cave</a></li>
+<li><a href="pictures/gallery/sea-cows.jpg" data-t="Wild sea cows"><img src="pictures/gallery/sea-cows-small.jpg" width="640" height="360" alt="Wild sea cows in a coral reef" loading="lazy">Wild sea cows</a></li>
+<li><a href="pictures/gallery/sea-pearl-trades.jpg" data-t="Trading with Sea Pearls"><img src="pictures/gallery/sea-pearl-trades-small.jpg" width="640" height="360" alt="The trades of a Grocer: food for Sea Pearls" loading="lazy">Trading with Sea Pearls</a></li>
+<li><a href="pictures/gallery/coral-gate.jpg" data-t="At the coral gate"><img src="pictures/gallery/coral-gate-small.jpg" width="640" height="360" alt="Mermaids and cecaelias in front of a gate in a coral reef" loading="lazy">At the coral gate</a></li>
 <li><a href="pictures/gallery/the-gate.jpg" data-t="Swimming to the gate"><img src="pictures/gallery/the-gate-small.jpg" width="640" height="360" alt="Mermaids and a cecaelia swimming to a gate in a coral reef" loading="lazy">Swimming to the gate</a></li>
 <li><a href="pictures/gallery/shark-and-orca.jpg" data-t="Reef Shark and Orca"><img src="pictures/gallery/shark-and-orca-small.jpg" width="640" height="360" alt="Two mermaids, Reef Shark and Orca, swimming with dolphins and fish" loading="lazy">Reef Shark and Orca</a></li>
 <li><a href="pictures/gallery/deep-sea.jpg" data-t="In the deep sea"><img src="pictures/gallery/deep-sea-small.jpg" width="640" height="360" alt="Dark forms with glowing spots, with glow squids behind them" loading="lazy">In the deep sea</a></li>
 <li><a href="pictures/gallery/your-own-skin.jpg" data-t="The same tail on five skins"><img src="pictures/gallery/your-own-skin-small.jpg" width="640" height="360" alt="Five players with the Lagoon tail, each with their own head" loading="lazy">The same tail on five skins</a></li>
 <li><a href="pictures/gallery/on-land.jpg" data-t="On land"><img src="pictures/gallery/on-land-small.jpg" width="640" height="360" alt="Two mermaids with a coiled tail and a cecaelia on a beach at sunset" loading="lazy">On land</a></li>
 <li><a href="pictures/gallery/craft-the-bangle.jpg" data-t="Crafting the Tide Bangle"><img src="pictures/gallery/craft-the-bangle-small.jpg" width="640" height="360" alt="The recipe of the Tide Bangle in a crafting table" loading="lazy">Crafting the Tide Bangle</a></li>
-<li><a href="pictures/gallery/choose-your-form.jpg" data-t="Choosing a form"><img src="pictures/gallery/choose-your-form-small.jpg" width="640" height="360" alt="The menu, Choose your form, with its 24 buttons" loading="lazy">Choosing a form</a></li>
+<li><a href="pictures/gallery/craft-the-sea-star.jpg" data-t="Crafting the Sea Star"><img src="pictures/gallery/craft-the-sea-star-small.jpg" width="640" height="360" alt="The recipe of the Sea Star in a crafting table" loading="lazy">Crafting the Sea Star</a></li>
+<li><a href="pictures/gallery/craft-the-pearl-necklace.jpg" data-t="Crafting the Pearl Necklace"><img src="pictures/gallery/craft-the-pearl-necklace-small.jpg" width="640" height="360" alt="The recipe of the Pearl Necklace in a crafting table" loading="lazy">Crafting the Pearl Necklace</a></li>
+<li><a href="pictures/gallery/craft-the-gate.jpg" data-t="Crafting the Shell Gate"><img src="pictures/gallery/craft-the-gate-small.jpg" width="640" height="360" alt="The recipe of the Shell Gate in a crafting table" loading="lazy">Crafting the Shell Gate</a></li>
+<li><a href="pictures/gallery/craft-the-merrow-conch.jpg" data-t="Crafting the Merrow Conch"><img src="pictures/gallery/craft-the-merrow-conch-small.jpg" width="640" height="360" alt="The recipe of the Merrow Conch in a crafting table" loading="lazy">Crafting the Merrow Conch</a></li>
+<li><a href="pictures/gallery/craft-the-trident-stand.jpg" data-t="Crafting the Trident Stand"><img src="pictures/gallery/craft-the-trident-stand-small.jpg" width="640" height="360" alt="The recipe of the Trident Stand in a crafting table" loading="lazy">Crafting the Trident Stand</a></li>
+<li><a href="pictures/gallery/craft-the-trident-plaque.jpg" data-t="Crafting the Trident Plaque"><img src="pictures/gallery/craft-the-trident-plaque-small.jpg" width="640" height="360" alt="The recipe of the Trident Plaque in a crafting table" loading="lazy">Crafting the Trident Plaque</a></li>
+<li><a href="pictures/gallery/craft-the-trident-clam.jpg" data-t="Crafting the Trident Clam"><img src="pictures/gallery/craft-the-trident-clam-small.jpg" width="640" height="360" alt="The recipe of the Trident Clam in a crafting table" loading="lazy">Crafting the Trident Clam</a></li>
 </ul>
 </section>
 
 <section id="install">
-<h2>Install</h2>
+<h2>Install</h2><!--dl--><p class="wdlp"><button type="button" class="wdl" popovertarget="get"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M6 1h4v5h4l-6 6-6-6h4zM2 13h12v2H2z"/></svg>Download 2.0</button></p><!--/dl-->
 <div class="two">
 <div>
 <p>You need both files: the datapack and its resource pack.</p>
 <ol style="margin-top:14px">
-<li>Put <b>Merfolk Forms - V1.0 - MC 26.4.zip</b> in the <code>datapacks</code> folder of your world.</li>
-<li>Put <b>Merfolk Forms - V1.0 - MC 26.4 - RP.zip</b> in your <code>resourcepacks</code> folder and turn it on in Options, Resource Packs.</li>
+<li>Put <b>Merfolk Forms - V2.0 - MC 26.4.zip</b> in the <code>datapacks</code> folder of your world.</li>
+<li>Put <b>Merfolk Forms - V2.0 - MC 26.4 - RP.zip</b> in your <code>resourcepacks</code> folder and turn it on in Options, Resource Packs.</li>
 <li>Leave both zipped. Open the world, or type <code>/reload</code> if it is already open.</li>
 </ol>
+<p style="margin-top:14px"><b>Updating from 1.0</b>: replace both files. If you are transformed, you stay so: that form becomes your first found form, and your own armor comes back when you turn back. If not, the sea gives you a form at random the next time you use the bangle.</p>
 </div>
 <div>
-<p>Two commands, if you have cheats:</p>
+<p>Commands, if you have cheats:</p>
 <table style="margin-top:6px">
 <tr><th scope="row">Get the bangle without crafting it</th><td><code>/function mermaidform:give</code></td></tr>
+<tr><th scope="row">Get the Sea Star</th><td><code>/function mermaidform:trident/give</code></td></tr>
+<tr><th scope="row">Get the Merrow Conch</th><td><code>/function mermaidform:conch/give</code></td></tr>
+<tr><th scope="row">Get a Pearl Necklace</th><td><code>/function mermaidform:pearl/give</code></td></tr>
+<tr><th scope="row">Every form at once</th><td><code>/function mermaidform:found/all</code></td></tr>
+<tr><th scope="row">All the sea furniture</th><td><code>/function mermaidform:deco/give</code></td></tr>
+<tr><th scope="row">A Shell Gate where you stand</th><td><code>/function mermaidform:gate/build</code></td></tr>
 <tr><th scope="row">Uninstall, before you remove the datapack</th><td><code>/function mermaidform:uninstall</code><br>Every player must be online: this gives their own armor back</td></tr>
 </table>
 </div>
@@ -228,6 +548,8 @@ footer p{max-width:80ch}
 <ul>
 <li>Your own armor is put aside while you are transformed. It comes back when you turn back, and also if you die.</li>
 <li>You can't wear an elytra or another armor at the same time.</li>
+<li>The Tide Bangle must stay with you: drop it, or put it in a chest or an ender chest, and you turn back.</li>
+<li>The Pearl Necklace and the Tide Bangle don't work together: take the necklace off before you use the bangle.</li>
 <li>On a server, each player has their own bangle and their own form. Every player needs the resource pack to see them.</li>
 <li>The forms don't show, or look broken? Check that the resource pack is on, then remove shader packs (Iris, OptiFine) and other resource packs that change the same shader.</li>
 </ul>
@@ -261,5 +583,40 @@ d.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')show(n-1);if(e.k
 d.addEventListener('touchstart',function(e){x=e.touches[0].clientX},{passive:true});
 d.addEventListener('touchend',function(e){var m=e.changedTouches[0].clientX-x;if(Math.abs(m)>60)show(n+(m<0?1:-1))})})();
 </script>
-</body>
+<!--dl-->
+<style>
+.wget{position:fixed;inset:0;margin:auto;width:min(440px,calc(100vw - 24px));height:fit-content;max-height:calc(100vh - 24px);overflow:auto;box-sizing:border-box;padding:26px;border:1px solid var(--wl);border-radius:14px;background:var(--wb);color:var(--wi);box-shadow:0 14px 40px #0009;text-align:left}
+.wget::backdrop{background:#000a}
+.wget :is(h2,p,b,small,a,button){all:unset}
+.wget h2{display:block;font-size:23px;line-height:1.25;font-weight:750}
+.wget p{display:block;margin-top:8px;font-size:16px;line-height:1.5;color:var(--wm)}
+.wget p a{color:var(--wi);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.wget .f{display:flex;align-items:center;gap:16px;margin-top:14px;padding:14px 16px;border-radius:10px;background:var(--s);color:var(--on);cursor:pointer}
+.wget .f svg{flex:none;width:20px;height:20px}
+.wget .f b{display:block;font-size:17px;line-height:1.3;font-weight:700}
+.wget .f small{display:block;font-size:14.5px;line-height:1.35}
+.wget .f:hover b{text-decoration:underline;text-underline-offset:3px}
+.wget .f[data-ok]::after{content:"\2713";margin-left:auto;font-size:20px;font-weight:700}
+.wget .x{display:inline-flex;align-items:center;min-height:44px;margin-top:16px;padding:0 20px;border-radius:10px;box-shadow:inset 0 0 0 1px var(--wm);color:var(--wi);font-size:16px;font-weight:650;cursor:pointer}
+.wget .x:hover{box-shadow:inset 0 0 0 2px var(--wi)}
+.wget :is(a,button):focus-visible{outline:3px solid var(--wi);outline-offset:3px}
+.wdlp{margin:20px 0 18px!important}
+.hero .wdlp{margin:22px 0 0!important}
+.wdl{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border:0;border-radius:10px;background:#fdb5ac;color:#3d1512;font-family:inherit;font-size:17px;font-weight:700;line-height:1.2;cursor:pointer}
+.wdl:hover{text-decoration:underline;text-underline-offset:4px}
+.wdl:focus-visible{outline:3px solid currentColor;outline-offset:3px;outline-color:#fdb5ac}
+.wdli{gap:10px;font-family:inherit}
+.act.wdla{margin-top:12px}
+.go.wdli{border:0;font-size:inherit;line-height:inherit;vertical-align:top;cursor:pointer}
+.next .btn.wdli{display:inline-flex;align-items:center;margin-left:10px;font-size:inherit;line-height:inherit;vertical-align:bottom}
+</style>
+<div id="get" popover class="wget" role="dialog" aria-labelledby="get-t" data-v="2.0" style="--s:#fdb5ac;--on:#3d1512;--wb:var(--card);--wi:var(--ink);--wm:var(--mut);--wl:var(--line)">
+<h2 id="get-t">Download Merfolk Forms 2.0</h2>
+<p>For Minecraft Java 26.4. You need both files.</p>
+<a class="f" href="../downloads/merfolk-forms/Merfolk%20Forms%20-%20V2.0%20-%20MC%2026.4.zip" download onclick="this.dataset.ok=1"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M6 1h4v5h4l-6 6-6-6h4zM2 13h12v2H2z"/></svg><span><b>Datapack</b><small>8.8 MB, for the datapacks folder of your world</small></span></a>
+<a class="f" href="../downloads/merfolk-forms/Merfolk%20Forms%20-%20V2.0%20-%20MC%2026.4%20-%20RP.zip" download onclick="this.dataset.ok=1"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M6 1h4v5h4l-6 6-6-6h4zM2 13h12v2H2z"/></svg><span><b>Resource pack</b><small>77 MB, for your resourcepacks folder</small></span></a>
+<p>Leave both files zipped. <a href="#install" onclick="this.closest('[popover]').hidePopover()">How to install</a></p>
+<button type="button" class="x" popovertarget="get" popovertargetaction="hide">Close</button>
+</div>
+<!--/dl--></body>
 </html>

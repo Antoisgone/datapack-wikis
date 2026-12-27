@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fairy Forms Wiki</title>
+<meta name="description" content="How to craft the Petal Ring and the Thorn Lance, fly, and find all 70 pairs of wings: fairies, butterflies, moths and spirits. With Everbloom, the fairy world. A datapack for Minecraft Java 26.4.">
+<link rel="icon" href="../pictures/icon-fairy-forms.png">
+<style>
+@font-face{font-family:Title;src:url(../fonts/title-fairy-forms.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Fig;src:url(../fonts/text.woff2) format("woff2");font-weight:400 800;font-display:swap}
+:root{color-scheme:light dark;--bg:#fbeef6;--deep:#e0f1d5;--card:#fffafd;--ink:#2b1a33;--mut:#5f4c68;--line:#e8cfe0;--s:#a3307c;--under:#0e1d08;--floor:url(pictures/land/floor.png);--ground:url(pictures/land/ground.png);--drift:url(pictures/land/drift.png)}
+@media(prefers-color-scheme:dark){:root{--bg:#1e1533;--deep:#101a1c;--card:#21173a;--ink:#f1e7f7;--mut:#bcabca;--line:#41325e;--s:#ff9fd6;--under:#e6f2e0;--floor:url(pictures/land/floor-night.png);--ground:url(pictures/land/ground-night.png);--drift:url(pictures/land/drift-night.png)}}
+*{box-sizing:border-box}
+html{scroll-padding-top:88px;-webkit-text-size-adjust:100%}
+body{margin:0;position:relative;isolation:isolate;background:linear-gradient(var(--bg),var(--deep));color:var(--ink);font:17px/1.6 Fig,"Segoe UI",system-ui,sans-serif}
+h1,h2,h3,p,ul,ol{margin:0}
+h1,h2,h3,.brand{font-family:Title,Georgia,serif;font-weight:400;line-height:1.1}
+h2{font-size:clamp(38px,4.2vw,52px);margin-bottom:18px}
+h3{font-size:31px;margin:40px 0 14px}
+a{color:var(--s);text-underline-offset:3px;text-decoration-thickness:1px}
+img{display:block;max-width:100%;height:auto}
+code{font:.88em Consolas,"Cascadia Mono",monospace;background:var(--line);padding:2px 7px;border-radius:5px;overflow-wrap:anywhere}
+kbd{display:inline-block;font:650 15px/1.5 Fig,"Segoe UI",system-ui,sans-serif;padding:1px 10px 2px;border:1px solid var(--line);border-bottom-width:3px;border-radius:7px;background:var(--card);white-space:nowrap}
+:focus-visible{outline:3px solid var(--s);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1240px;margin:auto;padding:0 32px}
+.top{position:sticky;top:0;z-index:5;height:64px;display:flex;align-items:center;gap:12px;padding:0 20px;background:var(--card);border-bottom:1px solid var(--line)}
+.brand{font-size:28px;color:var(--ink);text-decoration:none;white-space:nowrap;display:flex;align-items:center;min-height:44px}
+.top nav{display:flex;align-self:stretch;margin-left:14px}
+.top nav a{display:flex;align-items:center;padding:0 12px;color:var(--ink);text-decoration:none;font-size:15px;font-weight:550;white-space:nowrap}
+.top nav a:hover{color:var(--s);text-decoration:underline}
+.pk{display:flex;align-items:center;gap:7px;flex:none;min-height:44px;padding:0 4px;margin:0;border:0;border-radius:10px;background:none;color:var(--ink);cursor:pointer}
+.pk:hover{background:var(--bg)}
+.pk img{width:40px;height:40px;flex:none}
+.pk::after{content:"";width:7px;height:7px;margin:-4px 4px 0 0;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
+#packs{position:fixed;inset:auto;margin:0;width:270px;max-width:calc(100vw - 16px);max-height:calc(100vh - 84px);overflow:auto;padding:6px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);box-shadow:0 14px 40px #0007}
+#packs a{display:flex;align-items:center;gap:12px;min-height:54px;padding:6px 10px;border-radius:8px;color:var(--ink);font-size:16px;font-weight:650;line-height:1.3;text-decoration:none}
+#packs a:hover,#packs a[aria-current]{background:var(--bg)}
+#packs a[aria-current]::after{content:"";width:8px;height:8px;margin-left:auto;border-radius:50%;background:var(--s)}
+#packs img{width:40px;height:40px;flex:none}
+#packs .all{min-height:44px;margin-top:6px;border-top:1px solid var(--line);border-radius:0 0 8px 8px;font-size:15px;font-weight:500}
+/* the land : what drifts down beside the text, the strip over the footer, the ground */
+.hero::before,.side i,footer,footer::before{image-rendering:pixelated}
+footer *{image-rendering:auto}
+.side{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;display:none}
+.side i{position:absolute;top:-640px;left:12px;width:104px;height:calc(100% + 640px);background:var(--drift) 0 0/104px 640px;animation:fall 60s linear infinite;opacity:.85}
+.side i+i{left:auto;right:12px;background-position:0 300px;animation-duration:84s}
+@keyframes fall{to{transform:translateY(640px)}}
+@media(min-width:1470px){.side{display:block}}
+@media(prefers-reduced-motion:reduce){.side i{animation:none}}
+.hero{position:relative;isolation:isolate;background:linear-gradient(#7c4bb0,#4a2a83 55%,#2a1856);color:#fbf5ff}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:url(pictures/land/sky.png) 50% 100%/1280px 560px repeat-x}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:48px;align-items:center;padding-top:52px;padding-bottom:56px}
+h1{font-size:clamp(56px,6.6vw,92px);color:#ffc7e8}
+.hero p{margin-top:18px;font-size:19px;max-width:44ch}
+.hero .need{font-size:16px;color:#e2d6f2}
+.hero img{width:100%;border-radius:14px}
+section{padding-top:68px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;align-items:start}
+.two img{border-radius:14px}
+.two img.px{border-radius:0}
+.two p,.two ul,.two ol,section>p,section>ul{max-width:66ch}
+p+p,p+ul,ul+p,ol+p,table+p{margin-top:14px}
+ul,ol{padding-left:22px}
+li+li{margin-top:8px}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;vertical-align:top;padding:12px 16px 12px 0;border-bottom:1px solid var(--line)}
+th{font-weight:700;width:44%}
+/* the wings : each pair on a dark tile in its own colour, as in the menu of the game (glass shows best there) */
+.wings{list-style:none;padding:0;display:grid;gap:26px 18px;grid-template-columns:repeat(6,minmax(0,1fr));max-width:none}
+section>.wings{max-width:none}
+.wings li{margin:0;line-height:1.35}
+.wings i,.rings i{display:block;border-radius:12px;border:2px solid color-mix(in srgb,var(--c) 72%,#1a1036);background:radial-gradient(circle at 50% 46%,color-mix(in srgb,var(--c) 38%,#241746),#150d2c 78%);overflow:hidden}
+.wings i img,.rings i img{width:100%}
+.wings b{display:block;margin-top:9px}
+.wings span,.rings span{font-size:15px;color:var(--mut)}
+.wings small{display:block;font-size:14px;font-weight:650;color:var(--s)}
+.rings{list-style:none;padding:0;max-width:none!important;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:26px 30px}
+.rings li{margin:0;display:grid;grid-template-columns:156px minmax(0,1fr);gap:0 16px;align-items:start;line-height:1.35}
+.rings b{display:block;font-size:19px}
+.rings div img{margin:9px 0 7px;width:190px;border-radius:6px}
+.rings em{font-style:normal;font-size:15px;font-weight:650}
+section>.shots{max-width:none}
+.shots{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:26px 24px}
+.shots li{margin:0}
+.shots a{display:block;color:var(--ink);font-weight:600;line-height:1.35;text-decoration:none}
+.shots img{width:100%;border-radius:12px;margin-bottom:10px}
+.shots a:hover{color:var(--s);text-decoration:underline}
+html:has(#view[open]){overflow:hidden}
+#view{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#0d0a20;color:#f6f0ff}
+#view[open]{display:grid;place-content:center;justify-items:center;gap:14px}
+#view img{width:min(94vw,calc((100vh - 150px)*16/9),1600px);aspect-ratio:16/9;border-radius:10px}
+#view p{font-size:17px;text-align:center;padding:0 16px}
+#view div{display:flex;gap:10px}
+#view button{min-height:46px;padding:0 20px;border:0;border-radius:10px;background:#ffc7e8;color:#2a1636;font:700 16px/1 Fig,"Segoe UI",system-ui,sans-serif;cursor:pointer}
+#view button:hover{text-decoration:underline;text-underline-offset:4px}
+#view :focus-visible{outline-color:#fff}
+footer{position:relative;margin-top:278px;background:var(--ground) 0 0/192px;font-size:14px;color:var(--under)}
+footer a{color:inherit}
+footer::before{content:"";position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:232px;background:var(--floor) 50% 100%/1920px 232px repeat-x;pointer-events:none}
+footer .wrap{padding-top:14px;padding-bottom:40px}
+footer p{max-width:86ch}
+.px{image-rendering:pixelated}
+.finds{display:flex;gap:18px;margin:18px 0 0}
+.finds img{width:64px;height:64px}
+@media(max-width:1060px){.top nav{display:none}}
+@media(max-width:900px){.wings{grid-template-columns:repeat(3,minmax(0,1fr))}.hero .wrap,.two{grid-template-columns:minmax(0,1fr)}.hero .wrap{gap:30px;padding-top:36px;padding-bottom:40px}section{padding-top:52px}}
+@media(max-width:600px){.wrap{padding-left:18px;padding-right:18px}.top{padding:0 12px}.brand{font-size:24px}.wings{gap:20px 12px}.wings span{font-size:14px}.shots{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:20px 14px}.shots a{font-size:15px}.rings li{grid-template-columns:132px minmax(0,1fr);gap:0 14px}}
+</style>
+</head>
+<body>
+<header class="top"><button type="button" class="pk" popovertarget="packs" aria-label="Fairy Forms: change datapack wiki"><img src="../pictures/icon-fairy-forms.png" width="40" height="40" alt=""></button><a class="brand" href="#top">Fairy Forms Wiki</a>
+<nav aria-label="Sections"><a href="#ring">Petal Ring</a><a href="#fly">Fly</a><a href="#wings">Wings</a><a href="#find">Find them</a><a href="#lance">Thorn Lance</a><a href="#world">Everbloom</a><a href="#tiny">Tiny</a><a href="#gallery">Gallery</a><a href="#install">Install</a><a href="#know">Good to know</a></nav></header>
+<div id="packs" popover role="group" aria-label="Datapack wikis"><a href="../wicked-witch/index.html"><img src="../pictures/icon-wicked-witch.png" width="40" height="40" alt="" loading="lazy">Wicked Witch</a><a href="../spectral-abilities/index.html"><img src="../pictures/icon-spectral-abilities.png" width="40" height="40" alt="" loading="lazy">Spectral Abilities</a><a href="../keyblade/index.html"><img src="../pictures/icon-keyblade.png" width="40" height="40" alt="" loading="lazy">Keyblade</a><a href="../merfolk-forms/index.html"><img src="../pictures/icon-merfolk-forms.png" width="40" height="40" alt="" loading="lazy">Merfolk Forms</a><a href="../sea-witch/index.html"><img src="../pictures/icon-sea-witch.png" width="40" height="40" alt="" loading="lazy">Sea Witch</a><a href="index.html" aria-current="page"><img src="../pictures/icon-fairy-forms.png" width="40" height="40" alt="" loading="lazy">Fairy Forms</a><a href="../wing-ring/index.html"><img src="../pictures/icon-wing-ring.png" width="40" height="40" alt="" loading="lazy">Wing Ring</a><a href="../satan-soul/index.html"><img src="../pictures/icon-satan-soul.png" width="40" height="40" alt="" loading="lazy">Satan Soul</a><a href="../climat-tact/index.html"><img src="../pictures/icon-climat-tact.png" width="40" height="40" alt="" loading="lazy">Climat Tact</a><a class="all" href="../index.html">All the datapack wikis</a></div>
+
+<div class="hero" id="top"><div class="wrap">
+<div>
+<h1>Fairy Forms</h1>
+<p>One ring, 70 pairs of wings. Right-click it, and real 3D wings open on your back: fairies, butterflies, moths and spirits. Jump twice, and you fly. Then step into a Fairy Ring: <a style="color:inherit" href="#world">Everbloom</a> is a world where the flowers are as tall as trees.</p>
+<p class="need">Version 1.0, for Minecraft Java 26.4. No mod needed: a datapack and its <a style="color:inherit" href="#install">resource pack</a>.</p><!--dl--><p class="wdlp"><button type="button" class="wdl" popovertarget="get"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M6 1h4v5h4l-6 6-6-6h4zM2 13h12v2H2z"/></svg>Download 1.0</button></p><!--/dl-->
+</div>
+<img src="pictures/hero.jpg" width="1280" height="720" alt="A fairy with clear pink wings in a cherry grove, with other fairies and butterflies around her and a toadstool house behind">
+</div></div>
+
+<div class="side" aria-hidden="true"><i></i><i></i></div>
+
+<main class="wrap">
+<section id="ring">
+<h2>The Petal Ring</h2>
+<div class="two">
+<img src="pictures/recipe-petal-ring.png" width="840" height="590" alt="Recipe in a crafting table. Top row: small flower, gold ingot, small flower. Middle row: amethyst shard, nether star, amethyst shard. Bottom row: small flower, gold ingot, small flower.">
+<div>
+<p>One ring for all the wings. Keep it anywhere in your bag.</p>
+<ul style="margin-top:14px">
+<li><b>4 small flowers</b> in the corners, of any kind, in any mix</li>
+<li><b>2 gold ingots</b>, above and below</li>
+<li><b>2 amethyst shards</b>, left and right</li>
+<li><b>1 nether star</b> in the middle</li>
+</ul>
+<p>The first time you use it, it gives you <b>one pair of wings at random</b>: a fairy or a butterfly. The others are out there: <a href="#find">find them</a>.</p>
+</div>
+</div>
+<h3>With the ring in your hand</h3>
+<div class="two">
+<div>
+<table>
+<tr><th scope="row"><kbd>Right-click</kbd></th><td>Wings on, wings off</td></tr>
+<tr><th scope="row"><kbd>Sneak</kbd> + <kbd>Right-click</kbd></th><td>The menu: choose your wings</td></tr>
+</table>
+<p>Wings that you have not found yet are dark shadows in the menu.</p>
+</div>
+<img src="pictures/choose-your-wings-small.jpg" width="960" height="540" alt="The menu of the Petal Ring, with a picture of each pair of wings" loading="lazy">
+</div>
+</section>
+
+<section id="fly">
+<h2>Fly</h2>
+<div class="two">
+<div>
+<table>
+<tr><th scope="row"><kbd>Jump</kbd> twice</th><td>You fly, and stand in the air</td></tr>
+<tr><th scope="row"><kbd>Forward</kbd></th><td>You go where you look. Left, right and back work too</td></tr>
+<tr><th scope="row"><kbd>Jump</kbd> <kbd>Sneak</kbd></th><td>Up, down</td></tr>
+<tr><th scope="row">No key</th><td>You stop in the air</td></tr>
+<tr><th scope="row"><kbd>Sprint</kbd></th><td>Fast, 34 blocks a second, as long as you hold forward</td></tr>
+<tr><th scope="row"><kbd>Sprint</kbd>, then <kbd>Jump</kbd> once</th><td>You lie flat, like a bird</td></tr>
+<tr><th scope="row"><kbd>Jump</kbd> twice, quickly, in the air</th><td>The flight stops and you fall. <kbd>Jump</kbd> again: you fly on</td></tr>
+</table>
+<p>A landing never hurts, however high you come from. Water ends the flight.</p>
+</div>
+<img src="pictures/fast-flight-small.jpg" width="960" height="540" alt="A monarch and two fairies fly flat over a cherry grove" loading="lazy">
+</div>
+</section>
+
+<section id="wings">
+<h2>The 70 pairs of wings</h2>
+<p>All of them fly the same way, and fit over any armor: it still protects you and looks like before.</p>
+<h3>Fairies</h3>
+<ul class="wings">
+<li style="--c:#FFAADC"><i><img src="pictures/wings/fairy.png" width="320" height="342" alt="" loading="lazy"></i><b>Fairy</b><span>Clear rose glass, white lines</span></li>
+<li style="--c:#FFC86E"><i><img src="pictures/wings/pixie.png" width="320" height="342" alt="" loading="lazy"></i><b>Pixie</b><span>Amber glass in golden curls</span></li>
+<li style="--c:#FF6CA8"><i><img src="pictures/wings/sweetheart.png" width="320" height="342" alt="" loading="lazy"></i><b>Sweetheart</b><span>Four hearts of rose glass</span></li>
+<li style="--c:#8C9CFF"><i><img src="pictures/wings/starlight.png" width="320" height="342" alt="" loading="lazy"></i><b>Starlight</b><span>A night sky, stars that come and go</span></li>
+<li style="--c:#D45CC8"><i><img src="pictures/wings/thorn.png" width="320" height="342" alt="" loading="lazy"></i><b>Thorn</b><span>Torn violet glass between brambles</span></li>
+<li style="--c:#E4F07C"><i><img src="pictures/wings/titania.png" width="320" height="342" alt="" loading="lazy"></i><b>Titania</b><span>Tall and pointed, white spirals</span></li>
+<li style="--c:#B49CF0"><i><img src="pictures/wings/ivy.png" width="320" height="342" alt="" loading="lazy"></i><b>Ivy</b><span>Green vines on a soap bubble</span></li>
+<li style="--c:#FFA8C8"><i><img src="pictures/wings/rosemint.png" width="320" height="342" alt="" loading="lazy"></i><b>Rosemint</b><span>Rose and mint, lines thin as a pen</span></li>
+<li style="--c:#C4D0FF"><i><img src="pictures/wings/gossamer.png" width="320" height="342" alt="" loading="lazy"></i><b>Gossamer</b><span>A net of silver threads</span></li>
+<li style="--c:#64B4FF"><i><img src="pictures/wings/bluebell.png" width="320" height="342" alt="" loading="lazy"></i><b>Bluebell</b><span>Blue lines that flow like water</span></li>
+<li style="--c:#FFA08C"><i><img src="pictures/wings/rosewire.png" width="320" height="342" alt="" loading="lazy"></i><b>Rosewire</b><span>Scrolls of rose gold wire</span></li>
+<li style="--c:#7CE8DC"><i><img src="pictures/wings/dragonfly.png" width="320" height="342" alt="" loading="lazy"></i><b>Dragonfly</b><span>Four long wings with a net of veins</span></li>
+<li style="--c:#54B8F0"><i><img src="pictures/wings/demoiselle.png" width="320" height="342" alt="" loading="lazy"></i><b>Demoiselle</b><span>Four paddles of blue metal</span></li>
+<li style="--c:#7CF0A8"><i><img src="pictures/wings/cicada.png" width="320" height="342" alt="" loading="lazy"></i><b>Cicada</b><span>Long clear wings with green veins</span></li>
+<li style="--c:#E6FF7C"><i><img src="pictures/wings/firefly.png" width="320" height="342" alt="" loading="lazy"></i><b>Firefly</b><span>Dark shells and a warm light</span></li>
+<li style="--c:#3CDC78"><i><img src="pictures/wings/jewel-beetle.png" width="320" height="342" alt="" loading="lazy"></i><b>Jewel Beetle</b><span>Green shells with a red stripe</span></li>
+</ul>
+<h3>Butterflies and moths</h3>
+<ul class="wings">
+<li style="--c:#5CC8FA"><i><img src="pictures/wings/butterfly.png" width="320" height="342" alt="" loading="lazy"></i><b>Butterfly</b><span>Bright blue with a black edge</span></li>
+<li style="--c:#F6863C"><i><img src="pictures/wings/monarch.png" width="320" height="342" alt="" loading="lazy"></i><b>Monarch</b><span>Orange, black veins, white dots</span></li>
+<li style="--c:#E0583C"><i><img src="pictures/wings/peacock-eye.png" width="320" height="342" alt="" loading="lazy"></i><b>Peacock Eye</b><span>Dark red with four great eyes</span></li>
+<li style="--c:#D4ECF8"><i><img src="pictures/wings/glasswing.png" width="320" height="342" alt="" loading="lazy"></i><b>Glasswing</b><span>Clear as a window</span></li>
+<li style="--c:#FFD23C"><i><img src="pictures/wings/tiger-swallowtail.png" width="320" height="342" alt="" loading="lazy"></i><b>Tiger Swallowtail</b><span>Yellow, tiger stripes and blue dust</span></li>
+<li style="--c:#30DC78"><i><img src="pictures/wings/birdwing.png" width="320" height="342" alt="" loading="lazy"></i><b>Birdwing</b><span>Black velvet, green feathers of light</span></li>
+<li style="--c:#9A70FF"><i><img src="pictures/wings/purple-emperor.png" width="320" height="342" alt="" loading="lazy"></i><b>Purple Emperor</b><span>Shines in violet, a white band</span></li>
+<li style="--c:#8CE86C"><i><img src="pictures/wings/malachite.png" width="320" height="342" alt="" loading="lazy"></i><b>Malachite</b><span>Green windows in a brown net</span></li>
+<li style="--c:#FFB450"><i><img src="pictures/wings/orange-tip.png" width="320" height="342" alt="" loading="lazy"></i><b>Orange Tip</b><span>White with tips like an orange</span></li>
+<li style="--c:#B4F0B4"><i><img src="pictures/wings/luna-moth.png" width="320" height="342" alt="" loading="lazy"></i><b>Luna Moth</b><span>Pale green, long tails that wave</span></li>
+<li style="--c:#D8A44C"><i><img src="pictures/wings/skull-moth.png" width="320" height="342" alt="" loading="lazy"></i><b>Skull Moth</b><span>A pale skull on its back</span></li>
+<li style="--c:#A8DCFF"><i><img src="pictures/wings/frost-moth.png" width="320" height="342" alt="" loading="lazy"></i><b>Frost Moth</b><span>Ice blue glass, white lines</span></li>
+<li style="--c:#FF8CBE"><i><img src="pictures/wings/hawk-moth.png" width="320" height="342" alt="" loading="lazy"></i><b>Hawk Moth</b><span>Sharp wings in olive gold and pink</span></li>
+</ul>
+<h3>Spirits, one for each element</h3>
+<ul class="wings">
+<li style="--c:#5CC8F4"><i><img src="pictures/wings/undine.png" width="320" height="342" alt="" loading="lazy"></i><b>Undine</b><span>A wave that breaks into foam</span></li>
+<li style="--c:#FF8A3C"><i><img src="pictures/wings/salamander.png" width="320" height="342" alt="" loading="lazy"></i><b>Salamander</b><span>Two flames, white in the middle</span></li>
+<li style="--c:#C8F4F4"><i><img src="pictures/wings/sylph.png" width="320" height="342" alt="" loading="lazy"></i><b>Sylph</b><span>Ribbons of wind that roll up</span></li>
+<li style="--c:#E0A060"><i><img src="pictures/wings/gnome.png" width="320" height="342" alt="" loading="lazy"></i><b>Gnome</b><span>Slices of agate with moss</span></li>
+<li style="--c:#B4E8FF"><i><img src="pictures/wings/icicle.png" width="320" height="342" alt="" loading="lazy"></i><b>Icicle</b><span>Needles of clear ice</span></li>
+<li style="--c:#FFE04C"><i><img src="pictures/wings/spark.png" width="320" height="342" alt="" loading="lazy"></i><b>Spark</b><span>Yellow bolts in violet glass</span></li>
+<li style="--c:#A0ECFF"><i><img src="pictures/wings/wisp.png" width="320" height="342" alt="" loading="lazy"></i><b>Wisp</b><span>Only lines of light</span></li>
+<li style="--c:#B478F0"><i><img src="pictures/wings/shade.png" width="320" height="342" alt="" loading="lazy"></i><b>Shade</b><span>Darkness that drips</span></li>
+</ul>
+<h3>Royal</h3>
+<ul class="wings">
+<li style="--c:#6CC4F6"><i><img src="pictures/wings/sapphire.png" width="320" height="342" alt="" loading="lazy"></i><b>Sapphire</b><span>A pale blue frame, pink glass, blue and green stones</span></li>
+<li style="--c:#FFB43C"><i><img src="pictures/wings/sunbeam.png" width="320" height="342" alt="" loading="lazy"></i><b>Sunbeam</b><span>An orange frame, lilac and sky blue glass, red stones</span></li>
+<li style="--c:#F078C4"><i><img src="pictures/wings/meadow.png" width="320" height="342" alt="" loading="lazy"></i><b>Meadow</b><span>A lilac frame, green glass, green drops</span></li>
+<li style="--c:#F6CC3C"><i><img src="pictures/wings/melody.png" width="320" height="342" alt="" loading="lazy"></i><b>Melody</b><span>Straight edges, cream glass, violet stones</span></li>
+<li style="--c:#C48CFF"><i><img src="pictures/wings/amethyst.png" width="320" height="342" alt="" loading="lazy"></i><b>Amethyst</b><span>Three blades like a fan, round lights</span></li>
+<li style="--c:#B4E85C"><i><img src="pictures/wings/orchid.png" width="320" height="342" alt="" loading="lazy"></i><b>Orchid</b><span>Pink petals with pearls, a light green line</span></li>
+<li style="--c:#FF8C5A"><i><img src="pictures/wings/blaze.png" width="320" height="342" alt="" loading="lazy"></i><b>Blaze</b><span>Petals of fire, turquoise at the ends</span></li>
+<li style="--c:#FFC454"><i><img src="pictures/wings/solstice.png" width="320" height="342" alt="" loading="lazy"></i><b>Solstice</b><span>Golden glitter, a moon and a star</span></li>
+<li style="--c:#FF8CBE"><i><img src="pictures/wings/lily.png" width="320" height="342" alt="" loading="lazy"></i><b>Lily</b><span>Green vines, small flowers, pink ends</span></li>
+<li style="--c:#9A70F0"><i><img src="pictures/wings/nocturne.png" width="320" height="342" alt="" loading="lazy"></i><b>Nocturne</b><span>Long blue and pink petals, notes at the tips</span></li>
+<li style="--c:#8CF0C4"><i><img src="pictures/wings/prism.png" width="320" height="342" alt="" loading="lazy"></i><b>Prism</b><span>A mosaic of green and violet squares</span></li>
+<li style="--c:#7CDCF0"><i><img src="pictures/wings/seafoam.png" width="320" height="342" alt="" loading="lazy"></i><b>Seafoam</b><span>Blue waves over clear glass, a torn edge</span></li>
+<li style="--c:#6CBCFF"><i><img src="pictures/wings/foxfire.png" width="320" height="342" alt="" loading="lazy"></i><b>Foxfire</b><span>Feathers of blue flame, pink ends</span></li>
+<li style="--c:#FFB48C"><i><img src="pictures/wings/daybreak.png" width="320" height="342" alt="" loading="lazy"></i><b>Daybreak</b><span>A turquoise sun with coral rays</span></li>
+<li style="--c:#E4A8FF"><i><img src="pictures/wings/primrose.png" width="320" height="342" alt="" loading="lazy"></i><b>Primrose</b><span>Violet, pink and blue, drops of dew</span></li>
+<li style="--c:#B48CFF"><i><img src="pictures/wings/serenade.png" width="320" height="342" alt="" loading="lazy"></i><b>Serenade</b><span>Keys of violet glass, golden pins</span></li>
+<li style="--c:#FF7CDC"><i><img src="pictures/wings/circuit.png" width="320" height="342" alt="" loading="lazy"></i><b>Circuit</b><span>Violet glass, green plates, pink wires</span></li>
+<li style="--c:#5CD8F0"><i><img src="pictures/wings/cascade.png" width="320" height="342" alt="" loading="lazy"></i><b>Cascade</b><span>Leaves of water, silver drops</span></li>
+<li style="--c:#D8F08C"><i><img src="pictures/wings/dewlight.png" width="320" height="342" alt="" loading="lazy"></i><b>Dewlight</b><span>Pale green glass, turquoise ends</span></li>
+<li style="--c:#FFE45C"><i><img src="pictures/wings/buttercup.png" width="320" height="342" alt="" loading="lazy"></i><b>Buttercup</b><span>Pale glass, sky blue waves, yellow lines</span></li>
+<li style="--c:#CCF0A0"><i><img src="pictures/wings/honeydew.png" width="320" height="342" alt="" loading="lazy"></i><b>Honeydew</b><span>Golden yellow in cream, like leaves</span></li>
+<li style="--c:#7CDCFF"><i><img src="pictures/wings/echo.png" width="320" height="342" alt="" loading="lazy"></i><b>Echo</b><span>Panes of blue glass, a violet band</span></li>
+<li style="--c:#B8E03C"><i><img src="pictures/wings/peridot.png" width="320" height="342" alt="" loading="lazy"></i><b>Peridot</b><span>Three green panes and a blue stone</span></li>
+<li style="--c:#C8D4F4"><i><img src="pictures/wings/moonstone.png" width="320" height="342" alt="" loading="lazy"></i><b>Moonstone</b><span>White petals with violet ends</span></li>
+</ul>
+<h3>Special</h3>
+<ul class="wings">
+<li style="--c:#F4F4EE"><i><img src="pictures/wings/butterfree.png" width="320" height="342" alt="" loading="lazy"></i><b>Butterfree</b><span>White with black veins</span></li>
+<li style="--c:#FFC04C"><i><img src="pictures/wings/beautifly.png" width="320" height="342" alt="" loading="lazy"></i><b>Beautifly</b><span>Black and yellow with long tails</span></li>
+<li style="--c:#F0649C"><i><img src="pictures/wings/vivillon.png" width="320" height="342" alt="" loading="lazy"></i><b>Vivillon</b><span>Pink and magenta, squares near the body</span></li>
+<li style="--c:#D8B4E4"><i><img src="pictures/wings/venomoth.png" width="320" height="342" alt="" loading="lazy"></i><b>Venomoth</b><span>Soft lilac, large and round</span></li>
+<li style="--c:#FFC85C"><i><img src="pictures/wings/mothim.png" width="320" height="342" alt="" loading="lazy"></i><b>Mothim</b><span>Yellow with orange tabs</span></li>
+<li style="--c:#BCDA5C"><i><img src="pictures/wings/dustox.png" width="320" height="342" alt="" loading="lazy"></i><b>Dustox</b><span>Lime green with red rings</span></li>
+<li style="--c:#FF7A34"><i><img src="pictures/wings/volcarona.png" width="320" height="342" alt="" loading="lazy"></i><b>Volcarona</b><span>Six glowing orange petals</span></li>
+<li style="--c:#FF8A3C"><i><img src="pictures/wings/iron-moth.png" width="320" height="342" alt="" loading="lazy"></i><b>Iron Moth</b><span>Six orange kites, black marks</span></li>
+<li style="--c:#C6CEFA"><i><img src="pictures/wings/frosmoth.png" width="320" height="342" alt="" loading="lazy"></i><b>Frosmoth</b><span>White ice with a snow crystal</span></li>
+</ul>
+<p style="margin-top:22px">Don't want these? <code>/trigger special_wings</code> hides the special wings, only for you: in the menu and in your chests. The same again shows them.</p>
+</section>
+
+<section id="find">
+<h2>Find new wings</h2>
+<div class="two">
+<div>
+<p>When you open one of these chests for the first time, a <b>vial</b> (fairy dust or the essence of a spirit) or a <b>chrysalis</b> can be in it, always with wings that you don't have yet. Right-click it, and they are yours.</p>
+<div class="finds"><img class="px" src="pictures/finds/titania.png" width="64" height="64" alt="" loading="lazy"><img class="px" src="pictures/finds/bluebell.png" width="64" height="64" alt="" loading="lazy"><img class="px" src="pictures/finds/undine.png" width="64" height="64" alt="" loading="lazy"><img class="px" src="pictures/finds/monarch.png" width="64" height="64" alt="" loading="lazy"><img class="px" src="pictures/finds/luna-moth.png" width="64" height="64" alt="" loading="lazy"></div>
+<table style="margin-top:14px">
+<tr><th scope="row">Villages, dungeons, mineshafts</th><td>20%</td></tr>
+<tr><th scope="row">Pillager outposts, igloos, stronghold libraries, abandoned camps</th><td>60%</td></tr>
+<tr><th scope="row">Jungle temples, woodland mansions, ancient cities, the hidden chests of camps</th><td>100%</td></tr>
+</table>
+<p>In <a href="#world">Everbloom</a>, the treasure of the Flower Palace holds royal wings, the chests of the Thorn Castle hold spirits and dark wings, and the fairy folk sell wings for dewdrops.</p>
+</div>
+<img src="pictures/find-them-small.jpg" width="960" height="540" alt="A vial of fairy dust in a chest" loading="lazy">
+</div>
+</section>
+
+<section id="lance">
+<h2>The Thorn Lance</h2>
+<div class="two">
+<img src="pictures/recipe-thorn-bud.png" width="840" height="590" alt="Recipe in a crafting table. Top row: rose bush, amethyst shard, rose bush. Middle row: sweet berries, diamond spear, sweet berries. Bottom row: rose bush, amethyst shard, rose bush." loading="lazy">
+<div>
+<p>This makes a <b>Thorn Bud</b>. Put your wings on and right-click with it: it grows into your lance.</p>
+<p>The wings on the lance are <b>your wings</b>. Take other wings, and the lance changes with you. Without wings it is a bud again.</p>
+</div>
+</div>
+<div class="two" style="margin-top:26px">
+<div>
+<table>
+<tr><th scope="row"><kbd>Left-click</kbd></th><td>A jab: 10 damage and Sharpness V</td></tr>
+<tr><th scope="row">Hold <kbd>Right-click</kbd> and fly</th><td>A charge: the faster you fly, the harder it hits</td></tr>
+</table>
+<p>It reaches 7 blocks, further than any spear of the game, and it never breaks.</p>
+</div>
+<img src="pictures/the-thorn-lance-small.jpg" width="960" height="540" alt="Five fairies hold lances that look like their wings" loading="lazy">
+</div>
+</section>
+
+<section id="world">
+<h2>Everbloom, the fairy world</h2>
+<div class="two">
+<div>
+<p>In Everbloom you feel as small as a fairy. Grass, flowers and toadstools stand as tall as trees, and between them lie things that somebody large has lost: a key, a button, a thimble, a pocket watch.</p>
+<p><b>Twelve lands</b>: Blossom Meadow, Clover Field, Sunny Field, Bluebell Dell, Toadstool Wood, Acorn Grove, Dewdrop Ponds, Moon Garden, Briar Wood, Petal Hills, Amber Hollow and Snowdrop Garden.</p>
+</div>
+<img src="pictures/everbloom-small.jpg" width="960" height="540" alt="Fairies fly in front of the Flower Palace, a flower as large as a castle" loading="lazy">
+</div>
+<h3>How to get there</h3>
+<div class="two">
+<img src="pictures/fairy-ring-small.jpg" width="960" height="540" alt="Two fairies at a circle of toadstools in a meadow" loading="lazy">
+<div>
+<p><b>Fairy Rings</b> are circles of toadstools in the meadows, plains and woods of the normal world. Put your wings on and step into the light in the middle.</p>
+<p>In Everbloom, every Fairy Ring takes you home again.</p>
+<p>They only grow in new land: in a world that you already play, fly a little further.</p>
+</div>
+</div>
+<div class="two" style="margin-top:26px">
+<img src="pictures/recipe-faerie-bell.png" width="840" height="590" alt="Recipe in a crafting table. Top row: small flower, gold ingot, small flower. Middle row: amethyst shard, bell, amethyst shard. Bottom row: small flower, gold ingot, small flower." loading="lazy">
+<div>
+<p><b>The Faerie Bell</b> takes you there from anywhere in the normal world. Hold <kbd>Right-click</kbd> with your wings on, and it rings. Ring it in Everbloom, and you are back.</p>
+<p>As in the Nether, 1 block in Everbloom is 8 at home.</p>
+</div>
+</div>
+<h3>Villages and great places</h3>
+<div class="two">
+<ul>
+<li><b>Three kinds of villages</b>, with homes in toadstools, in bell flowers and in acorns</li>
+<li><b>The Flower Palace</b>: four halls in one great flower. The fairy queen sits on her throne and trades with you</li>
+<li><b>The Thorn Castle</b>: dark fairies guard it, and the Thorn Queen waits in the great hall. She flies, she fights with a lance, and thorns grow under your feet</li>
+<li><b>Twelve single houses</b>: a snail shell, a teapot, an old boot, a jar of fireflies, a dandelion, a water lily, a tree stump, a pumpkin coach, a beehive, a glasshouse, a ring of old stones and a lost watch</li>
+</ul>
+<img src="pictures/thorn-castle-small.jpg" width="960" height="540" alt="The Thorn Queen and two dark fairies fly around a castle of violet towers and briars" loading="lazy">
+</div>
+<h3>The fairy folk</h3>
+<div class="two">
+<img src="pictures/fairy-folk-small.jpg" width="960" height="540" alt="A fairy in the great hall of the palace, the queen on her throne behind her" loading="lazy">
+<div>
+<p>They have wings of their own and fly through their villages. Twenty jobs, from the Baker to the Star Gazer, and the queen.</p>
+<p>They trade for <b>dewdrops</b>, not for emeralds. They take wheat, wool, flowers, paper and more, and sell food, tools, blocks, animals and new wings.</p>
+</div>
+</div>
+<h3>Animals with wings</h3>
+<div class="two">
+<p>The cows, pigs, chickens, sheep, rabbits, foxes and horses of Everbloom have small pixie wings, and many wear a coat of flowers. The Herder of a village sells some of them, so you can take them home.</p>
+<img src="pictures/winged-animals-small.jpg" width="960" height="540" alt="A cow, a pig, a sheep, chickens, a rabbit, a horse and a fox with small wings" loading="lazy">
+</div>
+</section>
+
+<section id="tiny">
+<h2>Become tiny</h2>
+<div class="two">
+<img src="pictures/tiny-small.jpg" width="960" height="540" alt="A tiny fairy between flowers, a bee as large as a cow beside her" loading="lazy">
+<div>
+<p>With your wings on, press <kbd>Sneak</kbd> and <kbd>Sprint</kbd> at the same moment. You become a tenth of your size, and you can fly between the flowers.</p>
+<p>The same again: you have your own size back.</p>
+</div>
+</div>
+</section>
+
+<section id="gallery">
+<h2>Gallery</h2>
+<ul class="shots">
+<li><a href="pictures/gallery/fairies.jpg" data-t="An evening in the garden"><img src="pictures/fairies-small.jpg" width="960" height="540" alt="Fairies in front of a toadstool house in the evening" loading="lazy">An evening in the garden</a></li>
+<li><a href="pictures/gallery/everbloom.jpg" data-t="Everbloom"><img src="pictures/everbloom-small.jpg" width="960" height="540" alt="Fairies fly in front of the Flower Palace, a flower as large as a castle" loading="lazy">Everbloom</a></li>
+<li><a href="pictures/gallery/thorn-castle.jpg" data-t="The Thorn Castle"><img src="pictures/thorn-castle-small.jpg" width="960" height="540" alt="The Thorn Queen and two dark fairies fly around a castle of violet towers and briars" loading="lazy">The Thorn Castle</a></li>
+<li><a href="pictures/gallery/fairy-folk.jpg" data-t="At the court of the queen"><img src="pictures/fairy-folk-small.jpg" width="960" height="540" alt="A fairy in the great hall of the palace, the queen on her throne behind her" loading="lazy">At the court of the queen</a></li>
+<li><a href="pictures/gallery/toadstool-village.jpg" data-t="A toadstool village"><img src="pictures/toadstool-village-small.jpg" width="960" height="540" alt="A village with homes in toadstools" loading="lazy">A toadstool village</a></li>
+<li><a href="pictures/gallery/bell-village.jpg" data-t="A bell village"><img src="pictures/bell-village-small.jpg" width="960" height="540" alt="A village with homes in great blue bell flowers" loading="lazy">A bell village</a></li>
+<li><a href="pictures/gallery/acorn-village.jpg" data-t="An acorn village"><img src="pictures/acorn-village-small.jpg" width="960" height="540" alt="A village with homes in acorns" loading="lazy">An acorn village</a></li>
+<li><a href="pictures/gallery/twelve-houses.jpg" data-t="Twelve houses"><img src="pictures/twelve-houses-small.jpg" width="960" height="540" alt="Twelve single houses, each with its name" loading="lazy">Twelve houses</a></li>
+<li><a href="pictures/gallery/twelve-lands.jpg" data-t="Twelve lands"><img src="pictures/twelve-lands-small.jpg" width="960" height="540" alt="The twelve lands of Everbloom, each with its name" loading="lazy">Twelve lands</a></li>
+<li><a href="pictures/gallery/winged-animals.jpg" data-t="Animals with wings"><img src="pictures/winged-animals-small.jpg" width="960" height="540" alt="A cow, a pig, a sheep, chickens, a rabbit, a horse and a fox with small wings" loading="lazy">Animals with wings</a></li>
+<li><a href="pictures/gallery/fairy-ring.jpg" data-t="A Fairy Ring"><img src="pictures/fairy-ring-small.jpg" width="960" height="540" alt="Two fairies at a circle of toadstools in a meadow" loading="lazy">A Fairy Ring</a></li>
+<li><a href="pictures/gallery/the-fairies.jpg" data-t="The fairies"><img src="pictures/the-fairies-small.jpg" width="960" height="540" alt="The 16 pairs of fairy wings, each with its name" loading="lazy">The fairies</a></li>
+<li><a href="pictures/gallery/butterflies-and-moths.jpg" data-t="Butterflies and moths"><img src="pictures/butterflies-and-moths-small.jpg" width="960" height="540" alt="The 13 pairs of butterfly and moth wings, each with its name" loading="lazy">Butterflies and moths</a></li>
+<li><a href="pictures/gallery/spirits.jpg" data-t="The spirits"><img src="pictures/spirits-small.jpg" width="960" height="540" alt="The 8 spirits, one for each element: water, fire, air, earth, ice, lightning, light and shadow" loading="lazy">The spirits</a></li>
+<li><a href="pictures/gallery/the-thorn-lance.jpg" data-t="The Thorn Lance"><img src="pictures/the-thorn-lance-small.jpg" width="960" height="540" alt="Five fairies hold lances that look like their wings" loading="lazy">The Thorn Lance</a></li>
+<li><a href="pictures/gallery/royal.jpg" data-t="Royal wings, part 1"><img src="pictures/royal-small.jpg" width="960" height="540" alt="12 pairs of royal wings, in two rows, each with its name" loading="lazy">Royal wings, part 1</a></li>
+<li><a href="pictures/gallery/royal-2.jpg" data-t="Royal wings, part 2"><img src="pictures/royal-2-small.jpg" width="960" height="540" alt="12 more pairs of royal wings, in two rows, each with its name" loading="lazy">Royal wings, part 2</a></li>
+<li><a href="pictures/gallery/special.jpg" data-t="Special wings"><img src="pictures/special-small.jpg" width="960" height="540" alt="The 9 pairs of special wings, each with its name" loading="lazy">Special wings</a></li>
+<li><a href="pictures/gallery/fast-flight.jpg" data-t="Fast flight"><img src="pictures/fast-flight-small.jpg" width="960" height="540" alt="A monarch and two fairies fly flat over a cherry grove" loading="lazy">Fast flight</a></li>
+<li><a href="pictures/gallery/tiny.jpg" data-t="Tiny"><img src="pictures/tiny-small.jpg" width="960" height="540" alt="A tiny fairy between flowers, a bee as large as a cow beside her" loading="lazy">Tiny</a></li>
+<li><a href="pictures/gallery/choose-your-wings.jpg" data-t="The menu"><img src="pictures/choose-your-wings-small.jpg" width="960" height="540" alt="The menu of the Petal Ring, with a picture of each pair of wings" loading="lazy">The menu</a></li>
+<li><a href="pictures/gallery/find-them.jpg" data-t="A find"><img src="pictures/find-them-small.jpg" width="960" height="540" alt="A vial of fairy dust in a chest" loading="lazy">A find</a></li>
+</ul>
+</section>
+
+<section id="install">
+<h2>Install</h2><!--dl--><p class="wdlp"><button type="button" class="wdl" popovertarget="get"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M6 1h4v5h4l-6 6-6-6h4zM2 13h12v2H2z"/></svg>Download 1.0</button></p><!--/dl-->
+<div class="two">
+<ol>
+<li>Put the datapack in the <b>datapacks</b> folder of your world.</li>
+<li>Put the resource pack (the file that ends with RP) in your <b>resourcepacks</b> folder, turn it on in Options, Resource Packs, and put it <b>at the top</b>.</li>
+<li>Open the world. No need to unzip anything. A world that is already open must be closed and opened again.</li>
+</ol>
+<div>
+<p><b>On a server</b>, set <code>allow-flight=true</code> in <code>server.properties</code>, or the server throws out who stays in the air. Every player needs the resource pack to see the wings.</p>
+<p><b>Take it out</b>: run <code>/function fairyforms:uninstall</code> while every player is online, then remove the datapack.</p>
+</div>
+</div>
+</section>
+
+<section id="know">
+<h2>Good to know</h2>
+<ul>
+<li>Your cape is hidden while you have wings.</li>
+<li>If the ring leaves your bag, the wings go. In the air you come down slowly.</li>
+<li>One form at a time: with <a href="../merfolk-forms/index.html">Merfolk Forms</a> or <a href="../satan-soul/index.html">Satan Soul</a> in the same world, the wings come off when you take another form.</li>
+<li>With <a href="../wing-ring/index.html">Wing Ring</a> in the same world, the wings of Fairy Forms come first.</li>
+<li>The wings don't show, or their glass is solid? Put the resource pack at the top, then remove shader packs (Iris, OptiFine) and other resource packs that change the same shader.</li>
+</ul>
+<h3>Commands, with cheats</h3>
+<table>
+<tr><th scope="row">The Petal Ring</th><td><code>/function fairyforms:give</code></td></tr>
+<tr><th scope="row">The Thorn Bud</th><td><code>/function fairyforms:lance/give</code></td></tr>
+<tr><th scope="row">All the wings</th><td><code>/function fairyforms:found/all</code></td></tr>
+<tr><th scope="row">No wings any more</th><td><code>/function fairyforms:found/forget</code></td></tr>
+<tr><th scope="row">A vial or chrysalis of each</th><td><code>/function fairyforms:charm/all</code></td></tr>
+<tr><th scope="row">The Faerie Bell</th><td><code>/function fairyforms:world/bell/give</code></td></tr>
+<tr><th scope="row">A Fairy Ring where you stand</th><td><code>/function fairyforms:world/gate/build</code></td></tr>
+<tr><th scope="row">Ten dewdrops</th><td><code>/function fairyforms:world/dew</code></td></tr>
+<tr><th scope="row">Find a place in Everbloom</th><td><code>/locate structure fairyforms:palace</code>, or <code>castle</code>, <code>toadstool_village</code>, <code>bell_village</code>, <code>acorn_village</code></td></tr>
+</table>
+</section>
+</main>
+
+<dialog id="view" aria-label="Picture">
+<img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" width="1600" height="900" alt="">
+<p aria-live="polite"></p>
+<div><button type="button" id="prev">Previous</button><button type="button" id="next" autofocus>Next</button><button type="button" id="shut">Close</button></div>
+</dialog>
+
+<footer><div class="wrap">
+<p>3D models shown with <a href="https://github.com/Godlander/objmc">objmc</a> by Godlander (MIT licence). Title font: <a href="https://fonts.google.com/specimen/Emilys+Candy">Emilys Candy</a> by Neapolitan (SIL Open Font License).</p>
+<p style="margin-top:8px">A fan-made datapack. NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</p>
+<p style="margin-top:8px"><a href="../index.html">All the datapack wikis</a></p>
+</div></footer>
+<script>
+// the menu of the packs opens under its button
+(function(){var m=document.getElementById('packs');
+m.addEventListener('beforetoggle',function(e){if(e.newState!=='open')return;var r=document.querySelector('.pk').getBoundingClientRect();m.style.left=Math.max(8,r.left)+'px';m.style.top=r.bottom+8+'px'});
+addEventListener('scroll',function(){if(m.matches(':popover-open'))m.hidePopover()},{passive:true})})();
+// the gallery : a picture opens on the page, the arrow keys change it (without this script, the link opens the picture)
+(function(){var d=document.getElementById('view'),im=d.querySelector('img'),ca=d.querySelector('p'),all=[].slice.call(document.querySelectorAll('.shots a')),n=0,x=0;
+function show(i){n=(i+all.length)%all.length;var a=all[n],s=a.querySelector('img'),big=new Image(),me=n;im.src=s.src;im.alt=s.alt;ca.textContent=a.dataset.t+' ('+(n+1)+' of '+all.length+')';big.onload=function(){if(me===n&&d.open)im.src=big.src};big.src=a.href}
+all.forEach(function(a,i){a.addEventListener('click',function(e){if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();d.showModal();show(i)})});
+document.getElementById('prev').onclick=function(){show(n-1)};document.getElementById('next').onclick=function(){show(n+1)};document.getElementById('shut').onclick=function(){d.close()};
+d.addEventListener('click',function(e){if(e.target===d)d.close()});
+d.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')show(n-1);if(e.key==='ArrowRight')show(n+1)});
+d.addEventListener('touchstart',function(e){x=e.touches[0].clientX},{passive:true});
+d.addEventListener('touchend',function(e){var m=e.changedTouches[0].clientX-x;if(Math.abs(m)>60)show(n+(m<0?1:-1))})})();
+</script>
+<!--dl-->
+<style>
+.wget{position:fixed;inset:0;margin:auto;width:min(440px,calc(100vw - 24px));height:fit-content;max-height:calc(100vh - 24px);overflow:auto;box-sizing:border-box;padding:26px;border:1px solid var(--wl);border-radius:14px;background:var(--wb);color:var(--wi);box-shadow:0 14px 40px #0009;text-align:left}
+.wget::backdrop{background:#000a}
+.wget :is(h2,p,b,small,a,button){all:unset}
+.wget h2{display:block;font-size:23px;line-height:1.25;font-weight:750}
+.wget p{display:block;margin-top:8px;font-size:16px;line-height:1.5;color:var(--wm)}
+.wget p a{color:var(--wi);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.wget .f{display:flex;align-items:center;gap:16px;margin-top:14px;padding:14px 16px;border-radius:10px;background:var(--s);color:var(--on);cursor:pointer}
+.wget .f svg{flex:none;width:20px;height:20px}
+.wget .f b{display:block;font-size:17px;line-height:1.3;font-weight:700}
+.wget .f small{display:block;font-size:14.5px;line-height:1.35}
+.wget .f:hover b{text-decoration:underline;text-underline-offset:3px}
+.wget .f[data-ok]::after{content:"\2713";margin-left:auto;font-size:20px;font-weight:700}
+.wget .x{display:inline-flex;align-items:center;min-height:44px;margin-top:16px;padding:0 20px;border-radius:10px;box-shadow:inset 0 0 0 1px var(--wm);color:var(--wi);font-size:16px;font-weight:650;cursor:pointer}
+.wget .x:hover{box-shadow:inset 0 0 0 2px var(--wi)}
+.wget :is(a,button):focus-visible{outline:3px solid var(--wi);outline-offset:3px}
+.wdlp{margin:20px 0 18px!important}
+.hero .wdlp{margin:22px 0 0!important}
+.wdl{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border:0;border-radius:10px;background:#ffc7e8;color:#2a1636;font-family:inherit;font-size:17px;font-weight:700;line-height:1.2;cursor:pointer}
+.wdl:hover{text-decoration:underline;text-underline-offset:4px}
+.wdl:focus-visible{outline:3px solid currentColor;outline-offset:3px;outline-color:#ffc7e8}
+.wdli{gap:10px;font-family:inherit}
+.act.wdla{margin-top:12px}
+.go.wdli{border:0;font-size:inherit;line-height:inherit;vertical-align:top;cursor:pointer}
+.next .btn.wdli{display:inline-flex;align-items:center;margin-left:10px;font-size:inherit;line-height:inherit;vertical-align:bottom}
+</style>
+<div id="get" popover class="wget" role="dialog" aria-labelledby="get-t" data-v="1.0" style="--s:#ffc7e8;--on:#2a1636;--wb:var(--card);--wi:var(--ink);--wm:var(--mut);--wl:var(--line)">
+<h2 id="get-t">Download Fairy Forms 1.0</h2>
+<p>For Minecraft Java 26.4. You need both files.</p>
+<a class="f" href="../downloads/fairy-forms/Fairy%20Forms%20-%20V1.0%20-%20MC%2026.4.zip" download onclick="this.dataset.ok=1"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M6 1h4v5h4l-6 6-6-6h4zM2 13h12v2H2z"/></svg><span><b>Datapack</b><small>1.7 MB, for the datapacks folder of your world</small></span></a>
+<a class="f" href="../downloads/fairy-forms/Fairy%20Forms%20-%20V1.0%20-%20MC%2026.4%20-%20RP.zip" download onclick="this.dataset.ok=1"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M6 1h4v5h4l-6 6-6-6h4zM2 13h12v2H2z"/></svg><span><b>Resource pack</b><small>19 MB, for your resourcepacks folder</small></span></a>
+<p>Leave both files zipped. <a href="#install" onclick="this.closest('[popover]').hidePopover()">How to install</a></p>
+<button type="button" class="x" popovertarget="get" popovertargetaction="hide">Close</button>
+</div>
+<!--/dl--></body>
+</html>

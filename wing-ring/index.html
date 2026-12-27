@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wing Ring Wiki</title>
+<meta name="description" content="How to craft the 22 rings of the Wing Ring datapack, change their wings and fly. An angel, a dragon, a phoenix, a clockwork machine and more, for Minecraft Java 26.4.">
+<link rel="icon" href="../pictures/icon-wing-ring.png">
+<style>
+@font-face{font-family:Title;src:url(../fonts/title-wing-ring.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Fig;src:url(../fonts/text.woff2) format("woff2");font-weight:400 800;font-display:swap}
+:root{color-scheme:light dark;--bg:#eef5ff;--deep:#cfe0f7;--card:#fff;--ink:#17223a;--mut:#47556f;--line:#c6d5ec;--s:#855500;--under:#1f2c48;--floor:url(pictures/land/floor.png);--ground:url(pictures/land/ground.png);--drift:url(pictures/land/drift.png)}
+@media(prefers-color-scheme:dark){:root{--bg:#171a3c;--deep:#0b0d22;--card:#1a1d42;--ink:#eceaf8;--mut:#b2b3cf;--line:#373c6b;--s:#ffd166;--under:#f4f3ff;--floor:url(pictures/land/floor-night.png);--ground:url(pictures/land/ground-night.png);--drift:url(pictures/land/drift-night.png)}}
+*{box-sizing:border-box}
+html{scroll-padding-top:88px;-webkit-text-size-adjust:100%}
+body{margin:0;position:relative;isolation:isolate;background:linear-gradient(var(--bg),var(--deep));color:var(--ink);font:17px/1.6 Fig,"Segoe UI",system-ui,sans-serif}
+h1,h2,h3,p,ul,ol{margin:0}
+h1,h2,h3,.brand{font-family:Title,Georgia,serif;font-weight:700;line-height:1.1}
+h2{font-size:clamp(38px,4.2vw,52px);margin-bottom:18px}
+h3{font-size:31px;margin:40px 0 14px}
+a{color:var(--s);text-underline-offset:3px;text-decoration-thickness:1px}
+img{display:block;max-width:100%;height:auto}
+code{font:.88em Consolas,"Cascadia Mono",monospace;background:var(--line);padding:2px 7px;border-radius:5px;overflow-wrap:anywhere}
+kbd{display:inline-block;font:650 15px/1.5 Fig,"Segoe UI",system-ui,sans-serif;padding:1px 10px 2px;border:1px solid var(--line);border-bottom-width:3px;border-radius:7px;background:var(--card);white-space:nowrap}
+:focus-visible{outline:3px solid var(--s);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1240px;margin:auto;padding:0 32px}
+.top{position:sticky;top:0;z-index:5;height:64px;display:flex;align-items:center;gap:12px;padding:0 20px;background:var(--card);border-bottom:1px solid var(--line)}
+.brand{font-size:28px;color:var(--ink);text-decoration:none;white-space:nowrap;display:flex;align-items:center;min-height:44px}
+.top nav{display:flex;align-self:stretch;margin-left:14px}
+.top nav a{display:flex;align-items:center;padding:0 12px;color:var(--ink);text-decoration:none;font-size:15px;font-weight:550;white-space:nowrap}
+.top nav a:hover{color:var(--s);text-decoration:underline}
+.pk{display:flex;align-items:center;gap:7px;flex:none;min-height:44px;padding:0 4px;margin:0;border:0;border-radius:10px;background:none;color:var(--ink);cursor:pointer}
+.pk:hover{background:var(--bg)}
+.pk img{width:40px;height:40px;flex:none}
+.pk::after{content:"";width:7px;height:7px;margin:-4px 4px 0 0;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
+#packs{position:fixed;inset:auto;margin:0;width:270px;max-width:calc(100vw - 16px);max-height:calc(100vh - 84px);overflow:auto;padding:6px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);box-shadow:0 14px 40px #0007}
+#packs a{display:flex;align-items:center;gap:12px;min-height:54px;padding:6px 10px;border-radius:8px;color:var(--ink);font-size:16px;font-weight:650;line-height:1.3;text-decoration:none}
+#packs a:hover,#packs a[aria-current]{background:var(--bg)}
+#packs a[aria-current]::after{content:"";width:8px;height:8px;margin-left:auto;border-radius:50%;background:var(--s)}
+#packs img{width:40px;height:40px;flex:none}
+#packs .all{min-height:44px;margin-top:6px;border-top:1px solid var(--line);border-radius:0 0 8px 8px;font-size:15px;font-weight:500}
+/* the land : what drifts down beside the text, the strip over the footer, the ground */
+.hero::before,.side i,footer,footer::before{image-rendering:pixelated}
+footer *{image-rendering:auto}
+.side{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;display:none}
+.side i{position:absolute;top:-640px;left:12px;width:104px;height:calc(100% + 640px);background:var(--drift) 0 0/104px 640px;animation:fall 60s linear infinite;opacity:.85}
+.side i+i{left:auto;right:12px;background-position:0 300px;animation-duration:84s}
+@keyframes fall{to{transform:translateY(640px)}}
+@media(min-width:1470px){.side{display:block}}
+@media(prefers-reduced-motion:reduce){.side i{animation:none}}
+.hero{position:relative;isolation:isolate;background:linear-gradient(#2b2266,#5f3689 62%,#b45a62);color:#fbf5ff}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:url(pictures/land/sky.png) 50% 100%/1280px 560px repeat-x}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:48px;align-items:center;padding-top:52px;padding-bottom:56px}
+h1{font-size:clamp(56px,6.6vw,92px);color:#ffdc7c}
+.hero p{margin-top:18px;font-size:19px;max-width:44ch}
+.hero .need{font-size:16px;color:#e2d6f2}
+.hero img{width:100%;border-radius:14px}
+section{padding-top:68px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;align-items:start}
+.two img{border-radius:14px}
+.two img.px{border-radius:0}
+.two p,.two ul,.two ol,section>p,section>ul{max-width:66ch}
+p+p,p+ul,ul+p,ol+p,table+p{margin-top:14px}
+ul,ol{padding-left:22px}
+li+li{margin-top:8px}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;vertical-align:top;padding:12px 16px 12px 0;border-bottom:1px solid var(--line)}
+th{font-weight:700;width:44%}
+/* the wings : each pair on a dark tile in its own colour, as in the menu of the game (glass shows best there) */
+.wings{list-style:none;padding:0;display:grid;gap:26px 18px;grid-template-columns:repeat(6,minmax(0,1fr));max-width:none}
+section>.wings{max-width:none}
+.wings li{margin:0;line-height:1.35}
+.wings i,.rings i{display:block;border-radius:12px;border:2px solid color-mix(in srgb,var(--c) 72%,#1a1036);background:radial-gradient(circle at 50% 46%,color-mix(in srgb,var(--c) 38%,#241746),#150d2c 78%);overflow:hidden}
+.wings i img,.rings i img{width:100%}
+.wings b{display:block;margin-top:9px}
+.wings span,.rings span{font-size:15px;color:var(--mut)}
+.wings small{display:block;font-size:14px;font-weight:650;color:var(--s)}
+.rings{list-style:none;padding:0;max-width:none!important;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:26px 30px}
+.rings li{margin:0;display:grid;grid-template-columns:156px minmax(0,1fr);gap:0 16px;align-items:start;line-height:1.35}
+.rings b{display:block;font-size:19px}
+.rings div img{margin:9px 0 7px;width:190px;border-radius:6px}
+.rings em{font-style:normal;font-size:15px;font-weight:650}
+section>.shots{max-width:none}
+.shots{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:26px 24px}
+.shots li{margin:0}
+.shots a{display:block;color:var(--ink);font-weight:600;line-height:1.35;text-decoration:none}
+.shots img{width:100%;border-radius:12px;margin-bottom:10px}
+.shots a:hover{color:var(--s);text-decoration:underline}
+html:has(#view[open]){overflow:hidden}
+#view{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#0d0a20;color:#f6f0ff}
+#view[open]{display:grid;place-content:center;justify-items:center;gap:14px}
+#view img{width:min(94vw,calc((100vh - 150px)*16/9),1600px);aspect-ratio:16/9;border-radius:10px}
+#view p{font-size:17px;text-align:center;padding:0 16px}
+#view div{display:flex;gap:10px}
+#view button{min-height:46px;padding:0 20px;border:0;border-radius:10px;background:#ffdc7c;color:#2a1636;font:700 16px/1 Fig,"Segoe UI",system-ui,sans-serif;cursor:pointer}
+#view button:hover{text-decoration:underline;text-underline-offset:4px}
+#view :focus-visible{outline-color:#fff}
+footer{position:relative;margin-top:278px;background:var(--ground) 0 0/192px;font-size:14px;color:var(--under)}
+footer a{color:inherit}
+footer::before{content:"";position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:232px;background:var(--floor) 50% 100%/1920px 232px repeat-x;pointer-events:none}
+footer .wrap{padding-top:14px;padding-bottom:40px}
+footer p{max-width:86ch}
+.px{image-rendering:pixelated}
+.finds{display:flex;gap:18px;margin:18px 0 0}
+.finds img{width:64px;height:64px}
+@media(max-width:1060px){.top nav{display:none}}
+@media(max-width:900px){.wings{grid-template-columns:repeat(3,minmax(0,1fr))}.hero .wrap,.two{grid-template-columns:minmax(0,1fr)}.hero .wrap{gap:30px;padding-top:36px;padding-bottom:40px}section{padding-top:52px}}
+@media(max-width:600px){.wrap{padding-left:18px;padding-right:18px}.top{padding:0 12px}.brand{font-size:24px}.wings{gap:20px 12px}.wings span{font-size:14px}.shots{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:20px 14px}.shots a{font-size:15px}.rings li{grid-template-columns:132px minmax(0,1fr);gap:0 14px}}
+</style>
+</head>
+<body>
+<header class="top"><button type="button" class="pk" popovertarget="packs" aria-label="Wing Ring: change datapack wiki"><img src="../pictures/icon-wing-ring.png" width="40" height="40" alt=""></button><a class="brand" href="#top">Wing Ring Wiki</a>
+<nav aria-label="Sections"><a href="#craft">Craft a ring</a><a href="#rings">The 22 rings</a><a href="#change">Other wings</a><a href="#wear">Wear it</a><a href="#fly">Fly</a><a href="#gallery">Gallery</a><a href="#install">Install</a><a href="#know">Good to know</a></nav></header>
+<div id="packs" popover role="group" aria-label="Datapack wikis"><a href="../wicked-witch/index.html"><img src="../pictures/icon-wicked-witch.png" width="40" height="40" alt="" loading="lazy">Wicked Witch</a><a href="../spectral-abilities/index.html"><img src="../pictures/icon-spectral-abilities.png" width="40" height="40" alt="" loading="lazy">Spectral Abilities</a><a href="../keyblade/index.html"><img src="../pictures/icon-keyblade.png" width="40" height="40" alt="" loading="lazy">Keyblade</a><a href="../merfolk-forms/index.html"><img src="../pictures/icon-merfolk-forms.png" width="40" height="40" alt="" loading="lazy">Merfolk Forms</a><a href="../sea-witch/index.html"><img src="../pictures/icon-sea-witch.png" width="40" height="40" alt="" loading="lazy">Sea Witch</a><a href="../fairy-forms/index.html"><img src="../pictures/icon-fairy-forms.png" width="40" height="40" alt="" loading="lazy">Fairy Forms</a><a href="index.html" aria-current="page"><img src="../pictures/icon-wing-ring.png" width="40" height="40" alt="" loading="lazy">Wing Ring</a><a href="../satan-soul/index.html"><img src="../pictures/icon-satan-soul.png" width="40" height="40" alt="" loading="lazy">Satan Soul</a><a href="../climat-tact/index.html"><img src="../pictures/icon-climat-tact.png" width="40" height="40" alt="" loading="lazy">Climat Tact</a><a class="all" href="../index.html">All the datapack wikis</a></div>
+
+<div class="hero" id="top"><div class="wrap">
+<div>
+<h1>Wing Ring</h1>
+<p>22 rings that give you wings: an angel, a demon, a dragon, a phoenix, a clockwork machine... Craft one, put it on, and jump twice: you fly.</p>
+<p class="need">Version 1.1, for Minecraft Java 26.4. No mod needed: a datapack and its <a style="color:inherit" href="#install">resource pack</a>.</p><!--dl--><p class="wdlp"><button type="button" class="wdl" popovertarget="get"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M6 1h4v5h4l-6 6-6-6h4zM2 13h12v2H2z"/></svg>Download 1.1</button></p><!--/dl-->
+</div>
+<img src="pictures/hero.jpg" width="1280" height="720" alt="An angel in golden armor in front of a giant golden ring over the clouds at sunset, with a demon, a dragon, a phoenix and others around him">
+</div></div>
+
+<div class="side" aria-hidden="true"><i></i><i></i></div>
+
+<main class="wrap">
+<section id="craft">
+<h2>Craft a ring</h2>
+<div class="two">
+<img src="pictures/recipe-angel-ring.png" width="840" height="590" alt="Recipe in a crafting table. Top row: feather, nether star, feather. Middle row: gold ingot, empty, gold ingot. Bottom row: a gold ingot in the middle.">
+<div>
+<p>All the rings are made the same way. Only the two corners change:</p>
+<ul style="margin-top:14px">
+<li><b>1 nether star</b> on top, in the middle</li>
+<li><b>3 gold ingots</b>: left, right and below</li>
+<li><b>2 things of the wings</b> in the top corners</li>
+</ul>
+<p>Two feathers make the Angel Ring, two bones the Bone Ring. The crafts are in your recipe book from the start.</p>
+</div>
+</div>
+</section>
+
+<section id="rings">
+<h2>The 22 rings</h2>
+<p>Under each one: the two things that make it.</p>
+<ul class="rings" style="margin-top:26px">
+<li id="angel" style="--c:#F6D692"><i><img src="pictures/wings/angel.png" width="360" height="292" alt="" loading="lazy"></i><div><b>Angel Ring</b><span>White feathers with a golden edge</span><img src="pictures/crafts/angel.png" width="252" height="116" alt="Crafting table: two feathers in the top corners, a nether star between them, three gold ingots under them" loading="lazy"><em>2 feathers</em></div></li>
+<li id="demon" style="--c:#E0444C"><i><img src="pictures/wings/demon.png" width="360" height="292" alt="" loading="lazy"></i><div><b>Demon Ring</b><span>Red skin between dark fingers</span><img src="pictures/crafts/demon.png" width="252" height="116" alt="Crafting table: two nether wart in the top corners, a nether star between them, three gold ingots under them" loading="lazy"><em>2 nether wart</em></div></li>
+<li id="butterfly" style="--c:#5CC8FA"><i><img src="pictures/wings/butterfly.png" width="360" height="292" alt="" loading="lazy"></i><div><b>Butterfly Ring</b><span>Blue with black edges and small tails</span><img src="pictures/crafts/butterfly.png" width="252" height="116" alt="Crafting table: two cornflowers in the top corners, a nether star between them, three gold ingots under them" loading="lazy"><em>2 cornflowers</em></div></li>
+<li id="fairy" style="--c:#FFAADC"><i><img src="pictures/wings/fairy.png" width="360" height="292" alt="" loading="lazy"></i><div><b>Fairy Ring</b><span>Clear glass in pink and violet</span><img src="pictures/crafts/fairy.png" width="252" height="116" alt="Crafting table: two pink petals in the top corners, a nether star between them, three gold ingots under them" loading="lazy"><em>2 pink petals</em></div></li>
+<li id="dustox" style="--c:#BCDA5C"><i><img src="pictures/wings/dustox.png" width="360" height="292" alt="" loading="lazy"></i><div><b>Dustox Ring</b><span>Lime green with red rings</span><img src="pictures/crafts/dustox.png" width="252" height="116" alt="Crafting table: two lime wool in the top corners, a nether star between them, three gold ingots under them" loading="lazy"><em>2 lime wool</em></div></li>
+<li id="iron-moth" style="--c:#FF8A3C"><i><img src="pictures/wings/iron-moth.png" width="360" height="292" alt="" loading="lazy"></i><div><b>Iron Moth Ring</b><span>Six orange kites that float behind you</span><img src="pictures/crafts/iron-moth.png" width="252" height="116" alt="Crafting table: two blaze powder in the top corners, a nether star between them, three gold ingots under them" loading="lazy"><em>2 blaze powder</em></div></li>
+<li id="frost-moth" style="--c:#A8DCFF"><i><img src="pictures/wings/frost-moth.png" width="360" height="292" alt="" loading="lazy"></i><div><b>Frost Moth Ring</b><span>Ice blue glass with white lines</span><img src="pictures/crafts/frost-moth.png" width="252" height="116" alt="Crafting table: two packed ice in the top corners, a nether star between them, three gold ingots under them" loading="lazy"><em>2 packed ice</em></div></li>
+<li id="dragon" style="--c:#4CC88A"><i><img src="pictures/wings/dragon.png" width="360" height="292" alt="" loading="lazy"></i><div><b>Dragon Ring</b><span>Green skin, scales and claws</span><img src="pictures/crafts/dragon.png" width="252" height="116" alt="Crafting table: two dragon's breath in the top corners, a nether star between them, three gold ingots under them" loading="lazy"><em>2 dragon's breath</em></div></li>
+<li id="phoenix" style="--c:#FFB43C"><i><img src="pictures/wings/phoenix.png" width="360" height="292" alt="" loading="lazy"></i><div><b>Phoenix Ring</b><span>Wings of burning feathers, three ribbons of fire</span><img src="pictures/crafts/phoenix.png" width="252" height="116" alt="Crafting table: two fire charges in the top corners, a nether star between them, three gold ingots under them" loading="lazy"><em>2 fire charges</em></div></li>
+<li id="raven" style="--c:#8C92D8"><i><img src="pictures/wings/raven.png" width="360" height="292" alt="" loading="lazy"></i><div><b>Raven Ring</b><span>Black feathers with a violet shine</span><img src="pictures/crafts/raven.png" width="252" height="116" alt="Crafting table: two ink sacs in the top corners, a nether star between them, three gold ingots under them" loading="lazy"><em>2 ink sacs</em></div></li>
+<li id="peacock" style="--c:#3CC8D0"><i><img src="pictures/wings/peacock.png" width="360" height="292" alt="" loading="lazy"></i><div><b>Peacock Ring</b><span>A great fan of feathers with eyes</span><img src="pictures/crafts/peacock.png" width="252" height="116" alt="Crafting table: two emeralds in the top corners, a nether star between them, three gold ingots under them" loading="lazy"><em>2 emeralds</em></div></li>
+<li id="clockwork" style="--c:#E08A5C"><i><img src="pictures/wings/clockwork.png" width="360" height="292" alt="" loading="lazy"></i><div><b>Clockwork Ring</b><span>Copper and wheels that turn</span><img src="pictures/crafts/clockwork.png" width="252" height="116" alt="Crafting table: two clocks in the top corners, a nether star between them, three gold ingots under them" loading="lazy"><em>2 clocks</em></div></li>
+<li id="crystal" style="--c:#C89CFF"><i><img src="pictures/wings/crystal.png" width="360" height="292" alt="" loading="lazy"></i><div><b>Crystal Ring</b><span>Violet crystals</span><img src="pictures/crafts/crystal.png" width="252" height="116" alt="Crafting table: two amethyst shards in the top corners, a nether star between them, three gold ingots under them" loading="lazy"><em>2 amethyst shards</em></div></li>
+<li id="forest" style="--c:#8CD45C"><i><img src="pictures/wings/forest.png" width="360" height="292" alt="" loading="lazy"></i><div><b>Forest Ring</b><span>Branches with leaves and flowers</span><img src="pictures/crafts/forest.png" width="252" height="116" alt="Crafting table: two leaves of any kind in the top corners, a nether star between them, three gold ingots under them" loading="lazy"><em>2 leaves of any kind</em></div></li>
+<li id="bone" style="--c:#7EF0F0"><i><img src="pictures/wings/bone.png" width="360" height="292" alt="" loading="lazy"></i><div><b>Bone Ring</b><span>Ribs with blue fire</span><img src="pictures/crafts/bone.png" width="252" height="116" alt="Crafting table: two bones in the top corners, a nether star between them, three gold ingots under them" loading="lazy"><em>2 bones</em></div></li>
+<li id="ladybug" style="--c:#F0504A"><i><img src="pictures/wings/ladybug.png" width="360" height="292" alt="" loading="lazy"></i><div><b>Ladybug Ring</b><span>Red shells with black dots, glass wings under them</span><img src="pictures/crafts/ladybug.png" width="252" height="116" alt="Crafting table: two poppies in the top corners, a nether star between them, three gold ingots under them" loading="lazy"><em>2 poppies</em></div></li>
+<li id="lotus" style="--c:#FF9CC8"><i><img src="pictures/wings/lotus.png" width="360" height="292" alt="" loading="lazy"></i><div><b>Lotus Ring</b><span>Pink petals of a water flower</span><img src="pictures/crafts/lotus.png" width="252" height="116" alt="Crafting table: two lily pads in the top corners, a nether star between them, three gold ingots under them" loading="lazy"><em>2 lily pads</em></div></li>
+<li id="spider" style="--c:#E05064"><i><img src="pictures/wings/spider.png" width="360" height="292" alt="" loading="lazy"></i><div><b>Spider Ring</b><span>Long black legs and webs</span><img src="pictures/crafts/spider.png" width="252" height="116" alt="Crafting table: two spider eyes in the top corners, a nether star between them, three gold ingots under them" loading="lazy"><em>2 spider eyes</em></div></li>
+<li id="fallen" style="--c:#E8C8A8"><i><img src="pictures/wings/fallen.png" width="360" height="292" alt="" loading="lazy"></i><div><b>Fallen Ring</b><span>One wing of an angel, one of a demon</span><img src="pictures/crafts/fallen.png" width="252" height="116" alt="Crafting table: two ghast tears in the top corners, a nether star between them, three gold ingots under them" loading="lazy"><em>2 ghast tears</em></div></li>
+<li id="dragonfly" style="--c:#7CE8DC"><i><img src="pictures/wings/dragonfly.png" width="360" height="292" alt="" loading="lazy"></i><div><b>Dragonfly Ring</b><span>Four long wings of clear glass</span><img src="pictures/crafts/dragonfly.png" width="252" height="116" alt="Crafting table: two blue orchids in the top corners, a nether star between them, three gold ingots under them" loading="lazy"><em>2 blue orchids</em></div></li>
+<li id="seraph" style="--c:#FFB46E"><i><img src="pictures/wings/seraph.png" width="360" height="292" alt="" loading="lazy"></i><div><b>Seraph Ring</b><span>Six white wings</span><img src="pictures/crafts/seraph.png" width="252" height="116" alt="Crafting table: two glowstone dust in the top corners, a nether star between them, three gold ingots under them" loading="lazy"><em>2 glowstone dust</em></div></li>
+<li id="scarab" style="--c:#F0C24A"><i><img src="pictures/wings/scarab.png" width="360" height="292" alt="" loading="lazy"></i><div><b>Scarab Ring</b><span>Gold and blue, like a jewel of Egypt</span><img src="pictures/crafts/scarab.png" width="252" height="116" alt="Crafting table: two lapis lazuli in the top corners, a nether star between them, three gold ingots under them" loading="lazy"><em>2 lapis lazuli</em></div></li>
+</ul>
+</section>
+
+<section id="change">
+<h2>Other wings for your ring</h2>
+<div class="two">
+<div>
+<p>Put a finished ring and <b>one</b> thing of other wings in the crafting grid, anywhere. The ring changes.</p>
+<p>You can do it as often as you like: one nether star is enough for all the wings.</p>
+</div>
+<img src="pictures/change-the-wings.png" width="840" height="590" alt="Crafting table: an Angel Ring and a fire charge make a Phoenix Ring" loading="lazy">
+</div>
+</section>
+
+<section id="wear">
+<h2>Wear it</h2>
+<div class="two">
+<div>
+<p>There are two places for a ring:</p>
+<ul style="margin-top:14px">
+<li>your <b>off hand</b></li>
+<li>the <b>ring slot</b> of your bag: the last place of the first row. A ring is drawn on it</li>
+</ul>
+<p>The wings fit over any armor: it still protects you and looks like before.</p>
+</div>
+<img src="pictures/the-ring-slot-small.jpg" width="960" height="540" alt="The bag of a player: a ring in the last place of the first row, wings on the back" loading="lazy">
+</div>
+</section>
+
+<section id="fly">
+<h2>Fly</h2>
+<div class="two">
+<div>
+<table>
+<tr><th scope="row"><kbd>Jump</kbd> twice</th><td>You fly, and stand in the air</td></tr>
+<tr><th scope="row"><kbd>Forward</kbd></th><td>You go where you look. Left, right and back work too</td></tr>
+<tr><th scope="row"><kbd>Jump</kbd> <kbd>Sneak</kbd></th><td>Up, down</td></tr>
+<tr><th scope="row">No key</th><td>You stop in the air</td></tr>
+<tr><th scope="row"><kbd>Sprint</kbd></th><td>Fast, 34 blocks a second, as long as you hold forward</td></tr>
+<tr><th scope="row"><kbd>Sprint</kbd>, then <kbd>Jump</kbd> once</th><td>You lie flat, like a bird</td></tr>
+<tr><th scope="row"><kbd>Jump</kbd> twice, quickly, in the air</th><td>The flight stops and you fall. <kbd>Jump</kbd> again: you fly on</td></tr>
+</table>
+<p>A landing never hurts, however high you come from. Water ends the flight.</p>
+</div>
+<img src="pictures/fast-flight-small.jpg" width="960" height="540" alt="A dragon flies flat towards a giant golden ring at sunset" loading="lazy">
+</div>
+</section>
+
+<section id="gallery">
+<h2>Gallery</h2>
+<ul class="shots">
+<li><a href="pictures/gallery/in-the-sky.jpg" data-t="Over the clouds"><img src="pictures/in-the-sky-small.jpg" width="960" height="540" alt="A seraph in front of a giant golden ring over the clouds, six others around" loading="lazy">Over the clouds</a></li>
+<li><a href="pictures/gallery/wings-1.jpg" data-t="The 22 pairs, part 1"><img src="pictures/wings-1-small.jpg" width="960" height="540" alt="Angel, demon, butterfly, fairy, dustox, iron moth, frost moth, dragon, phoenix, raven and peacock wings" loading="lazy">The 22 pairs, part 1</a></li>
+<li><a href="pictures/gallery/wings-2.jpg" data-t="The 22 pairs, part 2"><img src="pictures/wings-2-small.jpg" width="960" height="540" alt="Clockwork, crystal, forest, bone, ladybug, lotus, spider, fallen, dragonfly, seraph and scarab wings" loading="lazy">The 22 pairs, part 2</a></li>
+<li><a href="pictures/gallery/fast-flight.jpg" data-t="Fast flight"><img src="pictures/fast-flight-small.jpg" width="960" height="540" alt="A dragon flies flat towards a giant golden ring at sunset, a phoenix beside it, an angel in the ring" loading="lazy">Fast flight</a></li>
+<li><a href="pictures/gallery/the-ring-slot.jpg" data-t="The ring slot"><img src="pictures/the-ring-slot-small.jpg" width="960" height="540" alt="The bag of a player: a ring in the last place of the first row, wings on the back" loading="lazy">The ring slot</a></li>
+</ul>
+</section>
+
+<section id="install">
+<h2>Install</h2><!--dl--><p class="wdlp"><button type="button" class="wdl" popovertarget="get"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M6 1h4v5h4l-6 6-6-6h4zM2 13h12v2H2z"/></svg>Download 1.1</button></p><!--/dl-->
+<div class="two">
+<ol>
+<li>Put the datapack in the <b>datapacks</b> folder of your world.</li>
+<li>Put the resource pack (the file that ends with RP) in your <b>resourcepacks</b> folder, turn it on in Options, Resource Packs, and put it <b>at the top</b>.</li>
+<li>Open the world. No need to unzip anything. A world that is already open must be closed and opened again.</li>
+</ol>
+<div>
+<p><b>On a server</b>, set <code>allow-flight=true</code> in <code>server.properties</code>, or the server throws out who stays in the air. Every player needs the resource pack to see the wings.</p>
+<p><b>Take it out</b>: run <code>/function wingring:uninstall</code> while every player is online, then remove the datapack.</p>
+</div>
+</div>
+</section>
+
+<section id="know">
+<h2>Good to know</h2>
+<ul>
+<li>Your cape is hidden while you have wings.</li>
+<li>An elytra works like an armor: its own wings are not seen while you wear a ring.</li>
+<li>Take the ring off in the air, and you come down slowly.</li>
+<li>With <a href="../fairy-forms/index.html">Fairy Forms</a> in the same world, the wings of Fairy Forms come first.</li>
+<li>The wings don't show, or their glass is solid? Put the resource pack at the top, then remove shader packs (Iris, OptiFine) and other resource packs that change the same shader.</li>
+</ul>
+<h3>Commands, with cheats</h3>
+<table>
+<tr><th scope="row">All the rings</th><td><code>/function wingring:give</code></td></tr>
+<tr><th scope="row">One of them</th><td><code>/function wingring:give/angel</code></td></tr>
+</table>
+</section>
+</main>
+
+<dialog id="view" aria-label="Picture">
+<img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" width="1600" height="900" alt="">
+<p aria-live="polite"></p>
+<div><button type="button" id="prev">Previous</button><button type="button" id="next" autofocus>Next</button><button type="button" id="shut">Close</button></div>
+</dialog>
+
+<footer><div class="wrap">
+<p>3D models shown with <a href="https://github.com/Godlander/objmc">objmc</a> by Godlander (MIT licence). Title font: <a href="https://fonts.google.com/specimen/Almendra">Almendra</a> by Ana Sanfelippo (SIL Open Font License).</p>
+<p style="margin-top:8px">A fan-made datapack. NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</p>
+<p style="margin-top:8px"><a href="../index.html">All the datapack wikis</a></p>
+</div></footer>
+<script>
+// the menu of the packs opens under its button
+(function(){var m=document.getElementById('packs');
+m.addEventListener('beforetoggle',function(e){if(e.newState!=='open')return;var r=document.querySelector('.pk').getBoundingClientRect();m.style.left=Math.max(8,r.left)+'px';m.style.top=r.bottom+8+'px'});
+addEventListener('scroll',function(){if(m.matches(':popover-open'))m.hidePopover()},{passive:true})})();
+// the gallery : a picture opens on the page, the arrow keys change it (without this script, the link opens the picture)
+(function(){var d=document.getElementById('view'),im=d.querySelector('img'),ca=d.querySelector('p'),all=[].slice.call(document.querySelectorAll('.shots a')),n=0,x=0;
+function show(i){n=(i+all.length)%all.length;var a=all[n],s=a.querySelector('img'),big=new Image(),me=n;im.src=s.src;im.alt=s.alt;ca.textContent=a.dataset.t+' ('+(n+1)+' of '+all.length+')';big.onload=function(){if(me===n&&d.open)im.src=big.src};big.src=a.href}
+all.forEach(function(a,i){a.addEventListener('click',function(e){if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();d.showModal();show(i)})});
+document.getElementById('prev').onclick=function(){show(n-1)};document.getElementById('next').onclick=function(){show(n+1)};document.getElementById('shut').onclick=function(){d.close()};
+d.addEventListener('click',function(e){if(e.target===d)d.close()});
+d.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')show(n-1);if(e.key==='ArrowRight')show(n+1)});
+d.addEventListener('touchstart',function(e){x=e.touches[0].clientX},{passive:true});
+d.addEventListener('touchend',function(e){var m=e.changedTouches[0].clientX-x;if(Math.abs(m)>60)show(n+(m<0?1:-1))})})();
+</script>
+<!--dl-->
+<style>
+.wget{position:fixed;inset:0;margin:auto;width:min(440px,calc(100vw - 24px));height:fit-content;max-height:calc(100vh - 24px);overflow:auto;box-sizing:border-box;padding:26px;border:1px solid var(--wl);border-radius:14px;background:var(--wb);color:var(--wi);box-shadow:0 14px 40px #0009;text-align:left}
+.wget::backdrop{background:#000a}
+.wget :is(h2,p,b,small,a,button){all:unset}
+.wget h2{display:block;font-size:23px;line-height:1.25;font-weight:750}
+.wget p{display:block;margin-top:8px;font-size:16px;line-height:1.5;color:var(--wm)}
+.wget p a{color:var(--wi);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.wget .f{display:flex;align-items:center;gap:16px;margin-top:14px;padding:14px 16px;border-radius:10px;background:var(--s);color:var(--on);cursor:pointer}
+.wget .f svg{flex:none;width:20px;height:20px}
+.wget .f b{display:block;font-size:17px;line-height:1.3;font-weight:700}
+.wget .f small{display:block;font-size:14.5px;line-height:1.35}
+.wget .f:hover b{text-decoration:underline;text-underline-offset:3px}
+.wget .f[data-ok]::after{content:"\2713";margin-left:auto;font-size:20px;font-weight:700}
+.wget .x{display:inline-flex;align-items:center;min-height:44px;margin-top:16px;padding:0 20px;border-radius:10px;box-shadow:inset 0 0 0 1px var(--wm);color:var(--wi);font-size:16px;font-weight:650;cursor:pointer}
+.wget .x:hover{box-shadow:inset 0 0 0 2px var(--wi)}
+.wget :is(a,button):focus-visible{outline:3px solid var(--wi);outline-offset:3px}
+.wdlp{margin:20px 0 18px!important}
+.hero .wdlp{margin:22px 0 0!important}
+.wdl{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border:0;border-radius:10px;background:#ffdc7c;color:#2a1636;font-family:inherit;font-size:17px;font-weight:700;line-height:1.2;cursor:pointer}
+.wdl:hover{text-decoration:underline;text-underline-offset:4px}
+.wdl:focus-visible{outline:3px solid currentColor;outline-offset:3px;outline-color:#ffdc7c}
+.wdli{gap:10px;font-family:inherit}
+.act.wdla{margin-top:12px}
+.go.wdli{border:0;font-size:inherit;line-height:inherit;vertical-align:top;cursor:pointer}
+.next .btn.wdli{display:inline-flex;align-items:center;margin-left:10px;font-size:inherit;line-height:inherit;vertical-align:bottom}
+</style>
+<div id="get" popover class="wget" role="dialog" aria-labelledby="get-t" data-v="1.1" style="--s:#ffdc7c;--on:#2a1636;--wb:var(--card);--wi:var(--ink);--wm:var(--mut);--wl:var(--line)">
+<h2 id="get-t">Download Wing Ring 1.1</h2>
+<p>For Minecraft Java 26.4. You need both files.</p>
+<a class="f" href="../downloads/wing-ring/Wing%20Ring%20-%20V1.1%20-%20MC%2026.4.zip" download onclick="this.dataset.ok=1"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M6 1h4v5h4l-6 6-6-6h4zM2 13h12v2H2z"/></svg><span><b>Datapack</b><small>142 KB, for the datapacks folder of your world</small></span></a>
+<a class="f" href="../downloads/wing-ring/Wing%20Ring%20-%20V1.1%20-%20MC%2026.4%20-%20RP.zip" download onclick="this.dataset.ok=1"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M6 1h4v5h4l-6 6-6-6h4zM2 13h12v2H2z"/></svg><span><b>Resource pack</b><small>5.7 MB, for your resourcepacks folder</small></span></a>
+<p>Leave both files zipped. <a href="#install" onclick="this.closest('[popover]').hidePopover()">How to install</a></p>
+<button type="button" class="x" popovertarget="get" popovertargetaction="hide">Close</button>
+</div>
+<!--/dl--></body>
+</html>

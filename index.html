@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Datapack Wikis</title>
-<meta name="description" content="Player wikis for the Wicked Witch, Spectral Abilities, Keyblade, Merfolk Forms and Satan Soul datapacks, for Minecraft Java.">
+<meta name="description" content="Player wikis for the Wicked Witch, Spectral Abilities, Keyblade, Merfolk Forms, Sea Witch, Fairy Forms, Wing Ring, Satan Soul and Climat Tact datapacks, for Minecraft Java.">
 <style>
 @font-face{font-family:Grenze;src:url(fonts/title.woff2) format("woff2");font-weight:600;font-display:swap}
 @font-face{font-family:Fig;src:url(fonts/text.woff2) format("woff2");font-weight:400 800;font-display:swap}
@@ -21,7 +21,11 @@ h1+p{color:var(--mut);font-size:19px;margin:14px 0 36px;max-width:60ch}
 .pack.spectral{--s:#1a6b4d}
 .pack.keyblade{--s:#2b4fa8}
 .pack.merfolk{--s:#fdb5ac;--on:#3d1512}
+.pack.sea{--s:#e9a3f0;--on:#2d0f3a}
+.pack.fairy{--s:#ffb3e0;--on:#3d0f2e}
+.pack.wing{--s:#ffb45c;--on:#331c00}
 .pack.satan{--s:#f68ca2;--on:#3a0a1c}
+.pack.climat{--s:#ffd23b;--on:#2a2005}
 .pack img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
 .pack div{padding:22px 26px 26px;display:flex;flex-direction:column;align-items:flex-start;gap:10px;flex:1}
 .pack h2{font-size:27px;font-weight:750;line-height:1.2}
@@ -33,7 +37,11 @@ h1+p{color:var(--mut);font-size:19px;margin:14px 0 36px;max-width:60ch}
 .pack:hover span{text-decoration:underline;text-underline-offset:4px}
 .pack:focus-visible{outline:3px solid var(--s);outline-offset:3px}
 .pack.merfolk:focus-visible{outline-color:#a95654}
+.pack.sea:focus-visible{outline-color:#8a3a9a}
+.pack.fairy:focus-visible{outline-color:#b03a86}
+.pack.wing:focus-visible{outline-color:#a8640c}
 .pack.satan:focus-visible{outline-color:#ac2444}
+.pack.climat:focus-visible{outline-color:#b08a10}
 @media(prefers-color-scheme:dark){.pack{--s:#93d45f;--on:#16240b}.pack.spectral{--s:#8fecc0;--on:#0a2419}.pack.keyblade{--s:#9dbcff;--on:#131c35}}
 @media(min-width:1010px){.pack:last-child:nth-child(odd){grid-column:1/-1;flex-direction:row}.pack:last-child:nth-child(odd)>img{width:calc(50% - 13px);flex:none}.pack:last-child:nth-child(odd)>div{justify-content:center;padding:26px 40px}.pack:last-child:nth-child(odd) span{margin-top:14px}}
 footer{padding-top:44px;padding-bottom:44px;font-size:14px;color:var(--mut)}
@@ -44,12 +52,12 @@ footer p{max-width:80ch}
 <body>
 <main>
 <h1>Datapack Wikis</h1>
-<p>Guides, recipes and spells for my Minecraft Java datapacks. Pick a pack to open its wiki.</p>
+<p>Guides, recipes and spells for my Minecraft Java datapacks. Pick a pack to open its wiki, or to download it.</p>
 <div class="packs">
 
 <!-- One pack = one block like this. To add a pack: copy a block, then change the folder, the picture and the text. -->
 <a class="pack" href="wicked-witch/index.html">
-<img src="pictures/wicked-witch.jpg" width="1280" height="720" alt="The Wicked Witch datapack: the Witch's Homestead in a purple forest">
+<img src="pictures/wicked-witch.jpg" width="1280" height="720" alt="The Wicked Witch datapack: the Wicked Witch and her coven on a shore of the Drowned Wood, with the Mansion behind them">
 <div>
 <h2><img class="ico" src="pictures/icon-wicked-witch.png" width="60" height="60" alt="">Wicked Witch</h2>
 <p>Become the Wicked Witch, a coven witch or a soul witch. Learn spells, brew, fly a broom and explore the Witch Realm.</p>
@@ -79,8 +87,35 @@ footer p{max-width:80ch}
 <img src="pictures/merfolk-forms.jpg" width="1280" height="720" alt="The Merfolk Forms datapack: mermaids and cecaelias in front of a gate in a coral reef">
 <div>
 <h2><img class="ico" src="pictures/icon-merfolk-forms.png" width="60" height="60" alt="">Merfolk Forms</h2>
-<p>Gain the ability to live underwater. Craft the Tide Bangle and choose between 16 mermaid tails and 8 cecaelias.</p>
+<p>Gain the ability to live underwater. Craft the Tide Bangle and choose between 139 merfolk forms.</p>
 <span>Open the Merfolk Forms wiki</span>
+</div>
+</a>
+
+<a class="pack sea" href="sea-witch/index.html">
+<img src="pictures/sea-witch.jpg" width="1280" height="720" alt="The Sea Witch datapack: a sea witch with a coral wand in front of a great wave">
+<div>
+<h2><img class="ico" src="pictures/icon-sea-witch.png" width="60" height="60" alt="">Sea Witch</h2>
+<p>An add-on for Wicked Witch and Merfolk Forms. Become a witch of the sea, with 21 spells of water and 12 dark merfolk forms.</p>
+<span>Open the Sea Witch wiki</span>
+</div>
+</a>
+
+<a class="pack fairy" href="fairy-forms/index.html">
+<img src="pictures/fairy-forms.jpg" width="1280" height="720" alt="The Fairy Forms datapack: a fairy with clear pink wings in a cherry grove, with other fairies and butterflies around her and a toadstool house behind">
+<div>
+<h2><img class="ico" src="pictures/icon-fairy-forms.png" width="60" height="60" alt="">Fairy Forms</h2>
+<p>One ring, 70 pairs of wings. Be a fairy, a butterfly or a spirit, fly, fight with a lance that looks like your wings, and visit Everbloom, the fairy world.</p>
+<span>Open the Fairy Forms wiki</span>
+</div>
+</a>
+
+<a class="pack wing" href="wing-ring/index.html">
+<img src="pictures/wing-ring.jpg" width="1280" height="720" alt="The Wing Ring datapack: an angel in golden armor in front of a giant golden ring over the clouds at sunset, with a demon, a dragon, a phoenix and others around him">
+<div>
+<h2><img class="ico" src="pictures/icon-wing-ring.png" width="60" height="60" alt="">Wing Ring</h2>
+<p>22 rings that give you wings. Craft an angel, a dragon or a phoenix ring, put it on and fly.</p>
+<span>Open the Wing Ring wiki</span>
 </div>
 </a>
 
@@ -88,8 +123,17 @@ footer p{max-width:80ch}
 <img src="pictures/satan-soul.jpg" width="1280" height="720" alt="The Satan Soul datapack: five demons in front of a castle, under a red moon">
 <div>
 <h2><img class="ico" src="pictures/icon-satan-soul.png" width="60" height="60" alt="">Satan Soul</h2>
-<p>Transform into demons. Craft the Satan Soul, choose between five demons, fly and cast 25 big spells.</p>
+<p>Transform into demons. Craft the Satan Soul, unlock five demons one by one, fly and cast 25 big spells.</p>
 <span>Open the Satan Soul wiki</span>
+</div>
+</a>
+
+<a class="pack climat" href="climat-tact/index.html">
+<img src="pictures/climat-tact.jpg" width="1280" height="720" alt="The Climat Tact datapack: a player with the Grow Up Clima-Tact on a white cloud, under a storm cloud">
+<div>
+<h2><img class="ico" src="pictures/icon-climat-tact.png" width="60" height="60" alt="">Climat Tact</h2>
+<p>Command the weather with Nami's staff. Craft the Clima-Tact, make it better four times and cast 26 abilities.</p>
+<span>Open the Climat Tact wiki</span>
 </div>
 </a>
 
@@ -98,5 +142,112 @@ footer p{max-width:80ch}
 <footer>
 <p>Fan-made datapacks. NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</p>
 </footer>
-</body>
+<!--dl-->
+<style>
+.wget{position:fixed;inset:0;margin:auto;width:min(440px,calc(100vw - 24px));height:fit-content;max-height:calc(100vh - 24px);overflow:auto;box-sizing:border-box;padding:26px;border:1px solid var(--wl);border-radius:14px;background:var(--wb);color:var(--wi);box-shadow:0 14px 40px #0009;text-align:left}
+.wget::backdrop{background:#000a}
+.wget :is(h2,p,b,small,a,button){all:unset}
+.wget h2{display:block;font-size:23px;line-height:1.25;font-weight:750}
+.wget p{display:block;margin-top:8px;font-size:16px;line-height:1.5;color:var(--wm)}
+.wget p a{color:var(--wi);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.wget .f{display:flex;align-items:center;gap:16px;margin-top:14px;padding:14px 16px;border-radius:10px;background:var(--s);color:var(--on);cursor:pointer}
+.wget .f svg{flex:none;width:20px;height:20px}
+.wget .f b{display:block;font-size:17px;line-height:1.3;font-weight:700}
+.wget .f small{display:block;font-size:14.5px;line-height:1.35}
+.wget .f:hover b{text-decoration:underline;text-underline-offset:3px}
+.wget .f[data-ok]::after{content:"\2713";margin-left:auto;font-size:20px;font-weight:700}
+.wget .x{display:inline-flex;align-items:center;min-height:44px;margin-top:16px;padding:0 20px;border-radius:10px;box-shadow:inset 0 0 0 1px var(--wm);color:var(--wi);font-size:16px;font-weight:650;cursor:pointer}
+.wget .x:hover{box-shadow:inset 0 0 0 2px var(--wi)}
+.wget :is(a,button):focus-visible{outline:3px solid var(--wi);outline-offset:3px}
+article.pack{position:relative}
+.pack .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:auto}
+.pack .row>*{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border:0;border-radius:10px;font:inherit;font-weight:700;text-decoration:none}
+.pack .row a{background:var(--s);color:var(--on)}
+.pack .row a::after{content:"";position:absolute;inset:0}
+.pack .row button{position:relative;z-index:1;background:none;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 45%,transparent);color:var(--ink);cursor:pointer}
+.pack .row button:hover{box-shadow:inset 0 0 0 2px var(--ink)}
+.pack:hover:not(:has(button:hover)) .row a{text-decoration:underline;text-underline-offset:4px}
+.pack:has(.row a:focus-visible){outline:3px solid var(--s);outline-offset:3px}
+.pack .row a:focus-visible{outline:0}
+.pack .row button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@media(min-width:1010px){.pack:last-child:nth-child(odd) .row{margin-top:14px}}
+.pack.merfolk:has(.row a:focus-visible){outline-color:#a95654}
+.pack.sea:has(.row a:focus-visible){outline-color:#8a3a9a}
+.pack.fairy:has(.row a:focus-visible){outline-color:#b03a86}
+.pack.wing:has(.row a:focus-visible){outline-color:#a8640c}
+.pack.satan:has(.row a:focus-visible){outline-color:#ac2444}
+.pack.climat:has(.row a:focus-visible){outline-color:#b08a10}
+</style>
+<div id="get-wicked-witch" popover class="wget" role="dialog" aria-labelledby="get-wicked-witch-t" data-v="7.0" style="--s:light-dark(#387818,#93d45f);--on:light-dark(#fff,#16240b);--wb:var(--card);--wi:var(--ink);--wm:var(--mut);--wl:var(--line)">
+<h2 id="get-wicked-witch-t">Download Wicked Witch 7.0</h2>
+<p>For Minecraft Java 26.4. You need both files.</p>
+<a class="f" href="downloads/wicked-witch/Wicked%20Witch%20-%20V7.0%20-%20MC%2026.4.zip" download onclick="this.dataset.ok=1"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M6 1h4v5h4l-6 6-6-6h4zM2 13h12v2H2z"/></svg><span><b>Datapack</b><small>8.9 MB, for the datapacks folder of your world</small></span></a>
+<a class="f" href="downloads/wicked-witch/Wicked%20Witch%20-%20V7.0%20-%20MC%2026.4%20-%20RP.zip" download onclick="this.dataset.ok=1"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M6 1h4v5h4l-6 6-6-6h4zM2 13h12v2H2z"/></svg><span><b>Resource pack</b><small>73 MB, for your resourcepacks folder</small></span></a>
+<p>Leave both files zipped. <a href="wicked-witch/index.html#install" onclick="this.closest('[popover]').hidePopover()">How to install</a></p>
+<button type="button" class="x" popovertarget="get-wicked-witch" popovertargetaction="hide">Close</button>
+</div>
+<div id="get-spectral-abilities" popover class="wget" role="dialog" aria-labelledby="get-spectral-abilities-t" data-v="4.3" style="--s:light-dark(#1a6b4d,#8fecc0);--on:light-dark(#fff,#0a2419);--wb:var(--card);--wi:var(--ink);--wm:var(--mut);--wl:var(--line)">
+<h2 id="get-spectral-abilities-t">Download Spectral Abilities 4.3</h2>
+<p>For Minecraft Java 26.4. You need both files.</p>
+<a class="f" href="downloads/spectral-abilities/Spectral%20Abilities%20-%204.3%20-%2026.4.zip" download onclick="this.dataset.ok=1"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M6 1h4v5h4l-6 6-6-6h4zM2 13h12v2H2z"/></svg><span><b>Datapack</b><small>6.1 MB, for the datapacks folder of your world</small></span></a>
+<a class="f" href="downloads/spectral-abilities/Spectral%20Abilities%20-%204.3%20-%2026.4%20-%20RP.zip" download onclick="this.dataset.ok=1"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M6 1h4v5h4l-6 6-6-6h4zM2 13h12v2H2z"/></svg><span><b>Resource pack</b><small>37 MB, for your resourcepacks folder</small></span></a>
+<p>Leave both files zipped. <a href="spectral-abilities/index.html#guides/before" onclick="this.closest('[popover]').hidePopover()">How to install</a></p>
+<button type="button" class="x" popovertarget="get-spectral-abilities" popovertargetaction="hide">Close</button>
+</div>
+<div id="get-keyblade" popover class="wget" role="dialog" aria-labelledby="get-keyblade-t" data-v="1.0" style="--s:light-dark(#2b4fa8,#9dbcff);--on:light-dark(#fff,#131c35);--wb:var(--card);--wi:var(--ink);--wm:var(--mut);--wl:var(--line)">
+<h2 id="get-keyblade-t">Download Keyblade 1.0</h2>
+<p>For Minecraft Java 26.4. You need both files.</p>
+<a class="f" href="downloads/keyblade/Keyblade%20-%201.0%20-%2026.4.zip" download onclick="this.dataset.ok=1"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M6 1h4v5h4l-6 6-6-6h4zM2 13h12v2H2z"/></svg><span><b>Datapack</b><small>1.2 MB, for the datapacks folder of your world</small></span></a>
+<a class="f" href="downloads/keyblade/Keyblade%20Complete%20-%20RP.zip" download onclick="this.dataset.ok=1"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M6 1h4v5h4l-6 6-6-6h4zM2 13h12v2H2z"/></svg><span><b>Resource pack</b><small>29 MB, for your resourcepacks folder</small></span></a>
+<p>Leave both files zipped. <a href="keyblade/index.html#start" onclick="this.closest('[popover]').hidePopover()">How to install</a></p>
+<button type="button" class="x" popovertarget="get-keyblade" popovertargetaction="hide">Close</button>
+</div>
+<div id="get-merfolk-forms" popover class="wget" role="dialog" aria-labelledby="get-merfolk-forms-t" data-v="2.0" style="--s:#fdb5ac;--on:#3d1512;--wb:var(--card);--wi:var(--ink);--wm:var(--mut);--wl:var(--line)">
+<h2 id="get-merfolk-forms-t">Download Merfolk Forms 2.0</h2>
+<p>For Minecraft Java 26.4. You need both files.</p>
+<a class="f" href="downloads/merfolk-forms/Merfolk%20Forms%20-%20V2.0%20-%20MC%2026.4.zip" download onclick="this.dataset.ok=1"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M6 1h4v5h4l-6 6-6-6h4zM2 13h12v2H2z"/></svg><span><b>Datapack</b><small>8.8 MB, for the datapacks folder of your world</small></span></a>
+<a class="f" href="downloads/merfolk-forms/Merfolk%20Forms%20-%20V2.0%20-%20MC%2026.4%20-%20RP.zip" download onclick="this.dataset.ok=1"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M6 1h4v5h4l-6 6-6-6h4zM2 13h12v2H2z"/></svg><span><b>Resource pack</b><small>77 MB, for your resourcepacks folder</small></span></a>
+<p>Leave both files zipped. <a href="merfolk-forms/index.html#install" onclick="this.closest('[popover]').hidePopover()">How to install</a></p>
+<button type="button" class="x" popovertarget="get-merfolk-forms" popovertargetaction="hide">Close</button>
+</div>
+<div id="get-fairy-forms" popover class="wget" role="dialog" aria-labelledby="get-fairy-forms-t" data-v="1.0" style="--s:#ffb3e0;--on:#3d0f2e;--wb:var(--card);--wi:var(--ink);--wm:var(--mut);--wl:var(--line)">
+<h2 id="get-fairy-forms-t">Download Fairy Forms 1.0</h2>
+<p>For Minecraft Java 26.4. You need both files.</p>
+<a class="f" href="downloads/fairy-forms/Fairy%20Forms%20-%20V1.0%20-%20MC%2026.4.zip" download onclick="this.dataset.ok=1"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M6 1h4v5h4l-6 6-6-6h4zM2 13h12v2H2z"/></svg><span><b>Datapack</b><small>1.7 MB, for the datapacks folder of your world</small></span></a>
+<a class="f" href="downloads/fairy-forms/Fairy%20Forms%20-%20V1.0%20-%20MC%2026.4%20-%20RP.zip" download onclick="this.dataset.ok=1"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M6 1h4v5h4l-6 6-6-6h4zM2 13h12v2H2z"/></svg><span><b>Resource pack</b><small>19 MB, for your resourcepacks folder</small></span></a>
+<p>Leave both files zipped. <a href="fairy-forms/index.html#install" onclick="this.closest('[popover]').hidePopover()">How to install</a></p>
+<button type="button" class="x" popovertarget="get-fairy-forms" popovertargetaction="hide">Close</button>
+</div>
+<div id="get-wing-ring" popover class="wget" role="dialog" aria-labelledby="get-wing-ring-t" data-v="1.1" style="--s:#ffb45c;--on:#331c00;--wb:var(--card);--wi:var(--ink);--wm:var(--mut);--wl:var(--line)">
+<h2 id="get-wing-ring-t">Download Wing Ring 1.1</h2>
+<p>For Minecraft Java 26.4. You need both files.</p>
+<a class="f" href="downloads/wing-ring/Wing%20Ring%20-%20V1.1%20-%20MC%2026.4.zip" download onclick="this.dataset.ok=1"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M6 1h4v5h4l-6 6-6-6h4zM2 13h12v2H2z"/></svg><span><b>Datapack</b><small>142 KB, for the datapacks folder of your world</small></span></a>
+<a class="f" href="downloads/wing-ring/Wing%20Ring%20-%20V1.1%20-%20MC%2026.4%20-%20RP.zip" download onclick="this.dataset.ok=1"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M6 1h4v5h4l-6 6-6-6h4zM2 13h12v2H2z"/></svg><span><b>Resource pack</b><small>5.7 MB, for your resourcepacks folder</small></span></a>
+<p>Leave both files zipped. <a href="wing-ring/index.html#install" onclick="this.closest('[popover]').hidePopover()">How to install</a></p>
+<button type="button" class="x" popovertarget="get-wing-ring" popovertargetaction="hide">Close</button>
+</div>
+<div id="get-satan-soul" popover class="wget" role="dialog" aria-labelledby="get-satan-soul-t" data-v="1.2" style="--s:#f68ca2;--on:#3a0a1c;--wb:var(--card);--wi:var(--ink);--wm:var(--mut);--wl:var(--line)">
+<h2 id="get-satan-soul-t">Download Satan Soul 1.2</h2>
+<p>For Minecraft Java 26.4. You need both files.</p>
+<a class="f" href="downloads/satan-soul/Satan%20Soul%20-%20V1.2%20-%20MC%2026.4.zip" download onclick="this.dataset.ok=1"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M6 1h4v5h4l-6 6-6-6h4zM2 13h12v2H2z"/></svg><span><b>Datapack</b><small>386 KB, for the datapacks folder of your world</small></span></a>
+<a class="f" href="downloads/satan-soul/Satan%20Soul%20-%20V1.2%20-%20MC%2026.4%20-%20RP.zip" download onclick="this.dataset.ok=1"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M6 1h4v5h4l-6 6-6-6h4zM2 13h12v2H2z"/></svg><span><b>Resource pack</b><small>3.2 MB, for your resourcepacks folder</small></span></a>
+<p>Leave both files zipped. <a href="satan-soul/index.html#install" onclick="this.closest('[popover]').hidePopover()">How to install</a></p>
+<button type="button" class="x" popovertarget="get-satan-soul" popovertargetaction="hide">Close</button>
+</div>
+<div id="get-climat-tact" popover class="wget" role="dialog" aria-labelledby="get-climat-tact-t" data-v="1.0" style="--s:#ffd23b;--on:#2a2005;--wb:var(--card);--wi:var(--ink);--wm:var(--mut);--wl:var(--line)">
+<h2 id="get-climat-tact-t">Download Climat Tact 1.0</h2>
+<p>For Minecraft Java 26.4. You need both files.</p>
+<a class="f" href="downloads/climat-tact/Climat%20Tact%20-%20V1.0%20-%20MC%2026.4.zip" download onclick="this.dataset.ok=1"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M6 1h4v5h4l-6 6-6-6h4zM2 13h12v2H2z"/></svg><span><b>Datapack</b><small>334 KB, for the datapacks folder of your world</small></span></a>
+<a class="f" href="downloads/climat-tact/Climat%20Tact%20-%20V1.0%20-%20MC%2026.4%20-%20RP.zip" download onclick="this.dataset.ok=1"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M6 1h4v5h4l-6 6-6-6h4zM2 13h12v2H2z"/></svg><span><b>Resource pack</b><small>2.1 MB, for your resourcepacks folder</small></span></a>
+<p>Leave both files zipped. <a href="climat-tact/index.html#install" onclick="this.closest('[popover]').hidePopover()">How to install</a></p>
+<button type="button" class="x" popovertarget="get-climat-tact" popovertargetaction="hide">Close</button>
+</div>
+<script>
+for(const c of document.querySelectorAll('a.pack')){
+const to=c.getAttribute('href'),g=document.getElementById('get-'+to.split('/')[0]),s=c.querySelector('span');if(!g||!s)continue;
+const a=document.createElement('article'),r=document.createElement('p'),l=document.createElement('a'),b=document.createElement('button');
+a.className=c.className;r.className='row';l.href=to;l.textContent=s.textContent;b.type='button';b.setAttribute('popovertarget',g.id);b.innerHTML='<svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M6 1h4v5h4l-6 6-6-6h4zM2 13h12v2H2z"/></svg>';b.append('Download '+g.dataset.v);b.setAttribute('aria-label','Download '+c.querySelector('h2').textContent.trim()+' '+g.dataset.v);
+r.append(l,b);s.replaceWith(r);a.append(...c.childNodes);c.replaceWith(a)}
+</script>
+<!--/dl--></body>
 </html>

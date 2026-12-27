@@ -67,6 +67,7 @@ th,td{text-align:left;vertical-align:top;padding:12px 16px 12px 0;border-bottom:
 th{font-weight:700;width:38%}
 .two.use th{width:28%}
 .two.cmd th{width:32%}
+.two.unlock th{width:auto}.two.unlock thead th{font-weight:400;opacity:.75}
 article{display:grid;grid-template-columns:128px minmax(0,1fr);gap:0 28px;margin-top:34px;padding-top:34px;border-top:1px solid var(--line)}
 article>img{width:128px;grid-row:1/5}
 article h3{margin:0 0 4px;font-size:32px}
@@ -106,14 +107,14 @@ footer p+p{margin-top:8px}
 </head>
 <body>
 <header class="top"><button type="button" class="pk" popovertarget="packs" aria-label="Satan Soul: change datapack wiki"><img src="../pictures/icon-satan-soul.png" width="40" height="40" alt=""></button><a class="brand" href="#top">Satan Soul Wiki</a>
-<nav aria-label="Sections"><a href="#soul">The Satan Soul</a><a href="#demons">Demons and spells</a><a href="#magic">Magic</a><a href="#gallery">Gallery</a><a href="#install">Install</a><a href="#know">Good to know</a></nav></header>
-<div id="packs" popover role="group" aria-label="Datapack wikis"><a href="../wicked-witch/index.html"><img src="../pictures/icon-wicked-witch.png" width="40" height="40" alt="" loading="lazy">Wicked Witch</a><a href="../spectral-abilities/index.html"><img src="../pictures/icon-spectral-abilities.png" width="40" height="40" alt="" loading="lazy">Spectral Abilities</a><a href="../keyblade/index.html"><img src="../pictures/icon-keyblade.png" width="40" height="40" alt="" loading="lazy">Keyblade</a><a href="../merfolk-forms/index.html"><img src="../pictures/icon-merfolk-forms.png" width="40" height="40" alt="" loading="lazy">Merfolk Forms</a><a href="index.html" aria-current="page"><img src="../pictures/icon-satan-soul.png" width="40" height="40" alt="" loading="lazy">Satan Soul</a><a class="all" href="../index.html">All the datapack wikis</a></div>
+<nav aria-label="Sections"><a href="#soul">The Satan Soul</a><a href="#unlock">Unlock</a><a href="#demons">Demons and spells</a><a href="#magic">Magic</a><a href="#gallery">Gallery</a><a href="#install">Install</a><a href="#know">Good to know</a></nav></header>
+<div id="packs" popover role="group" aria-label="Datapack wikis"><a href="../wicked-witch/index.html"><img src="../pictures/icon-wicked-witch.png" width="40" height="40" alt="" loading="lazy">Wicked Witch</a><a href="../spectral-abilities/index.html"><img src="../pictures/icon-spectral-abilities.png" width="40" height="40" alt="" loading="lazy">Spectral Abilities</a><a href="../keyblade/index.html"><img src="../pictures/icon-keyblade.png" width="40" height="40" alt="" loading="lazy">Keyblade</a><a href="../merfolk-forms/index.html"><img src="../pictures/icon-merfolk-forms.png" width="40" height="40" alt="" loading="lazy">Merfolk Forms</a><a href="../sea-witch/index.html"><img src="../pictures/icon-sea-witch.png" width="40" height="40" alt="" loading="lazy">Sea Witch</a><a href="../fairy-forms/index.html"><img src="../pictures/icon-fairy-forms.png" width="40" height="40" alt="" loading="lazy">Fairy Forms</a><a href="../wing-ring/index.html"><img src="../pictures/icon-wing-ring.png" width="40" height="40" alt="" loading="lazy">Wing Ring</a><a href="index.html" aria-current="page"><img src="../pictures/icon-satan-soul.png" width="40" height="40" alt="" loading="lazy">Satan Soul</a><a href="../climat-tact/index.html"><img src="../pictures/icon-climat-tact.png" width="40" height="40" alt="" loading="lazy">Climat Tact</a><a class="all" href="../index.html">All the datapack wikis</a></div>
 
 <div class="hero" id="top"><div class="wrap">
 <div>
 <h1>Satan Soul</h1>
-<p>Transform into demons. Craft the Satan Soul, choose one of five demons, and become it: horns, wings and 25 big spells.</p>
-<p class="need">Version 1.0, for Minecraft Java 26.4. No mod needed.</p>
+<p>Transform into demons. Craft the Satan Soul, become a demon, and free four more with the souls of your foes: horns, wings and 25 big spells.</p>
+<p class="need">Version 1.2, for Minecraft Java 26.4. No mod needed.</p><!--dl--><p class="wdlp"><button type="button" class="wdl" popovertarget="get"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M6 1h4v5h4l-6 6-6-6h4zM2 13h12v2H2z"/></svg>Download 1.2</button></p><!--/dl-->
 </div>
 <img src="pictures/demons.jpg" width="1440" height="810" alt="The five demons in front of a castle, under a red moon">
 </div></div>
@@ -138,8 +139,9 @@ footer p+p{margin-top:8px}
 <div class="two use">
 <div>
 <table>
-<tr><th scope="row">Choose a demon</th><td>Hold the Satan Soul in your main hand and hold sneak: the demons turn around you. Let go when the one you want is in front of you</td></tr>
+<tr><th scope="row">Choose a demon</th><td>Hold the Satan Soul in your main hand and hold sneak: the demons turn around you. Let go when the one you want is in front of you. The dark ones are not yours yet</td></tr>
 <tr><th scope="row">Cast spells</th><td>Put the Satan Soul in your off hand: the spells take the first slots of your hotbar. Right click to cast</td></tr>
+<tr><th scope="row">Fly</th><td>As Satan Soul, Halphas or Sitri, jump twice. You fly where you look: space goes up, sneak goes down, with no key you stay in the air. Sprint to go much faster, then jump to lie flat. Sneak down to the ground to land</td></tr>
 <tr><th scope="row">Turn back</th><td>Right click with the Satan Soul in your main hand</td></tr>
 </table>
 <p>The items that were in these slots are kept aside. You get them back when you take the Satan Soul out of your off hand, or when you turn back.</p>
@@ -148,16 +150,40 @@ footer p+p{margin-top:8px}
 </div>
 </section>
 
+<section id="unlock">
+<h2>Unlock the demons</h2>
+<p>You start with Satan Soul. Every foe you kill while you are a demon gives souls, also with a spell. The other demons are dark on the wheel until you have enough souls.</p>
+<div class="two unlock" style="margin-top:14px">
+<table>
+<thead><tr><th scope="col">Demon</th><th scope="col">Souls you need</th><th scope="col">Magic gauge</th></tr></thead>
+<tr><th scope="row">Satan Soul</th><td>from the start</td><td>100</td></tr>
+<tr><th scope="row">Halphas</th><td>100</td><td>120</td></tr>
+<tr><th scope="row">Sitri</th><td>250</td><td>140</td></tr>
+<tr><th scope="row">Seilah</th><td>500</td><td>160</td></tr>
+<tr><th scope="row">Alegria</th><td>1000</td><td>200</td></tr>
+</table>
+<table>
+<thead><tr><th scope="col">Kill, as a demon</th><th scope="col">Souls</th></tr></thead>
+<tr><td>Most monsters</td><td>1</td></tr>
+<tr><td>Ravager, evoker, piglin brute, breeze, wither skeleton, enderman, blaze, ghast</td><td>5</td></tr>
+<tr><td>Another player</td><td>10</td></tr>
+<tr><td>Elder Guardian</td><td>30</td></tr>
+<tr><td>Warden or Wither</td><td>50</td></tr>
+<tr><td>Ender Dragon</td><td>100</td></tr>
+</table>
+</div>
+<p>Animals, villagers, golems and pets give nothing. Each demon you unlock after the first makes you stronger: 2 more hearts while you are a demon, and every spell hits 10% harder. With all five: 8 more hearts, spells 40% stronger and a magic gauge of 200.</p>
+</section>
+
 <section id="demons">
 <h2>The five demons and their spells</h2>
-<p>From the weakest to the strongest. The stronger the demon, the more magic it uses. Every demon is protected like with a full diamond armor, and poison and wither heal it.</p>
+<p>From the weakest to the strongest, in the order you unlock them. The stronger the demon, the more magic it uses. Every demon is protected like with a full diamond armor, and poison and wither heal it.</p>
 <article id="satan-soul">
 <img src="pictures/demons/satan-soul.png" width="256" height="256" alt="" loading="lazy">
 <h3>Satan Soul</h3>
 <p>The first demon, with bat wings and a long tail</p>
 <ul class="boosts"><li>Strength <b>I</b></li><li>Speed <b>I</b></li><li>Jump Boost <b>I</b></li><li>Resistance <b>I</b></li><li>Flies</li></ul>
 <ul class="spells">
-<li><img src="pictures/spells/flying-spell.png" width="56" height="56" alt="" loading="lazy"><p><b>Flying Spell</b>Hold it, jump and keep sprint pressed. You fly where you look</p></li>
 <li><img src="pictures/spells/soul-extinction.png" width="56" height="56" alt="" loading="lazy"><p><b>Soul Extinction</b>A black blast, then a sphere that pulls everybody in</p></li>
 <li><img src="pictures/spells/demon-blast.png" width="56" height="56" alt="" loading="lazy"><p><b>Demon Blast</b>A beam that goes through everybody on its way</p></li>
 <li><img src="pictures/spells/darkness-stream.png" width="56" height="56" alt="" loading="lazy"><p><b>Darkness Stream</b>Black arms catch your foes and hold them</p></li>
@@ -171,7 +197,6 @@ footer p+p{margin-top:8px}
 <p>Blue scales, feathered wings and a tail</p>
 <ul class="boosts"><li>Strength <b>II</b></li><li>Speed <b>I</b></li><li>Jump Boost <b>II</b></li><li>Resistance <b>I</b></li><li>Flies</li></ul>
 <ul class="spells">
-<li><img src="pictures/spells/flying-spell.png" width="56" height="56" alt="" loading="lazy"><p><b>Flying Spell</b>Hold it, jump and keep sprint pressed. You fly where you look</p></li>
 <li><img src="pictures/spells/demon-explosion.png" width="56" height="56" alt="" loading="lazy"><p><b>Demon Explosion</b>A ball of light that explodes where it lands</p></li>
 <li><img src="pictures/spells/halphas-blast.png" width="56" height="56" alt="" loading="lazy"><p><b>Halphas Blast</b>A beam, a huge explosion and a rain of pink stars</p></li>
 <li><img src="pictures/spells/dark-deflect.png" width="56" height="56" alt="" loading="lazy"><p><b>Dark Deflect</b>For 8 seconds, what is shot at you goes back</p></li>
@@ -185,7 +210,6 @@ footer p+p{margin-top:8px}
 <p>Golden horns, and fire under the feet when it flies</p>
 <ul class="boosts"><li>Strength <b>III</b></li><li>Speed <b>II</b></li><li>Jump Boost <b>II</b></li><li>Resistance <b>II</b></li><li>Flies</li></ul>
 <ul class="spells">
-<li><img src="pictures/spells/flying-spell.png" width="56" height="56" alt="" loading="lazy"><p><b>Flying Spell</b>Hold it, jump and keep sprint pressed. You fly where you look</p></li>
 <li><img src="pictures/spells/evil-shower.png" width="56" height="56" alt="" loading="lazy"><p><b>Evil Shower</b>A whirl rains seeds of light on everybody around it</p></li>
 <li><img src="pictures/spells/satan-blast.png" width="56" height="56" alt="" loading="lazy"><p><b>Satan Blast</b>A ball of light flies where you look and explodes</p></li>
 <li><img src="pictures/spells/evil-orb.png" width="56" height="56" alt="" loading="lazy"><p><b>Evil Orb</b>A dark ball grows over you, then becomes a huge pillar where it lands</p></li>
@@ -225,12 +249,12 @@ footer p+p{margin-top:8px}
 
 <section id="magic">
 <h2>Magic</h2>
-<p>The gauge at the top of the screen shows your magic, from 0 to 100. It goes down slowly while you are a demon. At 0, you are yourself again.</p>
+<p>The gauge at the top of the screen shows your magic: up to 100 at the start, up to 200 when all five demons are yours. It goes down slowly while you are a demon. At 0, you are yourself again.</p>
 <table style="margin-top:14px;max-width:820px">
 <tr><th scope="row">Become a demon</th><td>5 to 10 magic, and you need at least 20</td></tr>
 <tr><th scope="row">Cast a spell</th><td>5 to 13 magic. The icon is grey when you don't have enough</td></tr>
-<tr><th scope="row">A full gauge</th><td>About 5 minutes as Satan Soul, less than 3 as Alegria, if you cast nothing</td></tr>
-<tr><th scope="row">Get it back</th><td>Turn back: it is full again in less than 2 minutes</td></tr>
+<tr><th scope="row">A full gauge</th><td>More than 5 minutes as Satan Soul with 100, about 6 minutes as Alegria with 200, if you cast nothing</td></tr>
+<tr><th scope="row">Get it back</th><td>Turn back: 1 comes back every second</td></tr>
 </table>
 </section>
 
@@ -250,21 +274,22 @@ footer p+p{margin-top:8px}
 </section>
 
 <section id="install">
-<h2>Install</h2>
+<h2>Install</h2><!--dl--><p class="wdlp"><button type="button" class="wdl" popovertarget="get"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M6 1h4v5h4l-6 6-6-6h4zM2 13h12v2H2z"/></svg>Download 1.2</button></p><!--/dl-->
 <div class="two cmd">
 <div>
 <p>You need both files: the datapack and its resource pack.</p>
 <ol style="margin-top:14px">
-<li>Put <b>Satan Soul - V1.0 - MC 26.4.zip</b> in the <code>datapacks</code> folder of your world.</li>
-<li>Put <b>Satan Soul - V1.0 - MC 26.4 - RP.zip</b> in your <code>resourcepacks</code> folder and turn it on in Options, Resource Packs.</li>
+<li>Put <b>Satan Soul - V1.2 - MC 26.4.zip</b> in the <code>datapacks</code> folder of your world.</li>
+<li>Put <b>Satan Soul - V1.2 - MC 26.4 - RP.zip</b> in your <code>resourcepacks</code> folder and turn it on in Options, Resource Packs.</li>
 <li>Leave both zipped. Open the world, or type <code>/reload</code> if it is already open.</li>
 </ol>
 </div>
 <div>
-<p>Three commands, if you have cheats:</p>
+<p>Four commands, if you have cheats:</p>
 <table style="margin-top:6px">
 <tr><th scope="row">Get the Satan Soul without crafting it</th><td><code>/function demonform:give</code></td></tr>
-<tr><th scope="row">Fill your magic</th><td><code>/scoreboard players set @s df.magic 10000</code></td></tr>
+<tr><th scope="row">Fill your magic</th><td><code>/scoreboard players operation @s df.magic = @s df.max</code></td></tr>
+<tr><th scope="row">Unlock all five demons</th><td><code>/scoreboard players set @s df.souls 1000</code></td></tr>
 <tr><th scope="row">Uninstall, before you remove the datapack</th><td><code>/function demonform:uninstall</code><br>Every player must be online: this gives their own armor back</td></tr>
 </table>
 </div>
@@ -277,8 +302,10 @@ footer p+p{margin-top:8px}
 <li>Spells never break blocks. They spare villagers, golems and your own pets, but they do hurt other players.</li>
 <li>Your own armor is put aside while you are a demon. It comes back when you turn back, and also if you die.</li>
 <li>You can't wear an elytra or another armor at the same time.</li>
+<li>On a server, set <b>allow-flight=true</b> in <b>server.properties</b>: without it, the server kicks a player who stays in the air. Single player and LAN worlds need nothing.</li>
 <li>Every player needs the resource pack to see the demons and the spells.</li>
 <li>The 3D models use a shader of the resource pack. Shader packs (Iris, OptiFine) and other resource packs that change the same shader can break them.</li>
+<li>Coming from version 1.0: everybody starts again with Satan Soul only. Coming from 1.1: the flying spell leaves your hotbar by itself.</li>
 </ul>
 </section>
 
@@ -311,5 +338,40 @@ d.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')show(n-1);if(e.k
 d.addEventListener('touchstart',function(e){x=e.touches[0].clientX},{passive:true});
 d.addEventListener('touchend',function(e){var m=e.changedTouches[0].clientX-x;if(Math.abs(m)>60)show(n+(m<0?1:-1))})})();
 </script>
-</body>
+<!--dl-->
+<style>
+.wget{position:fixed;inset:0;margin:auto;width:min(440px,calc(100vw - 24px));height:fit-content;max-height:calc(100vh - 24px);overflow:auto;box-sizing:border-box;padding:26px;border:1px solid var(--wl);border-radius:14px;background:var(--wb);color:var(--wi);box-shadow:0 14px 40px #0009;text-align:left}
+.wget::backdrop{background:#000a}
+.wget :is(h2,p,b,small,a,button){all:unset}
+.wget h2{display:block;font-size:23px;line-height:1.25;font-weight:750}
+.wget p{display:block;margin-top:8px;font-size:16px;line-height:1.5;color:var(--wm)}
+.wget p a{color:var(--wi);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.wget .f{display:flex;align-items:center;gap:16px;margin-top:14px;padding:14px 16px;border-radius:10px;background:var(--s);color:var(--on);cursor:pointer}
+.wget .f svg{flex:none;width:20px;height:20px}
+.wget .f b{display:block;font-size:17px;line-height:1.3;font-weight:700}
+.wget .f small{display:block;font-size:14.5px;line-height:1.35}
+.wget .f:hover b{text-decoration:underline;text-underline-offset:3px}
+.wget .f[data-ok]::after{content:"\2713";margin-left:auto;font-size:20px;font-weight:700}
+.wget .x{display:inline-flex;align-items:center;min-height:44px;margin-top:16px;padding:0 20px;border-radius:10px;box-shadow:inset 0 0 0 1px var(--wm);color:var(--wi);font-size:16px;font-weight:650;cursor:pointer}
+.wget .x:hover{box-shadow:inset 0 0 0 2px var(--wi)}
+.wget :is(a,button):focus-visible{outline:3px solid var(--wi);outline-offset:3px}
+.wdlp{margin:20px 0 18px!important}
+.hero .wdlp{margin:22px 0 0!important}
+.wdl{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border:0;border-radius:10px;background:#f68ca2;color:#3a0a1c;font-family:inherit;font-size:17px;font-weight:700;line-height:1.2;cursor:pointer}
+.wdl:hover{text-decoration:underline;text-underline-offset:4px}
+.wdl:focus-visible{outline:3px solid currentColor;outline-offset:3px;outline-color:#f68ca2}
+.wdli{gap:10px;font-family:inherit}
+.act.wdla{margin-top:12px}
+.go.wdli{border:0;font-size:inherit;line-height:inherit;vertical-align:top;cursor:pointer}
+.next .btn.wdli{display:inline-flex;align-items:center;margin-left:10px;font-size:inherit;line-height:inherit;vertical-align:bottom}
+</style>
+<div id="get" popover class="wget" role="dialog" aria-labelledby="get-t" data-v="1.2" style="--s:#f68ca2;--on:#3a0a1c;--wb:var(--card);--wi:var(--ink);--wm:var(--mut);--wl:var(--line)">
+<h2 id="get-t">Download Satan Soul 1.2</h2>
+<p>For Minecraft Java 26.4. You need both files.</p>
+<a class="f" href="../downloads/satan-soul/Satan%20Soul%20-%20V1.2%20-%20MC%2026.4.zip" download onclick="this.dataset.ok=1"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M6 1h4v5h4l-6 6-6-6h4zM2 13h12v2H2z"/></svg><span><b>Datapack</b><small>386 KB, for the datapacks folder of your world</small></span></a>
+<a class="f" href="../downloads/satan-soul/Satan%20Soul%20-%20V1.2%20-%20MC%2026.4%20-%20RP.zip" download onclick="this.dataset.ok=1"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M6 1h4v5h4l-6 6-6-6h4zM2 13h12v2H2z"/></svg><span><b>Resource pack</b><small>3.2 MB, for your resourcepacks folder</small></span></a>
+<p>Leave both files zipped. <a href="#install" onclick="this.closest('[popover]').hidePopover()">How to install</a></p>
+<button type="button" class="x" popovertarget="get" popovertargetaction="hide">Close</button>
+</div>
+<!--/dl--></body>
 </html>

@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sea Witch Wiki</title>
+<meta name="description" content="How to become a Sea Witch, carve the Tide Wand, cast 21 spells of water and wear the 12 forms of the Hex Bangle. An add-on for the Wicked Witch and Merfolk Forms datapacks, for Minecraft Java 26.4.">
+<link rel="icon" href="../pictures/icon-sea-witch.png">
+<style>
+@font-face{font-family:Griffy;src:url(../fonts/title-sea-witch.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Fig;src:url(../fonts/text.woff2) format("woff2");font-weight:400 800;font-display:swap}
+:root{color-scheme:light dark;--bg:#e9e6f8;--deep:#c9c4ea;--card:#fff;--ink:#1a1533;--mut:#4d4768;--line:#c5bfe2;--s:#7a2a8a;--pink:#ffb6ee;--teal:#0b6661;--hero:#15133f;--high:#2c2f7c;--bub:url(pictures/sea/bubbles-day.png);--floor:url(pictures/sea/floor.png);--sand:url(pictures/sea/sand.png);--tex:.8;--heroi:#f4f0ff;--herom:#c6c2ea}
+@media(prefers-color-scheme:dark){:root{--bg:#191738;--deep:#0a0918;--card:#17152f;--ink:#ebe7fa;--mut:#b3adcf;--line:#37335f;--s:#f3a9e8;--teal:#6fe0d2;--hero:#100e30;--bub:url(pictures/sea/bubbles.png);--floor:url(pictures/sea/floor-night.png);--sand:url(pictures/sea/sand-night.png);--tex:.3}}
+*{box-sizing:border-box}
+html{scroll-padding-top:88px;-webkit-text-size-adjust:100%}
+body{margin:0;position:relative;isolation:isolate;background:linear-gradient(var(--bg),var(--deep));color:var(--ink);font:17px/1.6 Fig,"Segoe UI",system-ui,sans-serif}
+h1,h2,h3,p,ul,ol{margin:0}
+h1,h2,h3,.brand{font-family:Griffy,Georgia,serif;font-weight:400;line-height:1.1}
+h2{font-size:clamp(40px,4.4vw,54px);margin-bottom:18px}
+h3{font-size:31px;margin:36px 0 14px}
+a{color:var(--s);text-underline-offset:3px;text-decoration-thickness:1px}
+img{display:block;max-width:100%;height:auto}
+code{font:.88em Consolas,"Cascadia Mono",monospace;background:var(--line);padding:2px 7px;border-radius:5px;overflow-wrap:anywhere}
+:focus-visible{outline:3px solid var(--s);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1240px;margin:auto;padding:0 32px}
+.top{position:sticky;top:0;z-index:5;height:64px;display:flex;align-items:center;gap:12px;padding:0 20px;background:var(--card);border-bottom:1px solid var(--line)}
+.brand{font-size:30px;color:var(--ink);text-decoration:none;white-space:nowrap;display:flex;align-items:center;min-height:44px}
+.top nav{display:flex;align-self:stretch;margin-left:14px}
+.top nav a{display:flex;align-items:center;padding:0 12px;color:var(--ink);text-decoration:none;font-size:15px;font-weight:550;white-space:nowrap}
+.top nav a:hover{color:var(--s);text-decoration:underline}
+.pk{display:flex;align-items:center;gap:7px;flex:none;min-height:44px;padding:0 4px;margin:0;border:0;border-radius:10px;background:none;color:var(--ink);cursor:pointer}
+.pk:hover{background:var(--bg)}
+.pk img{width:40px;height:40px;flex:none}
+.pk::after{content:"";width:7px;height:7px;margin:-4px 4px 0 0;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
+#packs{position:fixed;inset:auto;margin:0;width:270px;max-width:calc(100vw - 16px);padding:6px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);box-shadow:0 14px 40px #0007}
+#packs a{display:flex;align-items:center;gap:12px;min-height:54px;padding:6px 10px;border-radius:8px;color:var(--ink);font-size:16px;font-weight:650;line-height:1.3;text-decoration:none}
+#packs a:hover,#packs a[aria-current]{background:var(--bg)}
+#packs a[aria-current]::after{content:"";width:8px;height:8px;margin-left:auto;border-radius:50%;background:var(--s)}
+#packs img{width:40px;height:40px;flex:none}
+#packs .all{min-height:44px;margin-top:6px;border-top:1px solid var(--line);border-radius:0 0 8px 8px;font-size:15px;font-weight:500}
+/* under water : patches of water, beams of light, bubbles beside the text, the sea floor */
+body::before,.hero::before,.sea i,footer,footer::before{image-rendering:pixelated}
+footer *{image-rendering:auto}
+body::before{content:"";position:absolute;inset:0;z-index:-1;background:url(pictures/sea/water.png) 0 0/256px;opacity:var(--tex);pointer-events:none}
+.sea{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;display:none}
+.sea i{position:absolute;top:0;left:10px;width:104px;height:calc(100% + 640px);background:var(--bub) 0 0/104px 640px;animation:rise 70s linear infinite;opacity:.6}
+.sea i+i{left:auto;right:10px;background-position:0 300px;animation-duration:95s}
+@keyframes rise{to{transform:translateY(-640px)}}
+@media(min-width:1440px){.sea{display:block}}
+@media(prefers-reduced-motion:reduce){.sea i{animation:none}}
+.hero{position:relative;isolation:isolate;background:linear-gradient(var(--high),var(--hero));color:var(--heroi)}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:url(pictures/sea/rays.png) 0 0/100% 100%}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:48px;align-items:center;padding-top:52px;padding-bottom:56px}
+h1{font-size:clamp(60px,7vw,96px);color:var(--pink)}
+.hero p{margin-top:18px;font-size:19px;max-width:46ch}
+.hero .need{font-size:16px;color:var(--herom)}
+.hero img{width:100%;border-radius:14px}
+section{padding-top:68px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;align-items:start}
+.two img{border-radius:14px}
+.two p,.two ul,.two ol,section>p,section>ul{max-width:66ch}
+p+p,p+ul,ul+p,ol+p{margin-top:14px}
+ul,ol{padding-left:22px}
+li+li{margin-top:8px}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;vertical-align:top;padding:12px 16px 12px 0;border-bottom:1px solid var(--line)}
+th{font-weight:700;width:38%}
+section>.forms{max-width:none}
+.forms{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:24px 18px}
+.forms li{margin:0;line-height:1.35}
+.forms b{display:block;margin-top:8px}
+.forms span{font-size:15px;color:var(--mut)}
+section>.shots{max-width:none}
+.shots{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:26px 24px}
+.shots li{margin:0}
+.shots a{display:block;color:var(--ink);font-weight:600;line-height:1.35;text-decoration:none}
+.shots img{width:100%;border-radius:12px;margin-bottom:10px}
+.shots a:hover{color:var(--s);text-decoration:underline}
+.shots small{font-size:15px;font-weight:400;color:var(--mut)}
+html:has(#view[open]){overflow:hidden}
+#view{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#0a0920;color:#f4f0ff}
+#view[open]{display:grid;place-content:center;justify-items:center;gap:14px}
+#view img{width:min(94vw,calc((100vh - 150px)*16/9),1600px);aspect-ratio:16/9;border-radius:10px}
+#view p{font-size:17px;text-align:center;padding:0 16px}
+#view div{display:flex;gap:10px}
+#view button{min-height:46px;padding:0 20px;border:0;border-radius:10px;background:#ffb6ee;color:#36103a;font:700 16px/1 Fig,"Segoe UI",system-ui,sans-serif;cursor:pointer}
+#view button:hover{text-decoration:underline;text-underline-offset:4px}
+#view :focus-visible{outline-color:#fff}
+footer{position:relative;margin-top:226px;background:var(--sand) 0 0/192px;font-size:14px;color:var(--ink)}
+footer::before{content:"";position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:184px;background:var(--floor) 50% 100%/960px 184px repeat-x;pointer-events:none}
+footer .wrap{padding-top:14px;padding-bottom:40px}
+footer p{max-width:80ch}
+@media(max-width:900px){.hero .wrap,.two{grid-template-columns:minmax(0,1fr)}.hero .wrap{gap:30px;padding-top:36px;padding-bottom:40px}.top nav{display:none}section{padding-top:52px}}
+@media(max-width:1060px){.top nav{display:none}}
+.sub{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px 28px;max-width:none}
+.sub li{margin:0}
+@media(max-width:600px){.wrap{padding-left:18px;padding-right:18px}.top{padding:0 12px}.forms{grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:20px 14px}.shots{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:20px 14px}.shots a{font-size:15px}}
+/* the spells : the picture of the fragment, its price, what it does */
+.spells{list-style:none;padding:0;max-width:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:22px 32px}
+section>.spells{max-width:none}
+.spells li{margin:0;display:grid;grid-template-columns:64px minmax(0,1fr);grid-template-rows:auto auto 1fr;gap:0 16px;line-height:1.45}
+.spells img,.px{image-rendering:pixelated}
+.spells img{grid-row:span 3;width:64px;height:64px}
+.spells b{font-size:18px}
+.spells i{font-style:normal;font-size:15px;font-weight:650;color:var(--teal)}
+.spells span{font-size:16px;color:var(--mut)}
+.faces{grid-template-columns:repeat(auto-fill,minmax(176px,1fr))}
+.faces img{width:100%;border-radius:12px}
+.steps li{padding-left:6px}
+.px{display:inline-block;vertical-align:middle;width:48px;height:48px;margin-right:14px}
+.scroll{overflow-x:auto}
+.lv td:nth-child(-n+3),.lv th{white-space:nowrap}
+.lv th,.trade th{width:auto}
+.trade td:first-child{white-space:nowrap}
+.two img+img{margin-top:24px}
+@media(max-width:600px){.faces{grid-template-columns:repeat(auto-fill,minmax(136px,1fr))}.lv{min-width:520px}.px{width:32px;height:32px;margin-right:8px}}
+</style>
+</head>
+<body>
+<header class="top"><button type="button" class="pk" popovertarget="packs" aria-label="Sea Witch: change datapack wiki"><img src="../pictures/icon-sea-witch.png" width="40" height="40" alt=""></button><a class="brand" href="#top">Sea Witch Wiki</a>
+<nav aria-label="Sections"><a href="#become">Become one</a><a href="#wand">Tide Wand</a><a href="#spells">Spells</a><a href="#forms">Forms</a><a href="#hexes">Hexes</a><a href="#familiars">Familiars</a><a href="#places">Places</a><a href="#hats">Hats</a><a href="#install">Install</a></nav></header>
+<div id="packs" popover role="group" aria-label="Datapack wikis"><a href="../wicked-witch/index.html"><img src="../pictures/icon-wicked-witch.png" width="40" height="40" alt="" loading="lazy">Wicked Witch</a><a href="../spectral-abilities/index.html"><img src="../pictures/icon-spectral-abilities.png" width="40" height="40" alt="" loading="lazy">Spectral Abilities</a><a href="../keyblade/index.html"><img src="../pictures/icon-keyblade.png" width="40" height="40" alt="" loading="lazy">Keyblade</a><a href="../merfolk-forms/index.html"><img src="../pictures/icon-merfolk-forms.png" width="40" height="40" alt="" loading="lazy">Merfolk Forms</a><a href="index.html" aria-current="page"><img src="../pictures/icon-sea-witch.png" width="40" height="40" alt="" loading="lazy">Sea Witch</a><a href="../fairy-forms/index.html"><img src="../pictures/icon-fairy-forms.png" width="40" height="40" alt="" loading="lazy">Fairy Forms</a><a href="../wing-ring/index.html"><img src="../pictures/icon-wing-ring.png" width="40" height="40" alt="" loading="lazy">Wing Ring</a><a href="../satan-soul/index.html"><img src="../pictures/icon-satan-soul.png" width="40" height="40" alt="" loading="lazy">Satan Soul</a><a href="../climat-tact/index.html"><img src="../pictures/icon-climat-tact.png" width="40" height="40" alt="" loading="lazy">Climat Tact</a><a class="all" href="../index.html">All the datapack wikis</a></div>
+
+<div class="hero" id="top"><div class="wrap">
+<div>
+<h1>Sea Witch</h1>
+<p>An add-on that joins Wicked Witch and Merfolk Forms. Take your Tide Bangle to a Coral Altar under the sea and become a witch of the sea, with a Tide Wand, 21 spells of water and 12 merfolk forms full of dark magic.</p>
+<p class="need">Version 1.0, for Minecraft Java 26.4. No mod needed. It needs the two other datapacks: <a style="color:inherit" href="#install">what to install</a>.</p>
+</div>
+<img src="pictures/hero.jpg" width="1280" height="720" alt="A sea witch with a coral wand in front of a wave as high as a house, with a jellyfish and an octopus in bubbles of water">
+</div></div>
+
+<div class="sea" aria-hidden="true"><i></i><i></i></div>
+
+<main class="wrap">
+
+<section id="become">
+<h2>Become a Sea Witch</h2>
+<p>Any witch can: Wicked, Coven or Soul. You keep your own path and all your magic. The Sea Rite adds the magic of the sea to it.</p>
+<div class="two" style="margin-top:24px">
+<div>
+<ol class="steps">
+<li>Be a witch, with <a href="../wicked-witch/index.html">Wicked Witch</a>.</li>
+<li>Craft a <b>Tide Bangle</b>, with <a href="../merfolk-forms/index.html#bangle">Merfolk Forms</a>.</li>
+<li>Craft a <b>Coral Altar</b> and go to Merrowdeep, by a Shell Gate or with the Merrow Conch.</li>
+<li>Put the altar down <b>under water</b> and right-click it. Lay your Tide Bangle on it.</li>
+<li>Have in your bag: <b>8 Magic Fragments, 1 Lotus Pearl, 1 Heart of the Sea</b>. The rite also takes <b>100 magic</b>.</li>
+<li>Begin the Sea Rite. After 8 seconds your bangle is a <b>Hex Bangle</b>, and you are a Sea Witch.</li>
+</ol>
+<p>Near water, or in the rain, the spells of your Tide Wand cost a quarter less.</p>
+</div>
+<img src="pictures/the-sea-rite-small.jpg" width="960" height="540" alt="The Sea Rite: water and light turn around the bangle over a Coral Altar, under the sea">
+</div>
+<h3>The Coral Altar</h3>
+<div class="two">
+<img src="pictures/recipe-coral-altar.png" width="840" height="590" alt="Recipe in a crafting table. Top row: coral block, sea lantern, coral block. Middle row: purple glazed terracotta, amethyst shard, purple glazed terracotta. Bottom row: three purple glazed terracotta." loading="lazy">
+<div>
+<ul>
+<li><b>2 coral blocks</b> in the top corners, of any kind</li>
+<li><b>1 sea lantern</b> between them</li>
+<li><b>1 amethyst shard</b> in the middle</li>
+<li><b>5 purple glazed terracotta</b> around the rest</li>
+</ul>
+<p>It holds the Sea Rite, it carves Tide Wands and it makes them better. Any witch can place it.</p>
+</div>
+</div>
+<h3>Your handbook</h3>
+<div class="two">
+<p>Type <code>/trigger sea_handbook</code> at any time: the Sea Witch's Handbook opens. It shows what you did and what comes next, every craft, every spell, and who trades what. It is a book of its own, beside the handbook of Wicked Witch.</p>
+<img src="pictures/handbook-small.jpg" width="960" height="540" alt="The Sea Witch's Handbook, open on Your way" loading="lazy">
+</div>
+</section>
+
+<section id="wand">
+<h2>The Tide Wand</h2>
+<div class="two">
+<div>
+<p>A branch of coral that holds a ball of water. Carve it at the Coral Altar. Only a Sea Witch can cast with it.</p>
+<table style="margin-top:14px">
+<tr><th scope="row">Click</th><td>Cast the spell</td></tr>
+<tr><th scope="row">Sprint + click</th><td>Next spell</td></tr>
+<tr><th scope="row">Sneak + click</th><td>The spell before</td></tr>
+</table>
+</div>
+<img src="pictures/the-tide-wand-small.jpg" width="960" height="540" alt="A Tide Wand on the Coral Altar" loading="lazy">
+</div>
+<h3>Five levels</h3>
+<p>The altar also makes your wand better: each level holds more spells, and all of them get stronger.</p>
+<div class="scroll" style="margin-top:14px"><table class="lv">
+<tr><th scope="col">Level</th><th scope="col">Spells</th><th scope="col">Strength</th><th scope="col">Price at the altar</th></tr>
+<tr><td>1</td><td>3</td><td>normal</td><td>8 Magic Fragments, 1 Lotus Pearl, 4 Coral of any kind, 60 magic</td></tr>
+<tr><td>2</td><td>4</td><td>+25%</td><td>4 Magic Fragments, 2 Nautilus Shells, 40 magic</td></tr>
+<tr><td>3</td><td>5</td><td>+50%</td><td>8 Magic Fragments, 1 Moon Dust, 8 Prismarine Crystals, 60 magic</td></tr>
+<tr><td>4</td><td>6</td><td>+75%</td><td>12 Magic Fragments, 2 Lotus Pearls, 3 Nautilus Shells, 80 magic</td></tr>
+<tr><td>5</td><td>8</td><td>+100%</td><td>16 Magic Fragments, 2 Star Shards, 1 Heart of the Sea, 100 magic</td></tr>
+</table></div>
+<p style="margin-top:14px">Magic Fragments, Lotus Pearls, Moon Dust and Star Shards come from <a href="../wicked-witch/index.html">Wicked Witch</a>. In Merrowdeep, the animals of the sea drop a Magic Fragment 1 time in 10.</p>
+<h3>Tide Fragments</h3>
+<p>Each fragment holds one spell. Lay it in a free place of your wand, at the Coral Altar.</p>
+<ul style="margin-top:14px">
+<li>An <b>elder guardian</b> always drops one, sometimes two</li>
+<li>A <b>guardian</b> drops one 1 time in 25</li>
+<li>The <a href="#hag">Sea Hag</a> always has one, and there is one in the hoard under her hut</li>
+</ul>
+</section>
+
+<section id="spells">
+<h2>The 21 spells</h2>
+<p>All of them are made of water, from a thin ray that cuts to a wave as high as a house. Under each name: the magic it costs.</p>
+<h3>Strike</h3>
+<ul class="spells">
+<li><img src="pictures/spells/water_blast.png" width="64" height="64" alt="" loading="lazy"><b>Water Blast</b><i>15 magic</i><span>Water bursts from the wand like a cannon shot, 8 blocks: it throws back all that it hits and puts fires out.</span></li>
+<li><img src="pictures/spells/water_missile.png" width="64" height="64" alt="" loading="lazy"><b>Water Missile</b><i>30 magic</i><span>A missile of water: it turns, chases the creature you look at, and bursts.</span></li>
+<li><img src="pictures/spells/water_lash.png" width="64" height="64" alt="" loading="lazy"><b>Water Lash</b><i>20 magic</i><span>A long whip of water strikes three times by itself: from the right, from the left, then down on their heads.</span></li>
+<li><img src="pictures/spells/bubble_shot.png" width="64" height="64" alt="" loading="lazy"><b>Bubble Shot</b><i>25 magic</i><span>A stream of big bubbles that hit again and again, then a giant one.</span></li>
+<li><img src="pictures/spells/water_slicer.png" width="64" height="64" alt="" loading="lazy"><b>Water Slicer</b><i>25 magic</i><span>Three blades of water, thin as a sheet: they go through every creature in their way.</span></li>
+<li><img src="pictures/spells/water_ray.png" width="64" height="64" alt="" loading="lazy"><b>Water Ray</b><i>30 magic</i><span>A thin ray of water so fast that it cuts: it follows your look for 2 seconds and goes through every creature.</span></li>
+<li><img src="pictures/spells/torrent.png" width="64" height="64" alt="" loading="lazy"><b>Torrent</b><i>55 magic</i><span>You gather a river in your hand, then hurl it with tremendous force, up to 36 blocks: it rams, carries and crashes.</span></li>
+<li><img src="pictures/spells/every_drop.png" width="64" height="64" alt="" loading="lazy"><b>Every Drop</b><i>45 magic</i><span>You call the water, from farther and farther (16 blocks, up to 20 seconds), into a ball over your head. Click again: throw it. The more water, the harder it hits.</span></li>
+</ul>
+<h3>Move great waters</h3>
+<ul class="spells">
+<li><img src="pictures/spells/crushing_wave.png" width="64" height="64" alt="" loading="lazy"><b>Crushing Wave</b><i>45 magic</i><span>A wave rises behind you, passes over you, carries all in its way, then curls and falls like a hammer.</span></li>
+<li><img src="pictures/spells/living_stream.png" width="64" height="64" alt="" loading="lazy"><b>Living Stream</b><i>50 magic</i><span>A stream that is alive: for 10 seconds it swims through the air where you look, swallows creatures and smashes them on what it hits.</span></li>
+<li><img src="pictures/spells/aqua_metria.png" width="64" height="64" alt="" loading="lazy"><b>Aqua Metria</b><i>60 magic</i><span>A giant spiral of water winds from your hand to the place you look at. It draws in all around it, tightens, then bursts.</span></li>
+<li><img src="pictures/spells/water_cyclone.png" width="64" height="64" alt="" loading="lazy"><b>Water Cyclone</b><i>45 magic</i><span>A waterspout that goes straight ahead: it lifts all in its way, turns it and throws it away. When it meets water, it grows.</span></li>
+<li><img src="pictures/spells/parting_tide.png" width="64" height="64" alt="" loading="lazy"><b>Parting Tide</b><i>50 magic</i><span>The sea opens in a dry path for 15 seconds, then closes on whoever is inside. On land two walls of water crash together.</span></li>
+</ul>
+<h3>Catch and curse</h3>
+<ul class="spells">
+<li><img src="pictures/spells/ink_cloud.png" width="64" height="64" alt="" loading="lazy"><b>Ink Cloud</b><i>20 magic</i><span>A jet of black water throws you back like an octopus and leaves a cloud of ink: what enters it goes blind for 8 seconds.</span></li>
+<li><img src="pictures/spells/kelp_snare.png" width="64" height="64" alt="" loading="lazy"><b>Kelp Snare</b><i>25 magic</i><span>Kelp shoots up from a pool, catches a creature even in the air, drags it down and holds it 6 seconds.</span></li>
+<li><img src="pictures/spells/coral_bloom.png" width="64" height="64" alt="" loading="lazy"><b>Coral Bloom</b><i>35 magic</i><span>Seawater spreads under a creature and sharp coral grows through it, then through all that stand near.</span></li>
+<li><img src="pictures/spells/weeping_tide.png" width="64" height="64" alt="" loading="lazy"><b>Weeping Tide</b><i>30 magic</i><span>The creature weeps the sea for 20 seconds: its wounds don't close, and the water it leaves behind burns it.</span></li>
+<li><img src="pictures/spells/octopus_arms.png" width="64" height="64" alt="" loading="lazy"><b>Octopus Arms</b><i>45 magic</i><span>Eight arms of water round you for 14 seconds: they slap and catch arrows. Click again: they grab what you look at, then throw it.</span></li>
+</ul>
+<h3>Protect yourself and move</h3>
+<ul class="spells">
+<li><img src="pictures/spells/water_barrier.png" width="64" height="64" alt="" loading="lazy"><b>Water Barrier</b><i>40 magic</i><span>A ball of water round you for 10 seconds: magic and arrows do nothing to you, bad effects are washed off, monsters are pushed out. Click again, or at its end, it bursts.</span></li>
+<li><img src="pictures/spells/water_form.png" width="64" height="64" alt="" loading="lazy"><b>Water Form</b><i>35 magic</i><span>You turn into water for 5 seconds: nobody sees you, nothing hurts you, you flow through small gaps and rush through creatures.</span></li>
+<li><img src="pictures/spells/water_jet.png" width="64" height="64" alt="" loading="lazy"><b>Water Jet</b><i>5 magic</i><span>Hold the click: a jet that pushes, puts fire out, cools lava. Aimed at the ground, it lifts you up.</span></li>
+</ul>
+</section>
+
+<section id="forms">
+<h2>The Hex Bangle</h2>
+<p>It has all the forms of your Tide Bangle, and 12 of its own, two for each family. You have all twelve from the first day.</p>
+<ul class="forms faces" style="margin-top:24px">
+<li><img src="pictures/forms/drowned-queen.jpg" width="320" height="320" alt="" loading="lazy"><b>Drowned Queen</b><span>Fish tail. Three green stones on her brow, dark fins edged with light</span></li>
+<li><img src="pictures/forms/wraith-tail.jpg" width="320" height="320" alt="" loading="lazy"><b>Wraith Tail</b><span>Fish tail. A frilled veil, wisps of light over her head</span></li>
+<li><img src="pictures/forms/brine-witch.jpg" width="320" height="320" alt="" loading="lazy"><b>Brine Witch</b><span>Cecaelia. Rings of green light on smoky arms</span></li>
+<li><img src="pictures/forms/hex-kraken.jpg" width="320" height="320" alt="" loading="lazy"><b>Hex Kraken</b><span>Cecaelia. Pink rings on black arms, a crescent moon</span></li>
+<li><img src="pictures/forms/phantom-jelly.jpg" width="320" height="320" alt="" loading="lazy"><b>Phantom Jelly</b><span>Jellyfish. A smoky bell, coils of sickly light</span></li>
+<li><img src="pictures/forms/hexbell.jpg" width="320" height="320" alt="" loading="lazy"><b>Hexbell</b><span>Jellyfish. Rings of magic on a black bell</span></li>
+<li><img src="pictures/forms/omen-ray.jpg" width="320" height="320" alt="" loading="lazy"><b>Omen Ray</b><span>Ray. Green eyes that watch from smoky wings</span></li>
+<li><img src="pictures/forms/hex-ray.jpg" width="320" height="320" alt="" loading="lazy"><b>Hex Ray</b><span>Ray. Pink rings of magic on black wings</span></li>
+<li><img src="pictures/forms/gloom-seahorse.jpg" width="320" height="320" alt="" loading="lazy"><b>Gloom Seahorse</b><span>Seahorse. Smoky thorns, lines of green light</span></li>
+<li><img src="pictures/forms/hex-seahorse.jpg" width="320" height="320" alt="" loading="lazy"><b>Hex Seahorse</b><span>Seahorse. Black rings, pink spires</span></li>
+<li><img src="pictures/forms/shade-moray.jpg" width="320" height="320" alt="" loading="lazy"><b>Shade Moray</b><span>Eel. Smoky, rings and freckles of green light</span></li>
+<li><img src="pictures/forms/hexfire-eel.jpg" width="320" height="320" alt="" loading="lazy"><b>Hexfire Eel</b><span>Eel. Pink sparks that run along it</span></li>
+</ul>
+<h3>Their light</h3>
+<div class="two">
+<p>In the menu of the bangle, under "Its light", choose "my magic": the light of your Hex form takes the colour of your own magic, one of 13. Choose "its own" and the form takes its first light back.</p>
+<img src="pictures/the-hex-bangle-menu-small.jpg" width="960" height="540" alt="The menu of the Hex Bangle, with the 12 Hex forms" loading="lazy">
+</div>
+</section>
+
+<section id="hexes">
+<h2>Hexes, a draught and a poppet</h2>
+<p>Four new things to make at the stations of Wicked Witch.</p>
+<table style="margin-top:14px" class="made">
+<tr><th scope="row"><img class="px" src="pictures/things/scroll_tail.png" width="48" height="48" alt="" loading="lazy">Curse of the Tail</th><td>A fish tail in the place of the legs: it flops slowly on land until the curse is removed.<br><b>How:</b> Water cauldron: paper, a fermented spider eye and 4 cod, 60 magic</td></tr>
+<tr><th scope="row"><img class="px" src="pictures/things/scroll_tide.png" width="48" height="48" alt="" loading="lazy">Blessing of the Tide</th><td>For a merfolk: the land never dries you nor slows you. In the rain, jump twice and swim through the air: forward goes where you look, jump goes up, sneak goes down.<br><b>How:</b> Water cauldron: paper, a glistering melon slice and a turtle scute, 80 magic</td></tr>
+<tr><th scope="row"><img class="px" src="pictures/things/draught.png" width="48" height="48" alt="" loading="lazy">Tail Draught</th><td>Anyone who drinks it has one of the 139 merfolk forms for 10 minutes, at random. 15 minutes for a Potion Witch.<br><b>How:</b> Witch's Cauldron: a Sea Pearl, a tropical fish, kelp and a glass bottle, 40 magic</td></tr>
+<tr><th scope="row"><img class="px" src="pictures/things/poppet.png" width="48" height="48" alt="" loading="lazy">Seafolk Poppet</th><td>For a minute its target dries out like a merfolk on land, slow and weak. Water or rain ends it. 8 uses.<br><b>How:</b> Witch Altar: a Blank Poppet, dried kelp, a nautilus shell and sand, 45 magic</td></tr>
+</table>
+</section>
+
+<section id="familiars">
+<h2>Familiars of the sea</h2>
+<div class="two">
+<div>
+<p>Choose one with the Familiar Token of Wicked Witch. In the water they swim. On land they float beside you in a bubble of water.</p>
+<p>The <b>Glow Squid</b> of Wicked Witch, a baby or a grown one, changes too: in open water it swims by itself, up to 20 blocks from you, and it has its own bubble on land.</p>
+</div>
+<img src="pictures/familiars-small.jpg" width="960" height="540" alt="The octopus, the pufferfish, the jellyfish and the glow squid, each in a bubble of water on a beach" loading="lazy">
+</div>
+<table style="margin-top:22px">
+<tr><th scope="row">Octopus, 3 colours</th><td>Sneak and stay still: nobody sees you, and the monsters forget you. With the Familiar Bond you stay unseen 4 seconds more once you move</td></tr>
+<tr><th scope="row">Pufferfish</th><td>When something hurts you, it puffs up and throws your enemies back. With the Familiar Bond it also poisons them</td></tr>
+<tr><th scope="row">Jellyfish, 3 colours</th><td>It stings the monsters that come within 3 blocks of you. With the Familiar Bond it stings harder, within 4 blocks</td></tr>
+</table>
+</section>
+
+<section id="places">
+<h2>Places</h2>
+<h3>The Merrow Conch</h3>
+<div class="two">
+<div>
+<p>Blow it in the sea with a merfolk form, and it now asks where you want to go: the Overworld, Merrowdeep or a Lotus Lagoon of the Witch Realm.</p>
+<p>It can learn the sea of any other datapack too. Swim there in a big water, type <code>/trigger new_sea</code> and choose one of 24 paintings for it. From then on it is one of the seas of your conch.</p>
+</div>
+<img src="pictures/choose-your-sea-small.jpg" width="960" height="540" alt="The menu of the Merrow Conch: three round paintings, for the Overworld, Merrowdeep and the Lotus Lagoon" loading="lazy">
+</div>
+<h3>The Tide Gate</h3>
+<div class="two">
+<div>
+<p>A way between Merrowdeep and the Lotus Lagoons. It opens in one of the two.</p>
+<ul>
+<li>In the ground, put <b>12 prismarine</b> around <b>2 x 2 water</b></li>
+<li>Throw a <b>Lotus Pearl</b> in the water</li>
+</ul>
+</div>
+<img src="pictures/tide-gate-small.jpg" width="960" height="540" alt="A Tide Gate: a pool of light in a ring of prismarine" loading="lazy">
+</div>
+<h3>The Sunken Sanctum</h3>
+<div class="two">
+<div>
+<p>Put your Sanctum Altar down in Merrowdeep: your coven has a home under the sea. In a palace (the pink one, the Whirlpool Palace or the ring palace of a golden city) it covers the whole palace.</p>
+<p>In it your coven breathes and sees under water, and a Sea Witch gets 1 magic back each second.</p>
+</div>
+<img src="pictures/sunken-sanctum-small.jpg" width="960" height="540" alt="A Sunken Sanctum: a book of shell and coral, as large as a house, on the floor of the sea" loading="lazy">
+</div>
+<h3 id="hag">The hut of the Sea Hag</h3>
+<div class="two">
+<div>
+<p>A dark giant clam with a crooked shell on it, like the hat of a witch. Three rogue sea witches keep it, and the Sea Hag sits by her cauldron. Look for it in the kelp forests, the drowned mangroves, the Blue Hollow and the Ember Vents of Merrowdeep.</p>
+<p>A witch who kills one climbs toward her next rank: 1 for a rogue, 3 for the Hag. Then swim up through the bubbles of the cauldron: there she hides her hoard.</p>
+</div>
+<div><img src="pictures/hut-of-the-sea-hag-small.jpg" width="960" height="540" alt="The hut of the Sea Hag, a dark giant clam in a kelp forest" loading="lazy"><img src="pictures/the-sea-hag-small.jpg" width="960" height="540" alt="The Sea Hag by her cauldron" loading="lazy"></div>
+</div>
+<h3>Stations of the sea</h3>
+<p>Under water, and everywhere in Merrowdeep, the altars, cauldrons, candles and furniture of Wicked Witch take a look of the sea. On land they are as before. A cauldron in the sea takes the things that you throw at it.</p>
+<h3 id="trade">People who trade</h3>
+<div class="two">
+<p>Three merfolk rest in the pond of the Lotus Pavilions, in the Witch Realm. Two witches have a stall in the golden cities of Merrowdeep, with a bubble of air around the head. They trade the goods of one world for those of the other, never for emeralds.</p>
+<img src="pictures/merfolk-of-the-lagoon-small.jpg" width="960" height="540" alt="Merfolk on the lily pads of a Lotus Pavilion, in the Witch Realm" loading="lazy">
+</div>
+<table class="trade" style="margin-top:18px">
+<tr><th scope="row">Pearl Diver<br><span style="font-weight:400;color:var(--mut)">in the Witch Realm</span></th><td>1 Lotus Pearl for 1 Sea Pearl<br>2 Moon Dust for 6 Prismarine Crystals<br>1 Star Shard for 1 Turtle Scute<br>6 Lotus Pearls for 1 Heart of the Sea</td></tr>
+<tr><th scope="row">Reef Gardener<br><span style="font-weight:400;color:var(--mut)">in the Witch Realm</span></th><td>1 Bottled Mist for 1 Nautilus Shell<br>2 Fairy Dust for 4 Glow Ink Sacs<br>1 Shadow Thread for 8 Ink Sacs<br>4 Witchwood Bark for 1 Wet Sponge</td></tr>
+<tr><th scope="row">Shell Carver<br><span style="font-weight:400;color:var(--mut)">in the Witch Realm</span></th><td>1 Hollow Crystal for 12 Prismarine Shards<br>1 Living Ember for 4 Sea Lanterns<br>2 Witchwood Bark for 6 Dried Kelp Blocks<br>2 Bottled Mist for 1 Sea Pearl</td></tr>
+<tr><th scope="row">Tide Herbalist<br><span style="font-weight:400;color:var(--mut)">in the golden cities</span></th><td>2 Sea Pearls for 1 Lotus Pearl<br>1 Sea Pearl for 1 Bottled Mist<br>6 Prismarine Crystals for 1 Moon Dust<br>4 Glow Ink Sacs for 1 Fairy Dust<br>1 Nautilus Shell for 2 Magic Fragments<br>6 Tropical Fish for 1 Magic Fragment<br>1 Heart of the Sea for 24 Magic Fragments</td></tr>
+<tr><th scope="row">Curios of the Deep<br><span style="font-weight:400;color:var(--mut)">in the golden cities</span></th><td>4 Sea Pearls for 1 blessing scroll, at random<br>4 Sea Pearls for 1 curse scroll, at random<br>2 Sea Pearls for 1 Blank Poppet<br>3 Sea Pearls for 1 Ritual Chalk<br>12 Sea Pearls for 1 Dimension Crystal<br>1 Turtle Scute for 3 Magic Fragments<br>16 Prismarine Shards for 1 Magic Fragment</td></tr>
+</table>
+</section>
+
+<section id="hats">
+<h2>Hats and brooms</h2>
+<div class="two">
+<div>
+<p><b>Coral, Kelp and Anemone Broom</b>: three looks of the Broom Rack, free for everyone. They fly, and they are the only brooms that swim, as fast as a merfolk. You breathe and see under water on them.</p>
+<p>The two hats are for every witch. Dye them, or hang them on Witch Hat Pegs. The Hat Maker of the Witch Realm sells them too.</p>
+</div>
+<img src="pictures/hats-and-brooms-small.jpg" width="960" height="540" alt="The Shell Hat, the Jellyfish Hat and a broom of the sea" loading="lazy">
+</div>
+<ul class="shots" style="margin-top:26px">
+<li><img src="pictures/recipe-shell-hat.png" width="840" height="590" alt="Recipe of the Shell Hat: leather cap, nautilus shell and turtle scute" loading="lazy"><b>Shell Hat</b>: a leather cap, a nautilus shell and a turtle scute, in any order. A fifth less damage in water</li>
+<li><img src="pictures/recipe-jellyfish-hat.png" width="840" height="590" alt="Recipe of the Jellyfish Hat: leather cap, glow ink sac and slime ball" loading="lazy"><b>Jellyfish Hat</b>: a leather cap, a glow ink sac and a slime ball, in any order. It stings whoever strikes you from near: 2 damage, and slow for 3 seconds</li>
+</ul>
+</section>
+
+<section id="gallery">
+<h2>Gallery</h2>
+<ul class="shots">
+<li><a href="pictures/gallery/aqua-metria.jpg" data-t="Aqua Metria"><img src="pictures/aqua-metria-small.jpg" width="960" height="540" alt="A giant spiral of water" loading="lazy">Aqua Metria</a></li>
+<li><a href="pictures/gallery/every-drop.jpg" data-t="Every Drop"><img src="pictures/every-drop-small.jpg" width="960" height="540" alt="A great ball of water over the head of a sea witch" loading="lazy">Every Drop</a></li>
+<li><a href="pictures/gallery/crushing-wave.jpg" data-t="Crushing Wave"><img src="pictures/crushing-wave-small.jpg" width="960" height="540" alt="A wave as high as a house" loading="lazy">Crushing Wave</a></li>
+<li><a href="pictures/gallery/octopus-arms.jpg" data-t="Octopus Arms"><img src="pictures/octopus-arms-small.jpg" width="960" height="540" alt="Eight arms of water around a sea witch" loading="lazy">Octopus Arms</a></li>
+<li><a href="pictures/gallery/water-cyclone.jpg" data-t="Water Cyclone"><img src="pictures/water-cyclone-small.jpg" width="960" height="540" alt="A waterspout on a beach" loading="lazy">Water Cyclone</a></li>
+<li><a href="pictures/gallery/torrent.jpg" data-t="Torrent"><img src="pictures/torrent-small.jpg" width="960" height="540" alt="A river hurled from the hand" loading="lazy">Torrent</a></li>
+<li><a href="pictures/gallery/living-stream.jpg" data-t="Living Stream"><img src="pictures/living-stream-small.jpg" width="960" height="540" alt="A stream of water that swims through the air" loading="lazy">Living Stream</a></li>
+<li><a href="pictures/gallery/water-barrier.jpg" data-t="Water Barrier"><img src="pictures/water-barrier-small.jpg" width="960" height="540" alt="A ball of water around a sea witch" loading="lazy">Water Barrier</a></li>
+<li><a href="pictures/gallery/the-12-hex-forms.jpg" data-t="The 12 Hex forms"><img src="pictures/the-12-hex-forms-small.jpg" width="960" height="540" alt="The 12 forms of the Hex Bangle, on a beach at sunset" loading="lazy">The 12 Hex forms</a></li>
+<li><a href="pictures/gallery/the-hex-bangle-menu.jpg" data-t="The menu of the Hex Bangle"><img src="pictures/the-hex-bangle-menu-small.jpg" width="960" height="540" alt="The menu of the Hex Bangle" loading="lazy">The menu of the Hex Bangle</a></li>
+<li><a href="pictures/gallery/the-sea-rite.jpg" data-t="The Sea Rite"><img src="pictures/the-sea-rite-small.jpg" width="960" height="540" alt="Water and light turn around the bangle over a Coral Altar" loading="lazy">The Sea Rite</a></li>
+<li><a href="pictures/gallery/the-tide-wand.jpg" data-t="The Tide Wand"><img src="pictures/the-tide-wand-small.jpg" width="960" height="540" alt="A Tide Wand on the Coral Altar" loading="lazy">The Tide Wand</a></li>
+<li><a href="pictures/gallery/familiars.jpg" data-t="The familiars of the sea"><img src="pictures/familiars-small.jpg" width="960" height="540" alt="Four familiars in bubbles of water" loading="lazy">The familiars of the sea</a></li>
+<li><a href="pictures/gallery/hats-and-brooms.jpg" data-t="Hats and brooms"><img src="pictures/hats-and-brooms-small.jpg" width="960" height="540" alt="The two hats and a broom of the sea" loading="lazy">Hats and brooms</a></li>
+<li><a href="pictures/gallery/choose-your-sea.jpg" data-t="Choose your sea"><img src="pictures/choose-your-sea-small.jpg" width="960" height="540" alt="The menu of the Merrow Conch" loading="lazy">Choose your sea</a></li>
+<li><a href="pictures/gallery/tide-gate.jpg" data-t="A Tide Gate"><img src="pictures/tide-gate-small.jpg" width="960" height="540" alt="A pool of light in a ring of prismarine" loading="lazy">A Tide Gate</a></li>
+<li><a href="pictures/gallery/sunken-sanctum.jpg" data-t="A Sunken Sanctum"><img src="pictures/sunken-sanctum-small.jpg" width="960" height="540" alt="A book of shell and coral on the floor of the sea" loading="lazy">A Sunken Sanctum</a></li>
+<li><a href="pictures/gallery/hut-of-the-sea-hag.jpg" data-t="The hut of the Sea Hag"><img src="pictures/hut-of-the-sea-hag-small.jpg" width="960" height="540" alt="A dark giant clam in a kelp forest" loading="lazy">The hut of the Sea Hag</a></li>
+<li><a href="pictures/gallery/the-sea-hag.jpg" data-t="The Sea Hag"><img src="pictures/the-sea-hag-small.jpg" width="960" height="540" alt="The Sea Hag by her cauldron" loading="lazy">The Sea Hag</a></li>
+<li><a href="pictures/gallery/merfolk-of-the-lagoon.jpg" data-t="Merfolk of the lagoon"><img src="pictures/merfolk-of-the-lagoon-small.jpg" width="960" height="540" alt="Merfolk on the lily pads of a Lotus Pavilion" loading="lazy">Merfolk of the lagoon</a></li>
+<li><a href="pictures/gallery/handbook.jpg" data-t="The Sea Witch's Handbook"><img src="pictures/handbook-small.jpg" width="960" height="540" alt="The handbook, open on Your way" loading="lazy">The Sea Witch's Handbook</a></li>
+<li><a href="pictures/gallery/handbook-spells.jpg" data-t="The spells in the handbook"><img src="pictures/handbook-spells-small.jpg" width="960" height="540" alt="The handbook, open on the spells" loading="lazy">The spells in the handbook</a></li>
+</ul>
+</section>
+
+<section id="install">
+<h2>Install</h2>
+<div class="two">
+<div>
+<p>Sea Witch does not work alone. You need three datapacks, each with its resource pack:</p>
+<ol style="margin-top:14px">
+<li><b><a href="../merfolk-forms/index.html#install">Merfolk Forms</a></b>, 2.0 or newer</li>
+<li><b><a href="../wicked-witch/index.html">Wicked Witch</a></b>, newer than 6.8</li>
+<li><b>Sea Witch</b></li>
+</ol>
+</div>
+<ol>
+<li>Put the three datapacks in the <b>datapacks</b> folder of your world. Keep the names of the files: they put Sea Witch last, where it must be. If it is not last, the chat tells you and gives you two commands to click.</li>
+<li>Put the three resource packs (the files that end with RP) in your <b>resourcepacks</b> folder and turn them on in Options, Resource Packs. <b>Sea Witch must be above the two others.</b></li>
+<li>Open the world. No need to unzip anything.</li>
+</ol>
+</div>
+<h3>Take it out of a world</h3>
+<p>Stand near your altars and run this command while every player is online, then remove the datapack. Your witch and your merfolk forms stay.</p>
+<p style="margin-top:10px"><code>/function seawitch:uninstall</code></p>
+</section>
+
+<section id="know">
+<h2>Good to know</h2>
+<ul>
+<li>The world does not open if Merfolk Forms is missing. Take Sea Witch out first, then the others.</li>
+<li>Update the three packs together: Sea Witch is made for these versions.</li>
+<li>Every player needs the three resource packs.</li>
+<li>The forms don't show, or look broken? Check the order of the resource packs, then remove shader packs (Iris, OptiFine) and other resource packs that change the same shader.</li>
+</ul>
+<h3>Commands, with cheats</h3>
+<table>
+<tr><th scope="row">Coral Altar</th><td><code>/loot give @s loot seawitch:item/coral_altar</code></td></tr>
+<tr><th scope="row">Tide Wand</th><td><code>/loot give @s loot seawitch:item/tide_wand</code></td></tr>
+<tr><th scope="row">A Tide Fragment, at random</th><td><code>/loot give @s loot seawitch:item/tide_fragment</code></td></tr>
+<tr><th scope="row">Tail Draught</th><td><code>/loot give @s loot seawitch:item/tail_draught</code></td></tr>
+</table>
+</section>
+
+</main>
+
+<dialog id="view" aria-label="Picture">
+<img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" width="1600" height="900" alt="">
+<p aria-live="polite"></p>
+<div><button type="button" id="prev">Previous</button><button type="button" id="next" autofocus>Next</button><button type="button" id="shut">Close</button></div>
+</dialog>
+
+<footer><div class="wrap">
+<p>3D models shown with <a href="https://github.com/Godlander/objmc">objmc</a> by Godlander (MIT licence). Title font: <a href="https://fonts.google.com/specimen/Griffy">Griffy</a> by Neapolitan (SIL Open Font License).</p>
+<p style="margin-top:8px">A fan-made datapack. NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</p>
+<p style="margin-top:8px"><a href="../index.html">All the datapack wikis</a></p>
+</div></footer>
+<script>
+// the menu of the packs opens under its button
+(function(){var m=document.getElementById('packs');
+m.addEventListener('beforetoggle',function(e){if(e.newState!=='open')return;var r=document.querySelector('.pk').getBoundingClientRect();m.style.left=Math.max(8,r.left)+'px';m.style.top=r.bottom+8+'px'});
+addEventListener('scroll',function(){if(m.matches(':popover-open'))m.hidePopover()},{passive:true})})();
+// the gallery : a picture opens on the page, the arrow keys change it (without this script, the link opens the picture)
+(function(){var d=document.getElementById('view'),im=d.querySelector('img'),ca=d.querySelector('p'),all=[].slice.call(document.querySelectorAll('.shots a')),n=0,x=0;
+function show(i){n=(i+all.length)%all.length;var a=all[n],s=a.querySelector('img'),big=new Image(),me=n;im.src=s.src;im.alt=s.alt;ca.textContent=a.dataset.t+' ('+(n+1)+' of '+all.length+')';big.onload=function(){if(me===n&&d.open)im.src=big.src};big.src=a.href}
+all.forEach(function(a,i){a.addEventListener('click',function(e){if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();d.showModal();show(i)})});
+document.getElementById('prev').onclick=function(){show(n-1)};document.getElementById('next').onclick=function(){show(n+1)};document.getElementById('shut').onclick=function(){d.close()};
+d.addEventListener('click',function(e){if(e.target===d)d.close()});
+d.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')show(n-1);if(e.key==='ArrowRight')show(n+1)});
+d.addEventListener('touchstart',function(e){x=e.touches[0].clientX},{passive:true});
+d.addEventListener('touchend',function(e){var m=e.changedTouches[0].clientX-x;if(Math.abs(m)>60)show(n+(m<0?1:-1))})})();
+</script>
+</body>
+</html>
